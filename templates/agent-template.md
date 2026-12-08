@@ -26,6 +26,12 @@ _Yayında doldurulacak._
 
 _Yayında doldurulacak._
 
+## Devir
+
+<Bir sonraki role hangi dosyayı, hangi koşulla bıraktığı. Biçim: `shared/output-format.md`.>
+
+_Yayında doldurulacak._
+
 ## Yapmaz
 
 _Yayında doldurulacak._

@@ -1,9 +1,14 @@
 # cad-solidcraft · references
 
-> Durum: taslak (stub). Bu dosya yayında birlikte doldurulacak.
+> Durum: draft.
 
 Amaç: Bu skill'in ayrıntılı başvuru belgelerini tutmak. SKILL.md yalnız gerektiğinde buraya yönlendirir.
 
 ## İçerik listesi
 
-_Yayında doldurulacak._
+| Dosya | İçerik |
+|---|---|
+| `upstream-skills.md` | SolidCraft'ın yedi skill'i: hangi işte hangisi, `skill_reference` ile nasıl okunur |
+| `cli-scripts.md` | MCP sunucu bayrakları, çekirdek araçlar, `solidcraft-cli` komut betikleri, bu makinede denenen çıktılar |
+
+Program kartı ve tuzaklar burada değil, `programs/solidcraft/` altındadır.

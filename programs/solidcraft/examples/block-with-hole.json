@@ -1,0 +1,8 @@
+{"commands":[
+ {"command":"parameters.add","params":{"name":"L","expression":"40 mm"}},
+ {"command":"parameters.add","params":{"name":"W","expression":"30 mm"}},
+ {"command":"parameters.add","params":{"name":"T","expression":"10 mm"}},
+ {"command":"parameters.add","params":{"name":"D","expression":"8 mm"}},
+ {"command":"solid.box","params":{"length":"L","width":"W","height":"T","center":[0,0,"T/2"],"operation":"new","name":"Block","body_name":"Block"}},
+ {"command":"solid.hole","params":{"position":[0,0,"T"],"diameter":"D","name":"Hole"}}
+]}

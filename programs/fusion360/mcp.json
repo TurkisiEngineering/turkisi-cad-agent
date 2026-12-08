@@ -11,5 +11,5 @@
   "url": null,
   "env": [],
   "source": "https://github.com/faust-machines/fusion360-mcp-server",
-  "note": "Birincil kaynak: fusion360-mcp-server. Fusion içinde Fusion360MCP eklentisi çalışıyor olmalı (localhost:9876). Yayında doğrulanacak."
+  "note": "Komut README'den (Claude Code satırı ve 'Other MCP clients'). Fusion içinde Fusion360MCP eklentisi çalışıyor olmalı, localhost:9876 (README). İsteğe bağlı env FUSION_MCP_HOST, FUSION_MCP_PORT (src/fusion360_mcp/connection.py); varsayılanla gerekmez. Bu makinede denenmedi; ilk başarılı smoke-test.md sonrası active yapılır."
 }

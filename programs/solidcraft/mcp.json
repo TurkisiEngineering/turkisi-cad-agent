@@ -1,6 +1,6 @@
 {
   "name": "solidcraft",
-  "status": "stub",
+  "status": "active",
   "transport": "stdio",
   "command": "solidcraft-cli",
   "args": [
@@ -9,5 +9,5 @@
   "url": null,
   "env": [],
   "source": "https://github.com/tangency-labs/solidcraft",
-  "note": "Birincil kaynak: SolidCraft'ın kendi MCP sunucusu (docs/mcp.md). Windows'ta solidcraft-cli PATH'te yoksa tam yolu verilir. Yayında doğrulanacak."
+  "note": "SolidCraft'ın kendi MCP sunucusu (docs/mcp.md). 8 Aralık 2026'da SolidCraft 0.53.0 ile bu makinede denendi: 'solidcraft-cli mcp' başladı, initialize (protokol 2025-06-18) yanıtladı, tools/list 8 çekirdek aracı verdi, batch + measure ile 40x30x10 mm Ø8 delikli blok 11497.3 mm³ ölçüldü. Uygulama açık değilse başsız (headless) oturum açar, açıksa ve 'Let AI agents connect' açıksa ona bağlanır. solidcraft-cli PATH'te yoksa command alanına tam yol yazılır (bkz. install-windows.md)."
 }

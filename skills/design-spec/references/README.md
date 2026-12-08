@@ -1,9 +1,8 @@
 # design-spec · references
 
-> Durum: taslak (stub). Bu dosya yayında birlikte doldurulacak.
-
-Amaç: Bu skill'in ayrıntılı başvuru belgelerini tutmak. SKILL.md yalnız gerektiğinde buraya yönlendirir.
+Bu skill'in başvuru belgeleri. `SKILL.md` gerektiğinde buraya yönlendirir.
 
 ## İçerik listesi
 
-_Yayında doldurulacak._
+- `design-spec-template.md`: `DESIGN_SPEC.md` şablonu (gereksinimler, orijin, boyut tablosu, elle hesaplanmış
+  beklenen hacim ve sınır kutusu, malzeme ve üretim, bilgi kartları, açık sorular, değişiklik geçmişi).

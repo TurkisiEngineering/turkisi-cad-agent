@@ -1,9 +1,8 @@
 # cad-verify · references
 
-> Durum: taslak (stub). Bu dosya yayında birlikte doldurulacak.
-
-Amaç: Bu skill'in ayrıntılı başvuru belgelerini tutmak. SKILL.md yalnız gerektiğinde buraya yönlendirir.
+Bu skill'in başvuru belgeleri. `SKILL.md` gerektiğinde buraya yönlendirir.
 
 ## İçerik listesi
 
-_Yayında doldurulacak._
+- `measurement-methods.md`: şartnamenin `nasıl ölçülür` sütunundaki yöntem adları ve programdan bağımsız tarifleri.
+  Her programın `verify.md` dosyası bu yöntemlerin o programdaki karşılığını verir.

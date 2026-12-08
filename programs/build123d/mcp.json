@@ -1,6 +1,6 @@
 {
   "name": "build123d",
-  "status": "stub",
+  "status": "active",
   "transport": "stdio",
   "command": "uv",
   "args": [
@@ -13,5 +13,5 @@
   "url": null,
   "env": [],
   "source": "https://github.com/pzfreo/build123d-mcp",
-  "note": "Birincil kaynak: build123d-mcp. uv gerekir. Yayında doğrulanacak."
+  "note": "Birincil kaynak: build123d-mcp README. uv gerekir. 8 Aralık 2026 Windows 11 üzerinde denendi: build123d-mcp 0.3.91 (build123d 0.13.0) başladı, initialize ve tools/list yanıtladı (48 araç), health_check ok. İlk çalıştırma paketleri indirir (yaklaşık 1 dakika); önce --version ile ısıt."
 }

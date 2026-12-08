@@ -56,7 +56,8 @@ this hub fills the gaps.
 ## Design loop (agents/)
 
 spec-writer → cad-modeler → verifier → design-reviewer (APPROVED or REVISE, at most 3 rounds)
-→ dfm-reviewer → drafter / renderer. Details: `agents/README.md`.
+→ dfm-reviewer → drafter / renderer. A verifier result of KALDI goes back to cad-modeler.
+Each part works in `out/<parca-adi>/`; the handoff files per role are in `agents/README.md`.
 
 ## Knowledge cards
 

@@ -1,8 +1,8 @@
 ---
 name: build123d
 title: build123d
-description: build123d Python CAD library, driven through the build123d-mcp server (persistent session, render, measure, export); plain Python scripts remain possible.
-status: stub
+description: build123d Python CAD library, driven through the build123d-mcp server (persistent session, render, measure, validate, export); plain Python scripts remain possible.
+status: draft
 route: mcp+python
 units: mm
 skill: cad-build123d
@@ -14,47 +14,61 @@ cli: none
 
 # build123d · program kartı
 
-> Durum: taslak (stub). Bu dosya yayında birlikte doldurulacak.
-
-Amaç: build123d için ajanın bilmesi gerekenleri tek yerde toplamak: bağlantı yolu, birimler, sınırlar, doğrulama.
+Durum: taslak (draft). 8 Aralık 2026'da bu makinede denenenler işaretli; geri kalanı kaynakta yazanlardır.
 
 ## Bu program ne
 
-build123d, Python ile parametrik CAD modeli yazmaya yarayan açık kaynak bir kütüphanedir.
-
-_Yayında doldurulacak._
+build123d, Python ile parametrik B-rep CAD modeli yazmaya yarayan açık kaynak bir kütüphanedir (OpenCascade
+çekirdeği, Apache 2.0). Ayrı bir pencere ya da uygulama yoktur: model Python kodudur, çıktı STEP, STL, SVG, DXF
+dosyasıdır. Kodun kendisi tasarımın kaydıdır, bu yüzden git ile sürümlenir.
 
 ## Ajan nasıl bağlanır
 
-Ajan, build123d-mcp sunucusu üzerinden bağlanır (aday komut `mcp.json` içinde, kaynak: build123d-mcp README). build123d bir Python kütüphanesi olduğu için düz Python betiğiyle de çalışılabilir. Sunucu tanımı: [mcp.json](mcp.json) (durum: stub, yayında doğrulanacak).
+İki yol var:
 
-_Yayında doldurulacak._
+| Yol | Ne | Ne zaman |
+|---|---|---|
+| MCP | `build123d-mcp` sunucusu: kalıcı Python oturumu, `execute`, `measure`, `validate`, `render_view`, `export` ve 40'tan fazla araç | ajan adım adım kurup her adımı ölçecekse, görüntü (render) istiyorsan; varsayılan yol |
+| Python | ajan bir `.py` betiği yazar, `python` ile çalıştırır, STEP'i `skills/cad-build123d/scripts/measure.py` ile ölçer | MCP bağlı değilse, CI'da, tekrar üretilebilir son betik için |
+
+Sunucu tanımı: [mcp.json](mcp.json). Durum `active`: 8 Aralık 2026'da Windows 11'de komut başladı, `initialize`
+ve `tools/list` yanıt verdi (build123d-mcp 0.3.91, 48 araç), `health_check` dört yeteneği de `ok` döndü.
 
 ## Birincil kaynaklar
 
-Her programın üç katmanı var: CAD programının kendisi, MCP sunucusu ve skill'ler. Bu program için nereden alınır:
-
 | Katman | Nereden | Not |
 |---|---|---|
-| CAD programı | [gumyr/build123d](https://github.com/gumyr/build123d) | Python kütüphanesi |
-| MCP | [pzfreo/build123d-mcp](https://github.com/pzfreo/build123d-mcp) | uv ile çalışır, repo klonlamak gerekmez |
-| Skill | aynı repo: [`src/build123d_mcp/skills/`](https://github.com/pzfreo/build123d-mcp/tree/main/src/build123d_mcp/skills) | b123d-modeling, b123d-edit, b123d-drawing, b123d-repair ve diğerleri |
+| CAD programı | [gumyr/build123d](https://github.com/gumyr/build123d) | Python kütüphanesi, Apache 2.0, Python 3.11 ile 3.14 arası (`pyproject.toml`) |
+| MCP | [pzfreo/build123d-mcp](https://github.com/pzfreo/build123d-mcp) | uv ile çalışır, repo klonlamak gerekmez, Apache 2.0 |
+| Skill | aynı repo: [`src/build123d_mcp/skills/`](https://github.com/pzfreo/build123d-mcp/tree/main/src/build123d_mcp/skills) | b123d-modeling, b123d-edit, b123d-repair, b123d-drawing (sunucu kodunda drawing "DEPRECATED" yazıyor) |
 | CLI (isteğe bağlı) | yok | Python betiği aynı işi görür |
 
-Kaynak repodan skill alınırken lisansı ve kaynağı belirtilir. Eksikler seri ilerledikçe bu hub'da tamamlanır.
+Hub skill'i: `skills/cad-build123d/SKILL.md` (ince bir yönlendirici; ayrıntı upstream skill'lerde).
 
 ## Birimler ve eksenler
 
-Ayrıntı: [conventions.md](conventions.md).
-
-_Yayında doldurulacak._
+mm, Z yukarı, ilkeller (Box, Cylinder) varsayılan olarak merkezde durur. Ayrıntı: [conventions.md](conventions.md).
 
 ## Yapabildikleri / yapamadıkları
 
-_Yayında doldurulacak._
+Yapabildikleri (kaynak: build123d-mcp README ve `llms.md`; işaretliler bu makinede denendi):
+
+- Kalıcı oturumda build123d kodu çalıştırmak (`execute`, denendi)
+- Hacim, alan, sınır kutusu, topoloji, yüzey envanteri ölçmek (`measure`, denendi)
+- Geçerlilik kapısı: tek katı, su geçirmez, manifold, BRepCheck (`validate`, denendi)
+- PNG, SVG render; STEP, STL dışa aktarma (`health_check` ile denendi)
+- Delik, boss, havşa bulmak; 3B baskıya uygunluk; anlık görüntü (snapshot) alıp geri dönmek; STEP/STL içe aktarmak
+
+Yapamadıkları ya da sınırları:
+
+- `execute` içinde dosya, ağ, kabuk erişimi yok: `os`, `pathlib`, `subprocess`, `open` engelli (kaynak: `llms.md`, "Sandbox").
+  Dosyaya yazma `export` aracıyla yapılır.
+- Her `execute` için süre sınırı var, varsayılan 120 s (kaynak: `llms.md`).
+- Görsel arayüz yok; görüntü `render_view` ile dosya olarak gelir.
+- build123d-mcp 0.3.91 build123d'yi `>=0.10,<0.14` aralığına sabitliyor (kaynak: `pyproject.toml`); 8 Aralık 2026'da
+  build123d'nin son sürümü v0.14.0. Yani MCP içindeki build123d ile kendi `pip install build123d` sürümün farklı olabilir.
 
 ## Doğrulama
 
-Ayrıntı: [verify.md](verify.md) ve [smoke-test.md](smoke-test.md).
-
-_Yayında doldurulacak._
+Ayrıntı: [verify.md](verify.md), ilk test: [smoke-test.md](smoke-test.md), kurulum: [install-windows.md](install-windows.md),
+tuzaklar: [known-traps.md](known-traps.md), örnekler: [examples/README.md](examples/README.md).
