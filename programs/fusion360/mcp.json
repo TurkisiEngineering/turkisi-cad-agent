@@ -1,11 +1,15 @@
 {
   "name": "fusion360",
   "status": "stub",
-  "transport": "http",
-  "command": null,
-  "args": [],
-  "url": "http://127.0.0.1:27182/mcp",
+  "transport": "stdio",
+  "command": "uvx",
+  "args": [
+    "fusion360-mcp-server",
+    "--mode",
+    "socket"
+  ],
+  "url": null,
   "env": [],
-  "source": "https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm",
-  "note": "Autodesk'in resmi yerel Fusion MCP sunucusu. Fusion tercihlerinden açılır, Fusion çalışıyor olmalı. Yayında doğrulanacak."
+  "source": "https://github.com/faust-machines/fusion360-mcp-server",
+  "note": "Birincil kaynak: fusion360-mcp-server. Fusion içinde Fusion360MCP eklentisi çalışıyor olmalı (localhost:9876). Yayında doğrulanacak."
 }

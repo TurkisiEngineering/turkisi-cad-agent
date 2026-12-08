@@ -9,7 +9,7 @@ Her program klasöründe şu dosyalar bulunur (`tools/validate.py` kontrol eder)
 
 | Dosya | Görevi |
 |---|---|
-| `PROGRAM.md` | program kartı: frontmatter (`name`, `title`, `status`, `route`, `units`, `skill`) ve kısa tanım |
+| `PROGRAM.md` | program kartı: frontmatter (`name`, `title`, `status`, `route`, `units`, `skill`, `cad_source`, `mcp_source`, `skill_source`, `cli`) ve kısa tanım |
 | `mcp.json` | MCP sunucusunun araçtan bağımsız tanımı |
 | `install-windows.md` | Windows kurulumu |
 | `smoke-test.md` | kurulumdan sonra ilk test |
@@ -17,6 +17,20 @@ Her program klasöründe şu dosyalar bulunur (`tools/validate.py` kontrol eder)
 | `known-traps.md` | bilinen tuzaklar |
 | `verify.md` | modelde ölçüm ve doğrulama yolu |
 | `examples/README.md` | doğrulanmış örnekler |
+
+## Üç katman, birincil kaynaklar
+
+Her CAD aracının üç katmanı var: CAD programının kendisi, onu ajana açan MCP sunucusu ve işi tarif eden skill'ler.
+Bu katmanları kendimiz yazmadan önce birincil kaynaktan alırız; eksik kalanı seri ilerledikçe burada tamamlarız.
+
+| Program | CAD | MCP | Skill | CLI |
+|---|---|---|---|---|
+| SolidCraft | [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) | aynı repo: `solidcraft-cli mcp`, belge `docs/mcp.md` | aynı repo: [`skills/`](https://github.com/tangency-labs/solidcraft/tree/main/skills) | aynı repo: `solidcraft-cli` |
+| build123d | [gumyr/build123d](https://github.com/gumyr/build123d) | [pzfreo/build123d-mcp](https://github.com/pzfreo/build123d-mcp) | aynı repo: [`src/build123d_mcp/skills/`](https://github.com/pzfreo/build123d-mcp/tree/main/src/build123d_mcp/skills) | yok |
+| Fusion 360 | [Autodesk Fusion 360](https://www.autodesk.com/products/fusion-360) | [faust-machines/fusion360-mcp-server](https://github.com/faust-machines/fusion360-mcp-server) | kaynak repoda skill yok: bu hub'da yazılacak: `skills/cad-fusion360/` | yok |
+| FreeCAD | [FreeCAD](https://www.freecad.org) | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) | kaynak repoda skill yok: bu hub'da yazılacak: `skills/cad-freecad/` | yok |
+
+Kaynak repodan skill alınırken lisansı ve kaynağı belirtilir. Komutlar adaydır: `mcp.json` içinde `stub` durur, yayında denenmeden `active` yapılmaz.
 
 ## mcp.json
 

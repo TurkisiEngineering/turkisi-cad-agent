@@ -1,11 +1,13 @@
 {
   "name": "solidcraft",
   "status": "stub",
-  "transport": null,
-  "command": null,
-  "args": null,
+  "transport": "stdio",
+  "command": "solidcraft-cli",
+  "args": [
+    "mcp"
+  ],
   "url": null,
   "env": [],
-  "source": "SolidCraft kurulumu (SolidCraft kendi MCP sunucusuyla gelir)",
-  "note": "Yayında SolidCraft kurulumundan alınacak. Yayında doğrulanacak."
+  "source": "https://github.com/tangency-labs/solidcraft",
+  "note": "Birincil kaynak: SolidCraft'ın kendi MCP sunucusu (docs/mcp.md). Windows'ta solidcraft-cli PATH'te yoksa tam yolu verilir. Yayında doğrulanacak."
 }

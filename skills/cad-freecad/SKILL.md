@@ -1,6 +1,6 @@
 ---
 name: cad-freecad
-description: Modelling procedure for FreeCAD through a FreeCAD MCP server. Use when the user mentions FreeCAD or asks to model, edit or export a part in FreeCAD (FreeCAD ile parça, FreeCAD modeli).
+description: Modelling procedure for FreeCAD through the freecad-mcp server. Use when the user mentions FreeCAD or asks to model, edit or export a part in FreeCAD (FreeCAD ile parça, FreeCAD modeli).
 status: stub
 ---
 
@@ -17,6 +17,8 @@ _Yayında doldurulacak._
 ## Girdi
 
 Program kartı: `programs/freecad/PROGRAM.md`.
+
+Birincil kaynak: `programs/freecad/PROGRAM.md` içindeki "Birincil kaynaklar" tablosu (MCP ve varsa kaynak reponun kendi skill'leri).
 
 _Yayında doldurulacak._
 

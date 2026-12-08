@@ -20,7 +20,7 @@ STATUSES = {"stub", "draft", "reviewed"}
 MCP_STATUSES = {"stub", "active"}
 PROGRAM_FILES = ["PROGRAM.md", "mcp.json", "install-windows.md", "smoke-test.md", "conventions.md",
                  "known-traps.md", "verify.md", "examples/README.md"]
-PROGRAM_KEYS = ["name", "title", "status", "route", "units", "skill"]
+PROGRAM_KEYS = ["name", "title", "status", "route", "units", "skill", "cad_source", "mcp_source", "skill_source", "cli"]
 ROUTES = {"mcp", "python", "mcp+python"}
 CARD_KEYS = ["id", "title", "domain", "summary", "when_to_use", "keywords", "status", "confidence",
              "sources", "updated"]

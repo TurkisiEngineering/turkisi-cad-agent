@@ -1,6 +1,6 @@
 ---
 name: cad-fusion360
-description: Modelling procedure for Autodesk Fusion 360 through Autodesk's local Fusion MCP server. Use when the user mentions Fusion 360, Fusion or Autodesk Fusion (Fusion ile parça, Fusion modeli).
+description: Modelling procedure for Autodesk Fusion 360 through the fusion360-mcp-server. Use when the user mentions Fusion 360, Fusion or Autodesk Fusion (Fusion ile parça, Fusion modeli).
 status: stub
 ---
 
@@ -17,6 +17,8 @@ _Yayında doldurulacak._
 ## Girdi
 
 Program kartı: `programs/fusion360/PROGRAM.md`.
+
+Birincil kaynak: `programs/fusion360/PROGRAM.md` içindeki "Birincil kaynaklar" tablosu (MCP ve varsa kaynak reponun kendi skill'leri).
 
 _Yayında doldurulacak._
 

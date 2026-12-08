@@ -969,20 +969,20 @@
   ],
   "programs": [
     {
-      "description": "build123d Python CAD library, used through Python scripts and verification scripts; an MCP server is optional.",
+      "description": "build123d Python CAD library, driven through the build123d-mcp server (persistent session, render, measure, export); plain Python scripts remain possible.",
       "id": "build123d",
       "layer": "program",
       "mcp_status": "stub",
       "mcp_transport": "stdio",
       "path": "programs/build123d/PROGRAM.md",
-      "route": "python",
+      "route": "mcp+python",
       "skill": "cad-build123d",
       "status": "stub",
       "title": "build123d",
       "units": "mm"
     },
     {
-      "description": "FreeCAD open source parametric CAD, driven through a FreeCAD MCP server (addon plus RPC server inside FreeCAD).",
+      "description": "FreeCAD open source parametric CAD, driven through the freecad-mcp server (an addon with an RPC server inside FreeCAD plus an MCP server started with uvx).",
       "id": "freecad",
       "layer": "program",
       "mcp_status": "stub",
@@ -995,11 +995,11 @@
       "units": "mm"
     },
     {
-      "description": "Autodesk Fusion 360, driven through Autodesk's official local Fusion MCP server (enabled in Fusion preferences, Fusion must be running).",
+      "description": "Autodesk Fusion 360, driven through the fusion360-mcp-server (a Fusion add-in plus an MCP server started with uvx); Fusion must be running.",
       "id": "fusion360",
       "layer": "program",
       "mcp_status": "stub",
-      "mcp_transport": "http",
+      "mcp_transport": "stdio",
       "path": "programs/fusion360/PROGRAM.md",
       "route": "mcp",
       "skill": "cad-fusion360",
@@ -1008,11 +1008,11 @@
       "units": "to-verify"
     },
     {
-      "description": "SolidCraft parametric 3D CAD application, driven through the MCP server that ships with SolidCraft.",
+      "description": "SolidCraft open source parametric 3D CAD application, driven through its own MCP server (solidcraft-cli mcp); skills and an optional CLI come from the same repository.",
       "id": "solidcraft",
       "layer": "program",
       "mcp_status": "stub",
-      "mcp_transport": null,
+      "mcp_transport": "stdio",
       "path": "programs/solidcraft/PROGRAM.md",
       "route": "mcp",
       "skill": "cad-solidcraft",
@@ -1023,28 +1023,28 @@
   ],
   "skills": [
     {
-      "description": "Modelling procedure for build123d, the Python CAD library, run as scripts in a local Python environment with verification scripts. Use when the user mentions build123d, Python CAD or a scripted parametric model (Python ile parça, kodla CAD, betik).",
+      "description": "Modelling procedure for build123d, the Python CAD library, through the build123d-mcp server or plain Python scripts. Use when the user mentions build123d, Python CAD or a scripted parametric model (Python ile parça, kodla CAD, betik).",
       "id": "cad-build123d",
       "layer": "skill",
       "path": "skills/cad-build123d/SKILL.md",
       "status": "stub"
     },
     {
-      "description": "Modelling procedure for FreeCAD through a FreeCAD MCP server. Use when the user mentions FreeCAD or asks to model, edit or export a part in FreeCAD (FreeCAD ile parça, FreeCAD modeli).",
+      "description": "Modelling procedure for FreeCAD through the freecad-mcp server. Use when the user mentions FreeCAD or asks to model, edit or export a part in FreeCAD (FreeCAD ile parça, FreeCAD modeli).",
       "id": "cad-freecad",
       "layer": "skill",
       "path": "skills/cad-freecad/SKILL.md",
       "status": "stub"
     },
     {
-      "description": "Modelling procedure for Autodesk Fusion 360 through Autodesk's local Fusion MCP server. Use when the user mentions Fusion 360, Fusion or Autodesk Fusion (Fusion ile parça, Fusion modeli).",
+      "description": "Modelling procedure for Autodesk Fusion 360 through the fusion360-mcp-server. Use when the user mentions Fusion 360, Fusion or Autodesk Fusion (Fusion ile parça, Fusion modeli).",
       "id": "cad-fusion360",
       "layer": "skill",
       "path": "skills/cad-fusion360/SKILL.md",
       "status": "stub"
     },
     {
-      "description": "Modelling procedure for SolidCraft through the MCP server that ships with SolidCraft. Use when the user mentions SolidCraft or asks to model, edit or measure a part in SolidCraft (SolidCraft ile parça, SolidCraft modeli).",
+      "description": "Modelling procedure for SolidCraft through its own MCP server (solidcraft-cli mcp). Use when the user mentions SolidCraft or asks to model, edit or measure a part in SolidCraft (SolidCraft ile parça, SolidCraft modeli).",
       "id": "cad-solidcraft",
       "layer": "skill",
       "path": "skills/cad-solidcraft/SKILL.md",

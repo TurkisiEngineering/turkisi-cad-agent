@@ -13,5 +13,5 @@
   "url": null,
   "env": [],
   "source": "https://github.com/pzfreo/build123d-mcp",
-  "note": "İsteğe bağlı aday. Asıl yol skill, Python ortamı ve doğrulama betikleridir, MCP gerekmez. Yayında doğrulanacak."
+  "note": "Birincil kaynak: build123d-mcp. uv gerekir. Yayında doğrulanacak."
 }

@@ -27,13 +27,17 @@ Claude Code, OpenAI Codex and Google Antigravity all read this file. It has thre
 
 | User mentions | Skill | Program card | MCP server |
 |---|---|---|---|
-| SolidCraft | `cad-solidcraft` | `programs/solidcraft/PROGRAM.md` | `solidcraft` (from the SolidCraft install) |
-| build123d, Python CAD, "Python ile parça" | `cad-build123d` | `programs/build123d/PROGRAM.md` | none needed, optional `build123d` |
-| FreeCAD | `cad-freecad` | `programs/freecad/PROGRAM.md` | `freecad` |
-| Fusion 360, Fusion, Autodesk Fusion | `cad-fusion360` | `programs/fusion360/PROGRAM.md` | `fusion360` (local, Fusion must run) |
+| SolidCraft | `cad-solidcraft` | `programs/solidcraft/PROGRAM.md` | `solidcraft` (`solidcraft-cli mcp`) |
+| build123d, Python CAD, "Python ile parça" | `cad-build123d` | `programs/build123d/PROGRAM.md` | `build123d` (build123d-mcp) |
+| FreeCAD | `cad-freecad` | `programs/freecad/PROGRAM.md` | `freecad` (freecad-mcp, FreeCAD must run) |
+| Fusion 360, Fusion, Autodesk Fusion | `cad-fusion360` | `programs/fusion360/PROGRAM.md` | `fusion360` (fusion360-mcp-server, Fusion must run) |
 
 When the program is unclear, use `using-cad-agent` (the bootstrap router skill).
 When a task moves a model between two programs, load `step-exchange` plus the two program skills involved.
+
+Each program has three layers with a primary upstream source (CAD program, MCP server, skills):
+see the "Birincil kaynaklar" table in `programs/<program>/PROGRAM.md`. Prefer the upstream MCP and skills;
+this hub fills the gaps.
 
 ## Cross-program skills
 

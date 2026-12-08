@@ -9,5 +9,5 @@
   "url": null,
   "env": [],
   "source": "https://github.com/neka-nat/freecad-mcp",
-  "note": "Aday sunucu. FreeCAD eklentisi ve RPC sunucusu çalışıyor olmalı. Yayında doğrulanacak."
+  "note": "Birincil kaynak: freecad-mcp. FreeCAD içinde FreeCADMCP eklentisi kurulu ve RPC sunucusu çalışıyor olmalı. Yayında doğrulanacak."
 }

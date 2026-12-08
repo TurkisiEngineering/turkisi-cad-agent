@@ -1,11 +1,15 @@
 ---
 name: build123d
 title: build123d
-description: build123d Python CAD library, used through Python scripts and verification scripts; an MCP server is optional.
+description: build123d Python CAD library, driven through the build123d-mcp server (persistent session, render, measure, export); plain Python scripts remain possible.
 status: stub
-route: python
+route: mcp+python
 units: mm
 skill: cad-build123d
+cad_source: https://github.com/gumyr/build123d
+mcp_source: https://github.com/pzfreo/build123d-mcp
+skill_source: https://github.com/pzfreo/build123d-mcp/tree/main/src/build123d_mcp/skills
+cli: none
 ---
 
 # build123d · program kartı
@@ -22,9 +26,22 @@ _Yayında doldurulacak._
 
 ## Ajan nasıl bağlanır
 
-Asıl yol: skill, yerel Python ortamı ve doğrulama betikleri. MCP gerekmez. İsteğe bağlı bir MCP adayı mcp.json içinde duruyor. Sunucu tanımı: [mcp.json](mcp.json) (durum: stub, yayında doğrulanacak).
+Ajan, build123d-mcp sunucusu üzerinden bağlanır (aday komut `mcp.json` içinde, kaynak: build123d-mcp README). build123d bir Python kütüphanesi olduğu için düz Python betiğiyle de çalışılabilir. Sunucu tanımı: [mcp.json](mcp.json) (durum: stub, yayında doğrulanacak).
 
 _Yayında doldurulacak._
+
+## Birincil kaynaklar
+
+Her programın üç katmanı var: CAD programının kendisi, MCP sunucusu ve skill'ler. Bu program için nereden alınır:
+
+| Katman | Nereden | Not |
+|---|---|---|
+| CAD programı | [gumyr/build123d](https://github.com/gumyr/build123d) | Python kütüphanesi |
+| MCP | [pzfreo/build123d-mcp](https://github.com/pzfreo/build123d-mcp) | uv ile çalışır, repo klonlamak gerekmez |
+| Skill | aynı repo: [`src/build123d_mcp/skills/`](https://github.com/pzfreo/build123d-mcp/tree/main/src/build123d_mcp/skills) | b123d-modeling, b123d-edit, b123d-drawing, b123d-repair ve diğerleri |
+| CLI (isteğe bağlı) | yok | Python betiği aynı işi görür |
+
+Kaynak repodan skill alınırken lisansı ve kaynağı belirtilir. Eksikler seri ilerledikçe bu hub'da tamamlanır.
 
 ## Birimler ve eksenler
 

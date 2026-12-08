@@ -6,6 +6,10 @@ status: stub
 route: <mcp | python | mcp+python>
 units: <mm>
 skill: cad-<program>
+cad_source: <CAD programının adresi>
+mcp_source: <MCP sunucusunun reposu>
+skill_source: <skill'lerin alındığı yer ya da none-upstream>
+cli: <komut satırı aracı ya da none>
 ---
 
 # <Program adı> · program kartı

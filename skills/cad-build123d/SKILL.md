@@ -1,6 +1,6 @@
 ---
 name: cad-build123d
-description: Modelling procedure for build123d, the Python CAD library, run as scripts in a local Python environment with verification scripts. Use when the user mentions build123d, Python CAD or a scripted parametric model (Python ile parça, kodla CAD, betik).
+description: Modelling procedure for build123d, the Python CAD library, through the build123d-mcp server or plain Python scripts. Use when the user mentions build123d, Python CAD or a scripted parametric model (Python ile parça, kodla CAD, betik).
 status: stub
 ---
 
@@ -17,6 +17,8 @@ _Yayında doldurulacak._
 ## Girdi
 
 Program kartı: `programs/build123d/PROGRAM.md`.
+
+Birincil kaynak: `programs/build123d/PROGRAM.md` içindeki "Birincil kaynaklar" tablosu (MCP ve varsa kaynak reponun kendi skill'leri).
 
 _Yayında doldurulacak._
 
