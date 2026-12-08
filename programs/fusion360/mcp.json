@@ -1,0 +1,11 @@
+{
+  "name": "fusion360",
+  "status": "stub",
+  "transport": "http",
+  "command": null,
+  "args": [],
+  "url": "http://127.0.0.1:27182/mcp",
+  "env": [],
+  "source": "https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm",
+  "note": "Autodesk'in resmi yerel Fusion MCP sunucusu. Fusion tercihlerinden açılır, Fusion çalışıyor olmalı. Yayında doğrulanacak."
+}

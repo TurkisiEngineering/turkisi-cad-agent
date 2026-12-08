@@ -1,0 +1,17 @@
+{
+  "name": "build123d",
+  "status": "stub",
+  "transport": "stdio",
+  "command": "uv",
+  "args": [
+    "tool",
+    "run",
+    "--python",
+    "3.12",
+    "build123d-mcp@latest"
+  ],
+  "url": null,
+  "env": [],
+  "source": "https://github.com/pzfreo/build123d-mcp",
+  "note": "İsteğe bağlı aday. Asıl yol skill, Python ortamı ve doğrulama betikleridir, MCP gerekmez. Yayında doğrulanacak."
+}

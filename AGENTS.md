@@ -1,0 +1,88 @@
+# turkisi-cad-agent · agent instructions
+
+This repository is a model-agnostic agent hub for mechanical CAD, by Türkişi Engineering.
+Claude Code, OpenAI Codex and Google Antigravity all read this file. It has three layers:
+
+- `programs/`: one adapter per CAD program (program card, MCP definition, install, conventions, traps, verification).
+- `skills/`: procedures in Agent Skills format (`SKILL.md`), one modelling skill per program plus cross-program skills.
+- `knowledge/`: mechanical engineering reference cards, one topic per card, found through `knowledge/INDEX.md`.
+
+`agents/` defines the roles of the design loop. `shared/` holds rules every skill uses.
+
+## Hard rules
+
+1. **Identify the CAD program first.** Load only that program's skill, program card and MCP server.
+   Never load the skills of other programs. If no program is named and it cannot be inferred, ask.
+2. **Units are mm** unless the program card (`programs/<program>/PROGRAM.md`, key `units`) says otherwise.
+3. **Measure before you claim.** Never report a dimension, volume, mass, clearance or a pass without
+   measuring it in the CAD program. If you cannot measure it, say so. See `shared/measure-before-claim.md`.
+4. **Never edit generated folders or files**: `.claude/`, `.agents/`, `.codex/`, `.mcp.json`, `registry.json`,
+   and the blocks between `<!-- BEGIN GENERATED -->` markers. Edit the source, then run `python tools/sync.py`.
+5. **Stubs are not knowledge.** If a file has `status: stub` (or says "Bu dosya yayında birlikte doldurulacak"),
+   tell the user it is a stub. Do not invent its content, numbers or install steps.
+6. An MCP server is used only when `programs/<program>/mcp.json` has `"status": "active"`.
+7. Never put keys, tokens or passwords in this repository. Local MCP servers listen on localhost only.
+
+## Router: user mentions → skill → program card → MCP server
+
+| User mentions | Skill | Program card | MCP server |
+|---|---|---|---|
+| SolidCraft | `cad-solidcraft` | `programs/solidcraft/PROGRAM.md` | `solidcraft` (from the SolidCraft install) |
+| build123d, Python CAD, "Python ile parça" | `cad-build123d` | `programs/build123d/PROGRAM.md` | none needed, optional `build123d` |
+| FreeCAD | `cad-freecad` | `programs/freecad/PROGRAM.md` | `freecad` |
+| Fusion 360, Fusion, Autodesk Fusion | `cad-fusion360` | `programs/fusion360/PROGRAM.md` | `fusion360` (local, Fusion must run) |
+
+When the program is unclear, use `using-cad-agent` (the bootstrap router skill).
+When a task moves a model between two programs, load `step-exchange` plus the two program skills involved.
+
+## Cross-program skills
+
+| Skill | Use when |
+|---|---|
+| `using-cad-agent` | a CAD task starts and the program is not yet identified |
+| `design-spec` | a new part is requested: write the specification before modelling |
+| `cad-verify` | after every modelling step and before saying a part is done |
+| `design-review` | a model is ready for an independent APPROVED / REVISE review |
+| `dfm-review` | manufacturability for a chosen process (kalıp, sac metal, talaşlı imalat, 3B baskı) |
+| `step-exchange` | exporting or importing STEP and other neutral files |
+| `render-views` | standard views or render images are needed |
+| `technical-drawing` | a dimensioned 2D drawing is needed (teknik resim) |
+| `reverse-engineering` | rebuilding CAD from a part, scan, mesh or photos |
+
+## Design loop (agents/)
+
+spec-writer → cad-modeler → verifier → design-reviewer (APPROVED or REVISE, at most 3 rounds)
+→ dfm-reviewer → drafter / renderer. Details: `agents/README.md`.
+
+## Knowledge cards
+
+1. Read `knowledge/INDEX.md` (one row per card: id, title, domain, when_to_use, status).
+2. Open only the card(s) whose `when_to_use` matches the task. Do not load whole domains.
+3. Use numbers only from a card's "Sayılar" table, with the unit and source of that row.
+   If the card is a stub or the number is missing, say so.
+4. Check the result in CAD with the card's "CAD'de doğrula" recipe.
+
+## Layout
+
+```
+AGENTS.md            this file (source of truth for all tools)
+CLAUDE.md            imports AGENTS.md for Claude Code
+programs/<program>/  PROGRAM.md, mcp.json, install-windows.md, smoke-test.md,
+                     conventions.md, known-traps.md, verify.md, examples/
+skills/<skill>/      SKILL.md, references/, scripts/
+knowledge/<domain>/  one card per topic, index in knowledge/INDEX.md
+agents/              role definitions of the design loop
+shared/              units, measuring, output format, naming, security
+templates/           templates for new skills, programs, cards, agents (not loaded)
+tools/               sync.py, validate.py
+tests/               tests and evals per skill (never inside skill folders)
+.claude/ .agents/ .codex/ .mcp.json registry.json   GENERATED, do not edit
+```
+
+## Commands
+
+- `python tools/sync.py`: regenerate tool-specific copies, MCP configs, registry and index tables.
+- `python tools/sync.py --check`: verify generated files are up to date (CI runs this).
+- `python tools/validate.py`: check frontmatter, file sets, links and style rules.
+
+Run both after editing any source file.

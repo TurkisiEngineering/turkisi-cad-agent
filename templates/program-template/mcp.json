@@ -1,0 +1,11 @@
+{
+  "name": "<program>",
+  "status": "stub",
+  "transport": "<stdio | http>",
+  "command": null,
+  "args": [],
+  "url": null,
+  "env": [],
+  "source": "<kaynak adresi>",
+  "note": "Yayında doğrulanacak."
+}

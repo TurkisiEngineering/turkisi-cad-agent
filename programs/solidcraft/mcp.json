@@ -1,0 +1,11 @@
+{
+  "name": "solidcraft",
+  "status": "stub",
+  "transport": null,
+  "command": null,
+  "args": null,
+  "url": null,
+  "env": [],
+  "source": "SolidCraft kurulumu (SolidCraft kendi MCP sunucusuyla gelir)",
+  "note": "Yayında SolidCraft kurulumundan alınacak. Yayında doğrulanacak."
+}

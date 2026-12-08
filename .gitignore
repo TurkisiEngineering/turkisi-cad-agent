@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# secrets and local overrides
+.env
+.env.*
+*.local.*
+
+# CAD scratch output
+out/

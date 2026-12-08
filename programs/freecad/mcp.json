@@ -1,0 +1,13 @@
+{
+  "name": "freecad",
+  "status": "stub",
+  "transport": "stdio",
+  "command": "uvx",
+  "args": [
+    "freecad-mcp"
+  ],
+  "url": null,
+  "env": [],
+  "source": "https://github.com/neka-nat/freecad-mcp",
+  "note": "Aday sunucu. FreeCAD eklentisi ve RPC sunucusu çalışıyor olmalı. Yayında doğrulanacak."
+}
