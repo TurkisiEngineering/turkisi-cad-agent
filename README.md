@@ -147,9 +147,9 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 | [fastening-joining](knowledge/fastening-joining/) | 7 | 0 |
 | [machine-elements](knowledge/machine-elements/) | 7 | 0 |
 | [materials](knowledge/materials/) | 3 | 0 |
-| [mechanisms](knowledge/mechanisms/) | 7 | 7 |
+| [mechanisms](knowledge/mechanisms/) | 7 | 0 |
 | [tolerancing](knowledge/tolerancing/) | 5 | 0 |
-| **Toplam** | **51** | **14** |
+| **Toplam** | **51** | **7** |
 <!-- END GENERATED:knowledge -->
 
 ## Durum

@@ -46,13 +46,13 @@ Tablo `python tools/sync.py` ile kartların frontmatter'ından üretilir; elle d
 | [material-properties-table](materials/material-properties-table.md) | Material properties table · Malzeme özellikleri tablosu | materials | A calculation or comparison needs a material property value such as density or Young's modulus. | draft |
 | [metals-selection](materials/metals-selection.md) | Metals selection · Metal seçimi | materials | Choosing or comparing steels, aluminium or other alloys for a part (metal seçimi, çelik, alüminyum, paslanmaz). | draft |
 | [plastics-selection](materials/plastics-selection.md) | Plastics selection · Plastik seçimi | materials | Choosing or comparing plastics for a moulded, machined or printed part (plastik seçimi, malzeme seçimi). | draft |
-| [belts-and-pulleys](mechanisms/belts-and-pulleys.md) | Belts and pulleys · Kayışlar ve kasnaklar | mechanisms | Designing a belt drive or choosing pulleys. | stub |
-| [cams](mechanisms/cams.md) | Cams · Kamlar | mechanisms | Designing a cam profile or a follower. | stub |
-| [gears](mechanisms/gears.md) | Gears · Dişliler | mechanisms | Designing or selecting a gear pair or a gear train. | stub |
-| [kinematics-and-motion-analysis](mechanisms/kinematics-and-motion-analysis.md) | Kinematics and motion analysis · Kinematik ve hareket analizi | mechanisms | Checking range of motion, clearance during motion or the path of a mechanism. | stub |
-| [lead-screws](mechanisms/lead-screws.md) | Lead screws · Hareket vidaları | mechanisms | Converting rotation to linear motion with a screw. | stub |
-| [linkages](mechanisms/linkages.md) | Linkages · Uzuvlu mekanizmalar | mechanisms | Designing a lever, four-bar or slider-crank motion. | stub |
-| [mechanisms-overview](mechanisms/mechanisms-overview.md) | Mechanisms overview · Mekanizmalara genel bakış | mechanisms | Starting a design that must move and choosing a mechanism type. | stub |
+| [belts-and-pulleys](mechanisms/belts-and-pulleys.md) | Belts and pulleys · Kayışlar ve kasnaklar | mechanisms | Designing a belt drive, choosing a timing belt profile or pulleys, or setting a centre distance. | draft |
+| [cams](mechanisms/cams.md) | Cams · Kamlar | mechanisms | Designing a cam profile or a follower, choosing a motion law or sizing the base circle. | draft |
+| [gears](mechanisms/gears.md) | Gears · Dişliler | mechanisms | Designing or selecting a gear pair or a gear train, or modelling gear teeth and centre distances. | draft |
+| [kinematics-and-motion-analysis](mechanisms/kinematics-and-motion-analysis.md) | Kinematics and motion analysis · Kinematik ve hareket analizi | mechanisms | Checking range of motion, clearance during motion, the path of a mechanism or whether an assembly is properly constrained. | draft |
+| [lead-screws](mechanisms/lead-screws.md) | Lead screws · Hareket vidaları | mechanisms | Converting rotation to linear motion with a screw, choosing a trapezoidal or ball screw, or checking whether a screw holds its load. | draft |
+| [linkages](mechanisms/linkages.md) | Linkages · Uzuvlu mekanizmalar | mechanisms | Designing a lever, four-bar or slider-crank motion, or checking that a linkage can rotate fully and transmit force well. | draft |
+| [mechanisms-overview](mechanisms/mechanisms-overview.md) | Mechanisms overview · Mekanizmalara genel bakış | mechanisms | Starting a design that must move and choosing a mechanism type before opening the detailed mechanism card. | draft |
 | [gdt-basics](tolerancing/gdt-basics.md) | GD&T basics · Geometrik toleranslandırma temelleri | tolerancing | Specifying or reading form, orientation, location or runout tolerances. | draft |
 | [general-tolerances-iso-2768](tolerancing/general-tolerances-iso-2768.md) | General tolerances ISO 2768 · Genel toleranslar ISO 2768 | tolerancing | A drawing needs a general tolerance class or untoleranced dimensions must be interpreted. | draft |
 | [iso-286-fits](tolerancing/iso-286-fits.md) | ISO 286 limits and fits · ISO 286 geçmeler | tolerancing | Choosing a fit between a shaft and a hole or reading a fit designation. | draft |

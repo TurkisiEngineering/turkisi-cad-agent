@@ -901,128 +901,167 @@
       "when_to_use": "Choosing or comparing plastics for a moulded, machined or printed part (plastik seçimi, malzeme seçimi)."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "mechanisms",
       "id": "belts-and-pulleys",
       "keywords": [
         "belt",
         "pulley",
         "timing belt",
+        "GT2",
+        "HTD",
+        "V-belt",
         "kayış",
         "kasnak",
-        "triger kayışı"
+        "triger kayışı",
+        "dişli kayış",
+        "V kayış"
       ],
       "layer": "knowledge",
       "path": "knowledge/mechanisms/belts-and-pulleys.md",
-      "status": "stub",
-      "summary": "Scope of timing belt and friction belt drives.",
+      "status": "draft",
+      "summary": "Timing belt pitches, teeth in mesh, efficiency of synchronous and V-belt drives and how to lay out a belt drive.",
       "title": "Belts and pulleys · Kayışlar ve kasnaklar",
-      "when_to_use": "Designing a belt drive or choosing pulleys."
+      "when_to_use": "Designing a belt drive, choosing a timing belt profile or pulleys, or setting a centre distance."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "mechanisms",
       "id": "cams",
       "keywords": [
         "cam",
         "follower",
+        "pressure angle",
+        "base circle",
+        "cycloidal motion",
         "kam",
-        "izleyici"
+        "izleyici",
+        "basınç açısı",
+        "temel daire",
+        "sikloidal hareket"
       ],
       "layer": "knowledge",
       "path": "knowledge/mechanisms/cams.md",
-      "status": "stub",
-      "summary": "Scope of cam and follower types and their motion laws.",
+      "status": "draft",
+      "summary": "Cam and follower types, motion laws, pressure angle limits, base circle sizing and undercutting of the cam profile.",
       "title": "Cams · Kamlar",
-      "when_to_use": "Designing a cam profile or a follower."
+      "when_to_use": "Designing a cam profile or a follower, choosing a motion law or sizing the base circle."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "mechanisms",
       "id": "gears",
       "keywords": [
         "gear",
         "module",
+        "pressure angle",
+        "undercut",
+        "involute",
         "dişli",
         "modül",
-        "dişli çark"
+        "dişli çark",
+        "basınç açısı",
+        "alt kesilme",
+        "evolvent"
       ],
       "layer": "knowledge",
       "path": "knowledge/mechanisms/gears.md",
-      "status": "stub",
-      "summary": "Scope of spur, helical, bevel and worm gears and their geometry.",
+      "status": "draft",
+      "summary": "Involute spur gear geometry, standard modules and pressure angle, undercut limits and the efficiency of common gear types.",
       "title": "Gears · Dişliler",
-      "when_to_use": "Designing or selecting a gear pair or a gear train."
+      "when_to_use": "Designing or selecting a gear pair or a gear train, or modelling gear teeth and centre distances."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "mechanisms",
       "id": "kinematics-and-motion-analysis",
       "keywords": [
         "kinematics",
         "motion study",
+        "degrees of freedom",
+        "mobility",
+        "Gruebler",
+        "interference",
         "kinematik",
-        "hareket analizi"
+        "hareket analizi",
+        "serbestlik derecesi",
+        "girişim",
+        "hareket etüdü"
       ],
       "layer": "knowledge",
       "path": "knowledge/mechanisms/kinematics-and-motion-analysis.md",
-      "status": "stub",
-      "summary": "Scope of position, velocity and interference checks of moving assemblies.",
+      "status": "draft",
+      "summary": "Degrees of freedom of mechanisms and joints, the mobility criterion, and position, range of motion and interference checks of moving assemblies.",
       "title": "Kinematics and motion analysis · Kinematik ve hareket analizi",
-      "when_to_use": "Checking range of motion, clearance during motion or the path of a mechanism."
+      "when_to_use": "Checking range of motion, clearance during motion, the path of a mechanism or whether an assembly is properly constrained."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "mechanisms",
       "id": "lead-screws",
       "keywords": [
         "lead screw",
         "ball screw",
+        "trapezoidal thread",
+        "Acme",
+        "self-locking",
         "hareket vidası",
         "trapez vida",
-        "bilyalı vida"
+        "bilyalı vida",
+        "kendini kilitleme"
       ],
       "layer": "knowledge",
       "path": "knowledge/mechanisms/lead-screws.md",
-      "status": "stub",
-      "summary": "Scope of lead screws and ball screws for linear motion.",
+      "status": "draft",
+      "summary": "Trapezoidal, Acme and ball screws for linear motion, their thread forms, efficiency, friction and self-locking behaviour.",
       "title": "Lead screws · Hareket vidaları",
-      "when_to_use": "Converting rotation to linear motion with a screw."
+      "when_to_use": "Converting rotation to linear motion with a screw, choosing a trapezoidal or ball screw, or checking whether a screw holds its load."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "mechanisms",
       "id": "linkages",
       "keywords": [
         "linkage",
         "four-bar",
         "slider-crank",
+        "Grashof",
+        "transmission angle",
+        "dead centre",
         "dört çubuk",
-        "krank biyel"
+        "krank biyel",
+        "uzuvlu mekanizma",
+        "iletim açısı",
+        "ölü nokta"
       ],
       "layer": "knowledge",
       "path": "knowledge/mechanisms/linkages.md",
-      "status": "stub",
-      "summary": "Scope of four-bar, slider-crank and other linkages.",
+      "status": "draft",
+      "summary": "Four-bar and slider-crank linkages, the Grashof condition, linkage types, dead centres and the transmission angle.",
       "title": "Linkages · Uzuvlu mekanizmalar",
-      "when_to_use": "Designing a lever, four-bar or slider-crank motion."
+      "when_to_use": "Designing a lever, four-bar or slider-crank motion, or checking that a linkage can rotate fully and transmit force well."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "mechanisms",
       "id": "mechanisms-overview",
       "keywords": [
         "mechanism",
         "motion",
+        "transmission",
+        "efficiency",
         "mekanizma",
-        "hareket"
+        "hareket",
+        "güç aktarımı",
+        "verim",
+        "hareket dönüşümü"
       ],
       "layer": "knowledge",
       "path": "knowledge/mechanisms/mechanisms-overview.md",
-      "status": "stub",
-      "summary": "Scope of common motion conversion mechanisms and how to choose between them.",
+      "status": "draft",
+      "summary": "Common motion conversion mechanisms (gears, belts, screws, linkages, cams), what each converts and how to choose between them.",
       "title": "Mechanisms overview · Mekanizmalara genel bakış",
-      "when_to_use": "Starting a design that must move and choosing a mechanism type."
+      "when_to_use": "Starting a design that must move and choosing a mechanism type before opening the detailed mechanism card."
     },
     {
       "confidence": "medium",
