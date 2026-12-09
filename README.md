@@ -154,14 +154,18 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 
 ## Durum
 
-8 Aralık 2026 itibarıyla:
+9 Aralık 2026 itibarıyla:
 
 - **Program kartları, skill'ler, roller, ortak kurallar:** ilk taslak (draft) yazıldı, birincil kaynaklardan.
 - **SolidCraft ve build123d:** MCP sunucusu bir Windows makinede çalıştırıldı, duman testi parçası ölçüldü
   (40 x 30 x 10 mm blok, Ø8 delik, 11497.345 mm³). Bu ikisi `active`.
 - **FreeCAD ve Fusion 360:** kaynak depolardan yazıldı, henüz hiçbir makinede denenmedi. MCP kayıtları `stub`;
   her sayfanın başında "bu makinede denenmedi" notu var. Duman testi geçince `active` yapılır.
-- **Bilgi kartları (51):** hepsi stub. Sayılar yalnız kaynağıyla girer; seride birlikte yazılıyor.
+- **SolidCraft ve build123d, ikinci makine:** 9 Aralık 2026'da sıfır kurulumla yeniden denendi, iki program da
+  geçti. build123d için ajansız MCP testi eklendi: `skills/cad-build123d/scripts/mcp_smoke.py`.
+- **Bilgi kartları (51):** hepsi taslak (draft). Her sayı açılıp okunmuş bir kaynağa bağlı, tek kaynaklı satırlar
+  işaretli. Hiçbiri henüz gözden geçirilmiş (reviewed) değil; seride birlikte gözden geçiriliyor.
+- **Testler:** `tests/` altında üç test var (build123d MCP, `verify_table.py`, `step_header.py`), hepsi koşuldu.
 - Codex ve Antigravity ile uçtan uca deneme henüz yapılmadı.
 
 İçerik "Sıfırdan Yapay Zekâ ile CAD" serisinde canlı yayında, öğrencilerle birlikte gelişiyor.
