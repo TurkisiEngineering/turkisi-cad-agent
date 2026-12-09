@@ -12,7 +12,15 @@ Her komutun yanında bir işaret var: "bu makinede denendi (8 Aralık 2026)" ya 
 - Windows 10 ya da 11, x64 (ARM64 ve 32 bit için ayrı MSI var; kaynak: `docs/downloads.md`).
 - Ajan aracı: Claude Code, Codex ya da Antigravity.
 - Python 3: yalnız bu hub'ın araçları ve `skills/cad-solidcraft/scripts/mcp_smoke.py` için (standart kütüphane yeter).
-- Yönetici hakkı gerekip gerekmediği: bilinmiyor: yayında bakılacak.
+- Yönetici hakkı: gerekmez, kullanıcı bazlı kurulum seçilirse. Sessiz kurulumda (`/qn`) MSI varsayılan olarak
+  bütün kullanıcılar için kurmaya çalışır ve yönetici hakkı olmadan `Error 1925` ile düşer (çıkış kodu 1603).
+  Kullanıcı bazlı sessiz kurulum yönetici hakkı istemeden geçer (bu makinede denendi, 9 Aralık 2026, SolidCraft 0.59.0):
+
+  ```powershell
+  msiexec /i solidcraft-windows-x64.msi /qn ALLUSERS=2 MSIINSTALLPERUSER=1
+  ```
+
+  Program `%LOCALAPPDATA%\Programs\SolidCraft\` altına kurulur ve bu klasör kullanıcı `PATH`'ine eklenir.
 
 ## Kurulum adımları
 
