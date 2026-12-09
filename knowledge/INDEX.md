@@ -36,13 +36,13 @@ Tablo `python tools/sync.py` ile kartların frontmatter'ından üretilir; elle d
 | [snap-fits](fastening-joining/snap-fits.md) | Snap fits · Klipsli bağlantılar | fastening-joining | Designing a clip or latch that joins plastic parts without screws. | draft |
 | [threaded-inserts-and-bosses](fastening-joining/threaded-inserts-and-bosses.md) | Threaded inserts and bosses · Dişli insertler ve vida kuleleri | fastening-joining | Designing a screw boss or choosing an insert for a plastic or printed part. | draft |
 | [welding](fastening-joining/welding.md) | Welding · Kaynak | fastening-joining | Designing a welded assembly or reading weld symbols. | draft |
-| [bearings](machine-elements/bearings.md) | Bearings · Rulmanlar ve yataklar | machine-elements | Supporting a rotating shaft or choosing a bearing. | stub |
-| [couplings](machine-elements/couplings.md) | Couplings · Kaplinler | machine-elements | Connecting two shafts or a motor to a shaft. | stub |
-| [ip-ratings](machine-elements/ip-ratings.md) | IP ratings · IP koruma sınıfları | machine-elements | An enclosure must meet a water or dust protection level. | stub |
-| [living-hinges](machine-elements/living-hinges.md) | Living hinges · Film menteşeler | machine-elements | A lid or flap must bend without a separate hinge. | stub |
-| [seals-and-gaskets](machine-elements/seals-and-gaskets.md) | Seals and gaskets · Contalar ve keçeler | machine-elements | Sealing a joint against water, dust or fluid. | stub |
-| [shafts-and-keys](machine-elements/shafts-and-keys.md) | Shafts and keys · Miller ve kamalar | machine-elements | Designing a shaft or connecting a hub to a shaft. | stub |
-| [springs](machine-elements/springs.md) | Springs · Yaylar | machine-elements | Choosing or designing a spring. | stub |
+| [bearings](machine-elements/bearings.md) | Bearings · Rulmanlar ve yataklar | machine-elements | Supporting a rotating shaft, choosing a bearing or modelling its shaft seat and housing bore. | draft |
+| [couplings](machine-elements/couplings.md) | Couplings · Kaplinler | machine-elements | Connecting two shafts or a motor to a shaft, or modelling the space for a coupling. | draft |
+| [ip-ratings](machine-elements/ip-ratings.md) | IP ratings · IP koruma sınıfları | machine-elements | An enclosure must meet a water or dust protection level or an IP code must be read or specified. | draft |
+| [living-hinges](machine-elements/living-hinges.md) | Living hinges · Film menteşeler | machine-elements | A lid or flap must bend without a separate hinge, in a moulded or 3D printed part. | draft |
+| [seals-and-gaskets](machine-elements/seals-and-gaskets.md) | Seals and gaskets · Contalar ve keçeler | machine-elements | Sealing a joint against water, dust or fluid, or sizing an O-ring groove. | draft |
+| [shafts-and-keys](machine-elements/shafts-and-keys.md) | Shafts and keys · Miller ve kamalar | machine-elements | Designing a shaft, sizing a keyway or a retaining ring groove, or connecting a hub to a shaft. | draft |
+| [springs](machine-elements/springs.md) | Springs · Yaylar | machine-elements | Choosing or designing a spring or modelling the space a spring needs. | draft |
 | [material-properties-table](materials/material-properties-table.md) | Material properties table · Malzeme özellikleri tablosu | materials | A calculation or comparison needs a material property value. | stub |
 | [metals-selection](materials/metals-selection.md) | Metals selection · Metal seçimi | materials | Choosing or comparing steels, aluminium or other alloys for a part. | stub |
 | [plastics-selection](materials/plastics-selection.md) | Plastics selection · Plastik seçimi | materials | Choosing or comparing plastics for a moulded or printed part. | stub |

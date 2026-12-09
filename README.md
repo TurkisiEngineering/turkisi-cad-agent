@@ -145,11 +145,11 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 | [dfm-other](knowledge/dfm-other/) | 3 | 3 |
 | [enclosures](knowledge/enclosures/) | 5 | 5 |
 | [fastening-joining](knowledge/fastening-joining/) | 7 | 0 |
-| [machine-elements](knowledge/machine-elements/) | 7 | 7 |
+| [machine-elements](knowledge/machine-elements/) | 7 | 0 |
 | [materials](knowledge/materials/) | 3 | 3 |
 | [mechanisms](knowledge/mechanisms/) | 7 | 7 |
 | [tolerancing](knowledge/tolerancing/) | 5 | 0 |
-| **Toplam** | **51** | **27** |
+| **Toplam** | **51** | **20** |
 <!-- END GENERATED:knowledge -->
 
 ## Durum

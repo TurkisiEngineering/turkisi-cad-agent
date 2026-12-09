@@ -630,128 +630,164 @@
       "when_to_use": "Designing a welded assembly or reading weld symbols."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "machine-elements",
       "id": "bearings",
       "keywords": [
         "bearing",
         "ball bearing",
+        "deep groove",
         "bushing",
+        "abutment",
         "rulman",
         "yatak",
-        "burç"
+        "burç",
+        "rulman yatağı",
+        "omuz"
       ],
       "layer": "knowledge",
       "path": "knowledge/machine-elements/bearings.md",
-      "status": "stub",
-      "summary": "Scope of rolling and plain bearings, their selection and housing design.",
+      "status": "draft",
+      "summary": "Scope of rolling and plain bearings, their selection, boundary dimensions, shaft and housing fits and abutment design.",
       "title": "Bearings · Rulmanlar ve yataklar",
-      "when_to_use": "Supporting a rotating shaft or choosing a bearing."
+      "when_to_use": "Supporting a rotating shaft, choosing a bearing or modelling its shaft seat and housing bore."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "machine-elements",
       "id": "couplings",
       "keywords": [
         "coupling",
         "shaft coupling",
-        "kaplin"
+        "jaw coupling",
+        "spider",
+        "misalignment",
+        "kaplin",
+        "esnek kaplin",
+        "kavrama",
+        "eksen kaçıklığı"
       ],
       "layer": "knowledge",
       "path": "knowledge/machine-elements/couplings.md",
-      "status": "stub",
-      "summary": "Scope of rigid and flexible shaft couplings.",
+      "status": "draft",
+      "summary": "Scope of rigid and flexible shaft couplings, their misalignment capacity and mounting gap.",
       "title": "Couplings · Kaplinler",
-      "when_to_use": "Connecting two shafts or a motor to a shaft."
+      "when_to_use": "Connecting two shafts or a motor to a shaft, or modelling the space for a coupling."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "machine-elements",
       "id": "ip-ratings",
       "keywords": [
         "IP rating",
+        "IP code",
         "ingress protection",
+        "IEC 60529",
+        "enclosure",
         "IP sınıfı",
-        "su geçirmezlik"
+        "su geçirmezlik",
+        "toz geçirmezlik",
+        "koruma sınıfı"
       ],
       "layer": "knowledge",
       "path": "knowledge/machine-elements/ip-ratings.md",
-      "status": "stub",
-      "summary": "Scope of ingress protection ratings and what they ask from an enclosure.",
+      "status": "draft",
+      "summary": "Scope of ingress protection codes, the meaning of each digit and the test each digit stands for.",
       "title": "IP ratings · IP koruma sınıfları",
-      "when_to_use": "An enclosure must meet a water or dust protection level."
+      "when_to_use": "An enclosure must meet a water or dust protection level or an IP code must be read or specified."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "machine-elements",
       "id": "living-hinges",
       "keywords": [
         "living hinge",
         "film hinge",
+        "polypropylene",
+        "flip-top",
         "film menteşe",
-        "esnek menteşe"
+        "esnek menteşe",
+        "kalıp",
+        "plastik enjeksiyon"
       ],
       "layer": "knowledge",
       "path": "knowledge/machine-elements/living-hinges.md",
-      "status": "stub",
-      "summary": "Scope of thin flexible hinges moulded or printed in one piece with the part.",
+      "status": "draft",
+      "summary": "Scope of thin flexible hinges moulded or printed in one piece with the part, covering hinge thickness, land length, radii and material choice.",
       "title": "Living hinges · Film menteşeler",
-      "when_to_use": "A lid or flap must bend without a separate hinge."
+      "when_to_use": "A lid or flap must bend without a separate hinge, in a moulded or 3D printed part."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "machine-elements",
       "id": "seals-and-gaskets",
       "keywords": [
         "seal",
         "gasket",
         "O-ring",
+        "gland",
+        "groove",
+        "squeeze",
         "conta",
         "keçe",
-        "oring"
+        "oring",
+        "o-ring kanalı",
+        "sızdırmazlık"
       ],
       "layer": "knowledge",
       "path": "knowledge/machine-elements/seals-and-gaskets.md",
-      "status": "stub",
-      "summary": "Scope of O-rings, gaskets and seal groove design.",
+      "status": "draft",
+      "summary": "Scope of O-rings, gaskets and seal groove design, covering squeeze, stretch, gland fill and sealing surface finish.",
       "title": "Seals and gaskets · Contalar ve keçeler",
-      "when_to_use": "Sealing a joint against water, dust or fluid."
+      "when_to_use": "Sealing a joint against water, dust or fluid, or sizing an O-ring groove."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "machine-elements",
       "id": "shafts-and-keys",
       "keywords": [
         "shaft",
         "key",
+        "parallel key",
+        "keyway",
         "spline",
+        "circlip",
+        "retaining ring",
         "mil",
         "kama",
-        "kamalı mil"
+        "kama kanalı",
+        "kamalı mil",
+        "segman"
       ],
       "layer": "knowledge",
       "path": "knowledge/machine-elements/shafts-and-keys.md",
-      "status": "stub",
-      "summary": "Scope of shaft design, keys, splines and retaining features.",
+      "status": "draft",
+      "summary": "Scope of shaft design, parallel keys and keyways, retaining ring grooves and hub connections.",
       "title": "Shafts and keys · Miller ve kamalar",
-      "when_to_use": "Designing a shaft or connecting a hub to a shaft."
+      "when_to_use": "Designing a shaft, sizing a keyway or a retaining ring groove, or connecting a hub to a shaft."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "machine-elements",
       "id": "springs",
       "keywords": [
         "spring",
+        "compression spring",
+        "spring index",
+        "buckling",
+        "solid height",
         "yay",
         "basma yayı",
-        "çekme yayı"
+        "çekme yayı",
+        "burulma yayı",
+        "yay indeksi"
       ],
       "layer": "knowledge",
       "path": "knowledge/machine-elements/springs.md",
-      "status": "stub",
-      "summary": "Scope of compression, extension, torsion and flat springs.",
+      "status": "draft",
+      "summary": "Scope of helical compression springs and other spring types, covering spring index, solid height, buckling and stress limits.",
       "title": "Springs · Yaylar",
-      "when_to_use": "Choosing or designing a spring."
+      "when_to_use": "Choosing or designing a spring or modelling the space a spring needs."
     },
     {
       "confidence": "none",
