@@ -1,0 +1,9 @@
+{
+  "V0": 1,
+  "V1": {"value": 11748.673, "how": "kısa delik durumu: silindir yüksekliği 5, elle hesap 12000 - π × 4² × 5"},
+  "V2": [-20.0, 20.0],
+  "D1": 40.0,
+  "D2": 30.0,
+  "D3": 10.0,
+  "D4": {"value": null, "how": "bilerek boş: ÖLÇÜLEMEDİ satırını denemek için"}
+}

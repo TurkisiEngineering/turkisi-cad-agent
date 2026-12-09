@@ -93,6 +93,30 @@ kaynak: bu hub'ın `tools/sync.py` çıktı biçimi, bu makinede Antigravity ile
 
 Bağlandı mı: ajana "build123d MCP araçlarını listele" de. Listede `execute`, `measure`, `validate`, `export` görmelisin.
 
+Ajan olmadan sunucunun cevap verdiğini görmek için (hub kökünde):
+
+```
+python skills/cad-build123d/scripts/mcp_smoke.py
+```
+
+Betik yalnız standart kütüphaneyle sunucuyu stdio üzerinden başlatır, `initialize` ve `tools/list` çağırır,
+`execute` ile bloğu ve deliği kurar, `measure` ve `validate` ile ölçüp elle hesapla karşılaştırır. Başka bir
+başlatma komutu için `--server "<komut>"` ver. Bu makinede denendi (9 Aralık 2026). Gerçek çıktı (araç listesi
+kısaltıldı):
+
+```
+server: build123d-mcp 0.3.91, protocol 2025-06-18
+tools (48): analyze_printability, bank_candidate, compare, ... validate, version, view_axes, workflow_hints
+version: build123d-mcp: 0.3.91, build123d: 0.13.0
+volume: measured 11497.345 mm3, expected 11497.345 mm3, diff 0.0000 %
+bbox size: [40.0, 30.0, 10.0] mm, faces: 7 (expected 7)
+hole: diameter 8.000 mm, axis [0.0, 0.0, 1.0]
+validate: Validity gate: PASS, n_solids 1, brep_valid True
+PASS
+```
+
+Test kaydı: `tests/cad-build123d/block-with-hole-mcp.md`.
+
 ### 3. Ajana parça yaptır ve ölçtür (2 dakika)
 
 Ajana şu metni yapıştır:
@@ -164,4 +188,5 @@ Testi yapan şu satırı doldurur (yayın notuna ya da PR açıklamasına):
 tarih | işletim sistemi | ajan aracı | build123d-mcp sürümü | ölçülen hacim | validate | sonuç
 2026-12-08 | Windows 11 | elle stdio istemcisi + düz Python | 0.3.91 | 11497.3452 | PASS | geçti
 2026-12-09 | Windows 11 Pro (sıfır kurulum: uv 0.13.13, build123d 0.14.0) | düz Python (`uv run --with build123d`) + measure.py | 0.3.91 | 11497.3452 | is_valid True | geçti
+2026-12-09 | Windows 11 Pro, Python 3.12 | `mcp_smoke.py` (ajansız stdio istemcisi) | 0.3.91 (build123d 0.13.0) | 11497.3452 | PASS | geçti
 ```

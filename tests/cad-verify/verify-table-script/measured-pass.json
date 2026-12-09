@@ -1,0 +1,9 @@
+{
+  "V0": {"value": 1, "how": "validate n_solids (build123d-mcp 0.3.91, 2026-12-09)"},
+  "V1": {"value": 11497.3452, "how": "measure volume (build123d-mcp 0.3.91, 2026-12-09)"},
+  "V2": {"value": [-20.0, 20.0], "how": "measure bbox xmin, xmax"},
+  "D1": {"value": 40.0, "how": "measure bbox xsize"},
+  "D2": {"value": 30.0, "how": "measure bbox ysize"},
+  "D3": {"value": 10.0, "how": "measure bbox zsize"},
+  "D4": {"value": 8.0, "how": "measure face_inventory Cylinder diameter"}
+}

@@ -879,90 +879,102 @@
       "when_to_use": "Starting a design that must move and choosing a mechanism type."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "tolerancing",
       "id": "gdt-basics",
       "keywords": [
         "GD&T",
         "GPS",
         "datum",
+        "feature control frame",
         "geometrik tolerans",
-        "referans"
+        "referans",
+        "tolerans çerçevesi"
       ],
       "layer": "knowledge",
       "path": "knowledge/tolerancing/gdt-basics.md",
-      "status": "stub",
-      "summary": "Scope of geometric tolerancing symbols, datums and feature control frames.",
+      "status": "draft",
+      "summary": "Geometric characteristic symbols and their categories, datums, datum precedence and feature control frames.",
       "title": "GD&T basics · Geometrik toleranslandırma temelleri",
       "when_to_use": "Specifying or reading form, orientation, location or runout tolerances."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "tolerancing",
       "id": "general-tolerances-iso-2768",
       "keywords": [
         "general tolerance",
         "title block tolerance",
-        "genel tolerans"
+        "ISO 2768-m",
+        "genel tolerans",
+        "antet toleransı"
       ],
       "layer": "knowledge",
       "path": "knowledge/tolerancing/general-tolerances-iso-2768.md",
-      "status": "stub",
-      "summary": "Scope of general tolerances for dimensions that carry no individual tolerance.",
+      "status": "draft",
+      "summary": "General tolerance classes for linear and angular dimensions that carry no individual tolerance, and the status of the withdrawn geometric part.",
       "title": "General tolerances ISO 2768 · Genel toleranslar ISO 2768",
       "when_to_use": "A drawing needs a general tolerance class or untoleranced dimensions must be interpreted."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "tolerancing",
       "id": "iso-286-fits",
       "keywords": [
         "fit",
         "limits and fits",
         "hole basis",
+        "H7",
         "geçme",
         "tolerans",
         "mil",
-        "delik"
+        "delik",
+        "sıkı geçme",
+        "boşluklu geçme"
       ],
       "layer": "knowledge",
       "path": "knowledge/tolerancing/iso-286-fits.md",
-      "status": "stub",
-      "summary": "Scope of the ISO system of limits and fits for holes and shafts.",
+      "status": "draft",
+      "summary": "The ISO system of limits and fits for holes and shafts, hole basis designations and common clearance, transition and interference fits.",
       "title": "ISO 286 limits and fits · ISO 286 geçmeler",
       "when_to_use": "Choosing a fit between a shaft and a hole or reading a fit designation."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "tolerancing",
       "id": "surface-finish",
       "keywords": [
         "surface roughness",
         "Ra",
+        "N grade",
+        "surface texture symbol",
         "yüzey pürüzlülüğü",
         "yüzey kalitesi"
       ],
       "layer": "knowledge",
       "path": "knowledge/tolerancing/surface-finish.md",
-      "status": "stub",
-      "summary": "Scope of surface roughness parameters, symbols and the processes that reach them.",
+      "status": "draft",
+      "summary": "Surface roughness parameters, drawing symbols, legacy roughness grade numbers and the roughness that common processes reach.",
       "title": "Surface finish · Yüzey pürüzlülüğü",
       "when_to_use": "Specifying surface roughness on a drawing or matching finish to function."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "tolerancing",
       "id": "tolerance-stack-up",
       "keywords": [
         "stack-up",
         "tolerance chain",
+        "worst case",
+        "RSS",
         "tolerans zinciri",
-        "montaj boşluğu"
+        "montaj boşluğu",
+        "en kötü durum"
       ],
       "layer": "knowledge",
       "path": "knowledge/tolerancing/tolerance-stack-up.md",
-      "status": "stub",
-      "summary": "Scope of worst case and statistical tolerance stack-up analysis.",
+      "status": "draft",
+      "summary": "One dimensional worst case and root sum square tolerance stack-up of a dimension loop across assembled parts.",
       "title": "Tolerance stack-up · Tolerans zinciri",
       "when_to_use": "Checking whether an assembly gap or fit holds across part tolerances."
     }

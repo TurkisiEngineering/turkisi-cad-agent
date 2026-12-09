@@ -10,6 +10,7 @@ Bu skill'in çalıştırdığı yardımcı betikler. Yalnız Python standart kü
 | Betik | Ne yapar |
 |---|---|
 | `measure.py` | Bir STEP dosyasını build123d ile ölçer: katı sayısı, `is_valid`, hacim (mm3), alan (mm2), sınır kutusu (min, max, boyut), yüz ve kenar sayısı. İsteğe bağlı beklenen hacim ve kutu ile karşılaştırır; tutmazsa çıkış kodu 1. Çıktı JSON. |
+| `mcp_smoke.py` | build123d-mcp sunucusunu stdio ile başlatır (yalnız standart kütüphane), el sıkışır, araçları listeler, `execute` ile 40 x 30 x 10 blok + Ø8 delik kurar, `measure` ve `validate` ile ölçüp elle hesapla karşılaştırır; son satır PASS ya da FAIL, çıkış kodu 0 ya da 1. Dosya yazmaz. |
 
 ## Nasıl çalıştırılır
 

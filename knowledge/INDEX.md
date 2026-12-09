@@ -53,9 +53,9 @@ Tablo `python tools/sync.py` ile kartların frontmatter'ından üretilir; elle d
 | [lead-screws](mechanisms/lead-screws.md) | Lead screws · Hareket vidaları | mechanisms | Converting rotation to linear motion with a screw. | stub |
 | [linkages](mechanisms/linkages.md) | Linkages · Uzuvlu mekanizmalar | mechanisms | Designing a lever, four-bar or slider-crank motion. | stub |
 | [mechanisms-overview](mechanisms/mechanisms-overview.md) | Mechanisms overview · Mekanizmalara genel bakış | mechanisms | Starting a design that must move and choosing a mechanism type. | stub |
-| [gdt-basics](tolerancing/gdt-basics.md) | GD&T basics · Geometrik toleranslandırma temelleri | tolerancing | Specifying or reading form, orientation, location or runout tolerances. | stub |
-| [general-tolerances-iso-2768](tolerancing/general-tolerances-iso-2768.md) | General tolerances ISO 2768 · Genel toleranslar ISO 2768 | tolerancing | A drawing needs a general tolerance class or untoleranced dimensions must be interpreted. | stub |
-| [iso-286-fits](tolerancing/iso-286-fits.md) | ISO 286 limits and fits · ISO 286 geçmeler | tolerancing | Choosing a fit between a shaft and a hole or reading a fit designation. | stub |
-| [surface-finish](tolerancing/surface-finish.md) | Surface finish · Yüzey pürüzlülüğü | tolerancing | Specifying surface roughness on a drawing or matching finish to function. | stub |
-| [tolerance-stack-up](tolerancing/tolerance-stack-up.md) | Tolerance stack-up · Tolerans zinciri | tolerancing | Checking whether an assembly gap or fit holds across part tolerances. | stub |
+| [gdt-basics](tolerancing/gdt-basics.md) | GD&T basics · Geometrik toleranslandırma temelleri | tolerancing | Specifying or reading form, orientation, location or runout tolerances. | draft |
+| [general-tolerances-iso-2768](tolerancing/general-tolerances-iso-2768.md) | General tolerances ISO 2768 · Genel toleranslar ISO 2768 | tolerancing | A drawing needs a general tolerance class or untoleranced dimensions must be interpreted. | draft |
+| [iso-286-fits](tolerancing/iso-286-fits.md) | ISO 286 limits and fits · ISO 286 geçmeler | tolerancing | Choosing a fit between a shaft and a hole or reading a fit designation. | draft |
+| [surface-finish](tolerancing/surface-finish.md) | Surface finish · Yüzey pürüzlülüğü | tolerancing | Specifying surface roughness on a drawing or matching finish to function. | draft |
+| [tolerance-stack-up](tolerancing/tolerance-stack-up.md) | Tolerance stack-up · Tolerans zinciri | tolerancing | Checking whether an assembly gap or fit holds across part tolerances. | draft |
 <!-- END GENERATED:knowledge-index -->

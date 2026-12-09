@@ -148,8 +148,8 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 | [machine-elements](knowledge/machine-elements/) | 7 | 7 |
 | [materials](knowledge/materials/) | 3 | 3 |
 | [mechanisms](knowledge/mechanisms/) | 7 | 7 |
-| [tolerancing](knowledge/tolerancing/) | 5 | 5 |
-| **Toplam** | **51** | **51** |
+| [tolerancing](knowledge/tolerancing/) | 5 | 0 |
+| **Toplam** | **51** | **46** |
 <!-- END GENERATED:knowledge -->
 
 ## Durum
