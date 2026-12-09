@@ -329,59 +329,87 @@
       "when_to_use": "A feature cannot release in the main mould opening direction, such as a side hole, clip, hook, internal lip or thread."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "dfm-other",
       "id": "die-casting-dfm",
       "keywords": [
         "die casting",
+        "high pressure die casting",
+        "wall thickness",
+        "draft angle",
+        "fillet",
+        "rib",
+        "aluminium",
+        "zinc",
         "basınçlı döküm",
-        "döküm"
+        "döküm",
+        "et kalınlığı",
+        "çıkma açısı",
+        "kalıp eğimi",
+        "radyüs",
+        "nervür"
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-other/die-casting-dfm.md",
-      "status": "stub",
-      "summary": "Scope of design rules for die cast metal parts.",
+      "status": "draft",
+      "summary": "Design rules for high pressure die cast aluminium and zinc parts, wall thickness, draft angles, fillet radii, ribs and as cast tolerances.",
       "title": "Die casting DFM · Basınçlı döküm için tasarım",
-      "when_to_use": "A part will be die cast."
+      "when_to_use": "A part will be die cast in aluminium, zinc or magnesium and its walls, draft and radii need checking (basınçlı döküm, döküm)."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "dfm-other",
       "id": "sheet-metal-design",
       "keywords": [
         "sheet metal",
         "bend",
+        "bend radius",
+        "K-factor",
         "flange",
+        "bend relief",
+        "hem",
         "flat pattern",
         "sac metal",
         "büküm",
-        "açınım"
+        "büküm yarıçapı",
+        "açınım",
+        "flanş",
+        "büküm boşluğu",
+        "kıvırma"
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-other/sheet-metal-design.md",
-      "status": "stub",
-      "summary": "Scope of bends, flanges, reliefs and flat patterns.",
+      "status": "draft",
+      "summary": "Geometry of bent sheet metal parts, inside bend radius, K-factor and flat pattern, flange length, bend reliefs and hems.",
       "title": "Sheet metal design · Sac metal tasarımı",
-      "when_to_use": "Designing a bent sheet metal part."
+      "when_to_use": "Designing a bent sheet metal part or setting bend radius and K-factor for its flat pattern (sac metal, büküm, açınım)."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "dfm-other",
       "id": "sheet-metal-dfm",
       "keywords": [
         "sheet metal DFM",
         "laser cutting",
         "press brake",
+        "hole to bend",
+        "hole to edge",
+        "notch",
+        "tab",
+        "tolerance",
         "sac metal",
         "lazer kesim",
-        "abkant"
+        "abkant",
+        "delik büküm mesafesi",
+        "kenar mesafesi",
+        "tolerans"
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-other/sheet-metal-dfm.md",
-      "status": "stub",
-      "summary": "Scope of manufacturing rules for cut and bent sheet parts.",
+      "status": "draft",
+      "summary": "Manufacturing rules for laser cut and press brake bent sheet parts, hole and feature distances from bends and edges, minimum hole, notch and tab sizes, thickness range and tolerances.",
       "title": "Sheet metal DFM · Sac metal üretilebilirlik",
-      "when_to_use": "A sheet part goes to laser cutting and press brake bending."
+      "when_to_use": "A sheet part goes to laser cutting and press brake bending and its features need a manufacturability check (sac metal, lazer kesim, abkant)."
     },
     {
       "confidence": "none",
@@ -790,25 +818,34 @@
       "when_to_use": "Choosing or designing a spring or modelling the space a spring needs."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "materials",
       "id": "material-properties-table",
       "keywords": [
         "material properties",
         "density",
         "modulus",
+        "Young's modulus",
+        "S235",
+        "6061-T6",
+        "304",
+        "ABS",
+        "PA6",
+        "POM",
+        "PC",
         "malzeme özellikleri",
-        "yoğunluk"
+        "yoğunluk",
+        "elastisite modülü"
       ],
       "layer": "knowledge",
       "path": "knowledge/materials/material-properties-table.md",
-      "status": "stub",
-      "summary": "Scope of a sourced reference table of material properties used in calculations.",
+      "status": "draft",
+      "summary": "Sourced density and elastic modulus values of common engineering metals and plastics used in mass and stiffness calculations.",
       "title": "Material properties table · Malzeme özellikleri tablosu",
-      "when_to_use": "A calculation or comparison needs a material property value."
+      "when_to_use": "A calculation or comparison needs a material property value such as density or Young's modulus."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "materials",
       "id": "metals-selection",
       "keywords": [
@@ -816,34 +853,52 @@
         "steel",
         "aluminium",
         "alloy",
+        "stainless",
+        "S235",
+        "304",
+        "6061-T6",
+        "yield strength",
         "metal seçimi",
         "çelik",
-        "alüminyum"
+        "alüminyum",
+        "paslanmaz",
+        "akma dayanımı"
       ],
       "layer": "knowledge",
       "path": "knowledge/materials/metals-selection.md",
-      "status": "stub",
-      "summary": "Scope of choosing a metal alloy for a part by strength, process, corrosion and cost.",
+      "status": "draft",
+      "summary": "Choosing between structural steel, austenitic stainless steel and 6061 aluminium by strength, thermal behaviour, corrosion and process.",
       "title": "Metals selection · Metal seçimi",
-      "when_to_use": "Choosing or comparing steels, aluminium or other alloys for a part."
+      "when_to_use": "Choosing or comparing steels, aluminium or other alloys for a part (metal seçimi, çelik, alüminyum, paslanmaz)."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "materials",
       "id": "plastics-selection",
       "keywords": [
         "plastic",
         "polymer",
         "material selection",
+        "ABS",
+        "PA6",
+        "nylon",
+        "POM",
+        "acetal",
+        "PC",
+        "polycarbonate",
+        "service temperature",
         "plastik",
-        "malzeme seçimi"
+        "malzeme seçimi",
+        "naylon",
+        "poliasetal",
+        "polikarbonat"
       ],
       "layer": "knowledge",
       "path": "knowledge/materials/plastics-selection.md",
-      "status": "stub",
-      "summary": "Scope of choosing a thermoplastic for a part by function, process and environment.",
+      "status": "draft",
+      "summary": "Choosing between common engineering thermoplastics ABS, PA6, POM and PC by strength, service temperature, moisture uptake and function.",
       "title": "Plastics selection · Plastik seçimi",
-      "when_to_use": "Choosing or comparing plastics for a moulded or printed part."
+      "when_to_use": "Choosing or comparing plastics for a moulded, machined or printed part (plastik seçimi, malzeme seçimi)."
     },
     {
       "confidence": "none",

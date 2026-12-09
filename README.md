@@ -142,14 +142,14 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 | [dfm-additive](knowledge/dfm-additive/) | 4 | 0 |
 | [dfm-machining](knowledge/dfm-machining/) | 3 | 0 |
 | [dfm-moulding](knowledge/dfm-moulding/) | 5 | 0 |
-| [dfm-other](knowledge/dfm-other/) | 3 | 3 |
+| [dfm-other](knowledge/dfm-other/) | 3 | 0 |
 | [enclosures](knowledge/enclosures/) | 5 | 5 |
 | [fastening-joining](knowledge/fastening-joining/) | 7 | 0 |
 | [machine-elements](knowledge/machine-elements/) | 7 | 0 |
-| [materials](knowledge/materials/) | 3 | 3 |
+| [materials](knowledge/materials/) | 3 | 0 |
 | [mechanisms](knowledge/mechanisms/) | 7 | 7 |
 | [tolerancing](knowledge/tolerancing/) | 5 | 0 |
-| **Toplam** | **51** | **20** |
+| **Toplam** | **51** | **14** |
 <!-- END GENERATED:knowledge -->
 
 ## Durum

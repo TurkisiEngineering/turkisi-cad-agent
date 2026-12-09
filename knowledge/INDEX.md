@@ -21,9 +21,9 @@ Tablo `python tools/sync.py` ile kartların frontmatter'ından üretilir; elle d
 | [mould-design-basics](dfm-moulding/mould-design-basics.md) | Mould design basics · Kalıp tasarımı temelleri | dfm-moulding | Discussing how a part will be moulded, choosing gate and ejector locations, or preparing questions for a mould maker. | draft |
 | [ribs-bosses-wall-thickness](dfm-moulding/ribs-bosses-wall-thickness.md) | Ribs, bosses and wall thickness · Nervür, vida kulesi ve et kalınlığı | dfm-moulding | Setting the nominal wall thickness of a moulded part or adding ribs, gussets and screw bosses. | draft |
 | [undercuts-and-side-actions](dfm-moulding/undercuts-and-side-actions.md) | Undercuts and side actions · Ters açılar ve sürgüler | dfm-moulding | A feature cannot release in the main mould opening direction, such as a side hole, clip, hook, internal lip or thread. | draft |
-| [die-casting-dfm](dfm-other/die-casting-dfm.md) | Die casting DFM · Basınçlı döküm için tasarım | dfm-other | A part will be die cast. | stub |
-| [sheet-metal-design](dfm-other/sheet-metal-design.md) | Sheet metal design · Sac metal tasarımı | dfm-other | Designing a bent sheet metal part. | stub |
-| [sheet-metal-dfm](dfm-other/sheet-metal-dfm.md) | Sheet metal DFM · Sac metal üretilebilirlik | dfm-other | A sheet part goes to laser cutting and press brake bending. | stub |
+| [die-casting-dfm](dfm-other/die-casting-dfm.md) | Die casting DFM · Basınçlı döküm için tasarım | dfm-other | A part will be die cast in aluminium, zinc or magnesium and its walls, draft and radii need checking (basınçlı döküm, döküm). | draft |
+| [sheet-metal-design](dfm-other/sheet-metal-design.md) | Sheet metal design · Sac metal tasarımı | dfm-other | Designing a bent sheet metal part or setting bend radius and K-factor for its flat pattern (sac metal, büküm, açınım). | draft |
+| [sheet-metal-dfm](dfm-other/sheet-metal-dfm.md) | Sheet metal DFM · Sac metal üretilebilirlik | dfm-other | A sheet part goes to laser cutting and press brake bending and its features need a manufacturability check (sac metal, lazer kesim, abkant). | draft |
 | [cable-and-connector-openings](enclosures/cable-and-connector-openings.md) | Cable and connector openings · Kablo ve konnektör açıklıkları | enclosures | Adding openings for connectors, buttons or cables. | stub |
 | [electronics-enclosure-design](enclosures/electronics-enclosure-design.md) | Electronics enclosure design · Elektronik kutu tasarımı | enclosures | Designing a box or housing for a PCB or a device. | stub |
 | [emc-basics](enclosures/emc-basics.md) | EMC basics · EMC temelleri | enclosures | An enclosure must limit emissions or resist interference. | stub |
@@ -43,9 +43,9 @@ Tablo `python tools/sync.py` ile kartların frontmatter'ından üretilir; elle d
 | [seals-and-gaskets](machine-elements/seals-and-gaskets.md) | Seals and gaskets · Contalar ve keçeler | machine-elements | Sealing a joint against water, dust or fluid, or sizing an O-ring groove. | draft |
 | [shafts-and-keys](machine-elements/shafts-and-keys.md) | Shafts and keys · Miller ve kamalar | machine-elements | Designing a shaft, sizing a keyway or a retaining ring groove, or connecting a hub to a shaft. | draft |
 | [springs](machine-elements/springs.md) | Springs · Yaylar | machine-elements | Choosing or designing a spring or modelling the space a spring needs. | draft |
-| [material-properties-table](materials/material-properties-table.md) | Material properties table · Malzeme özellikleri tablosu | materials | A calculation or comparison needs a material property value. | stub |
-| [metals-selection](materials/metals-selection.md) | Metals selection · Metal seçimi | materials | Choosing or comparing steels, aluminium or other alloys for a part. | stub |
-| [plastics-selection](materials/plastics-selection.md) | Plastics selection · Plastik seçimi | materials | Choosing or comparing plastics for a moulded or printed part. | stub |
+| [material-properties-table](materials/material-properties-table.md) | Material properties table · Malzeme özellikleri tablosu | materials | A calculation or comparison needs a material property value such as density or Young's modulus. | draft |
+| [metals-selection](materials/metals-selection.md) | Metals selection · Metal seçimi | materials | Choosing or comparing steels, aluminium or other alloys for a part (metal seçimi, çelik, alüminyum, paslanmaz). | draft |
+| [plastics-selection](materials/plastics-selection.md) | Plastics selection · Plastik seçimi | materials | Choosing or comparing plastics for a moulded, machined or printed part (plastik seçimi, malzeme seçimi). | draft |
 | [belts-and-pulleys](mechanisms/belts-and-pulleys.md) | Belts and pulleys · Kayışlar ve kasnaklar | mechanisms | Designing a belt drive or choosing pulleys. | stub |
 | [cams](mechanisms/cams.md) | Cams · Kamlar | mechanisms | Designing a cam profile or a follower. | stub |
 | [gears](mechanisms/gears.md) | Gears · Dişliler | mechanisms | Designing or selecting a gear pair or a gear train. | stub |
