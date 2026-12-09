@@ -53,39 +53,53 @@
   ],
   "knowledge": [
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "assembly",
       "id": "design-for-assembly",
       "keywords": [
         "DFA",
+        "DFMA",
         "assembly",
+        "part count",
+        "design efficiency",
+        "Boothroyd Dewhurst",
         "montaj",
-        "parça sayısı"
+        "parça sayısı",
+        "montaj verimliliği",
+        "montaja uygun tasarım"
       ],
       "layer": "knowledge",
       "path": "knowledge/assembly/design-for-assembly.md",
-      "status": "stub",
-      "summary": "Scope of reducing part count and assembly effort.",
+      "status": "draft",
+      "summary": "Scope of reducing part count and assembly effort, the theoretical minimum part count and the Boothroyd-Dewhurst design efficiency measure.",
       "title": "Design for assembly · Montaja uygun tasarım",
-      "when_to_use": "Reviewing an assembly for part count and assembly steps."
+      "when_to_use": "Reviewing an assembly for part count and assembly steps, or comparing two design variants by assembly efficiency."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "assembly",
       "id": "poka-yoke-and-assembly-features",
       "keywords": [
         "poka-yoke",
         "error proofing",
         "locating pin",
+        "diamond pin",
+        "lead-in",
+        "chamfer",
+        "keying",
         "hata önleme",
-        "merkezleme"
+        "merkezleme",
+        "merkezleme pimi",
+        "elmas pim",
+        "giriş pahı",
+        "kodlama"
       ],
       "layer": "knowledge",
       "path": "knowledge/assembly/poka-yoke-and-assembly-features.md",
-      "status": "stub",
-      "summary": "Scope of features that prevent wrong assembly and guide parts into place.",
+      "status": "draft",
+      "summary": "Scope of features that prevent wrong assembly and guide parts into place, such as asymmetry, keying, lead-ins and locating pins.",
       "title": "Poka-yoke and assembly features · Hata önleme ve montaj detayları",
-      "when_to_use": "Parts could be assembled wrongly or need locating features."
+      "when_to_use": "Parts could be assembled wrongly or need locating features, lead-ins or locating pins."
     },
     {
       "confidence": "medium",
@@ -412,93 +426,122 @@
       "when_to_use": "A sheet part goes to laser cutting and press brake bending and its features need a manufacturability check (sac metal, lazer kesim, abkant)."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "enclosures",
       "id": "cable-and-connector-openings",
       "keywords": [
         "connector",
         "cable gland",
         "strain relief",
+        "cut-out",
+        "panel hole",
         "konnektör",
-        "kablo rakoru"
+        "kablo rakoru",
+        "kablo girişi",
+        "panel deliği",
+        "gerilim giderici"
       ],
       "layer": "knowledge",
       "path": "knowledge/enclosures/cable-and-connector-openings.md",
-      "status": "stub",
+      "status": "draft",
       "summary": "Scope of cut-outs, glands and strain relief for cables and connectors.",
       "title": "Cable and connector openings · Kablo ve konnektör açıklıkları",
-      "when_to_use": "Adding openings for connectors, buttons or cables."
+      "when_to_use": "Adding openings for connectors, buttons or cables, or sizing a cable gland hole in an enclosure wall."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "enclosures",
       "id": "electronics-enclosure-design",
       "keywords": [
         "enclosure",
         "housing",
         "electronics",
+        "wall thickness",
+        "clearance",
         "elektronik kutu",
-        "muhafaza"
+        "muhafaza",
+        "et kalınlığı",
+        "iç boşluk"
       ],
       "layer": "knowledge",
       "path": "knowledge/enclosures/electronics-enclosure-design.md",
-      "status": "stub",
-      "summary": "Scope of designing a housing around electronics.",
+      "status": "draft",
+      "summary": "Scope of designing a housing around electronics, its wall thickness, internal clearances and links to sealing, mounting, cooling and shielding.",
       "title": "Electronics enclosure design · Elektronik kutu tasarımı",
-      "when_to_use": "Designing a box or housing for a PCB or a device."
+      "when_to_use": "Designing a box or housing for a PCB or a device and setting its walls and internal clearances."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "enclosures",
       "id": "emc-basics",
       "keywords": [
         "EMC",
+        "EMI",
         "shielding",
+        "aperture",
+        "seam",
+        "waveguide below cutoff",
+        "gasket",
         "elektromanyetik uyumluluk",
-        "ekranlama"
+        "ekranlama",
+        "açıklık",
+        "ek yeri",
+        "EMC contası"
       ],
       "layer": "knowledge",
       "path": "knowledge/enclosures/emc-basics.md",
-      "status": "stub",
-      "summary": "Scope of shielding and enclosure measures for electromagnetic compatibility.",
+      "status": "draft",
+      "summary": "Scope of shielding and enclosure measures for electromagnetic compatibility, aperture and seam leakage and waveguide below cutoff.",
       "title": "EMC basics · EMC temelleri",
-      "when_to_use": "An enclosure must limit emissions or resist interference."
+      "when_to_use": "An enclosure must limit emissions or resist interference, or apertures, vents and seams in a shielded box must be sized."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "enclosures",
       "id": "pcb-mounting",
       "keywords": [
         "PCB",
         "standoff",
+        "mounting hole",
+        "keepout",
+        "spacer",
         "kart montajı",
-        "elektronik kart"
+        "elektronik kart",
+        "montaj deliği",
+        "mesafe burcu",
+        "yasak bölge"
       ],
       "layer": "knowledge",
       "path": "knowledge/enclosures/pcb-mounting.md",
-      "status": "stub",
-      "summary": "Scope of standoffs, slots and clips that hold a circuit board.",
+      "status": "draft",
+      "summary": "Scope of mounting holes, standoffs, slots and clips that hold a circuit board, and the keepouts around them.",
       "title": "PCB mounting · PCB montajı",
-      "when_to_use": "Mounting a PCB inside an enclosure."
+      "when_to_use": "Mounting a PCB inside an enclosure or placing mounting holes and standoffs for a board."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "enclosures",
       "id": "thermal-management",
       "keywords": [
         "thermal",
         "heat sink",
         "ventilation",
+        "fan",
+        "airflow",
+        "fin spacing",
         "ısı yönetimi",
         "soğutma",
-        "havalandırma"
+        "havalandırma",
+        "fan",
+        "soğutucu",
+        "kanatçık aralığı"
       ],
       "layer": "knowledge",
       "path": "knowledge/enclosures/thermal-management.md",
-      "status": "stub",
-      "summary": "Scope of cooling by conduction, vents, heat sinks and fans.",
+      "status": "draft",
+      "summary": "Scope of cooling by conduction, vents, heat sinks and fans, and first estimates of enclosure temperature rise and airflow.",
       "title": "Thermal management · Isı yönetimi",
-      "when_to_use": "A device generates heat inside an enclosure."
+      "when_to_use": "A device generates heat inside an enclosure, or vents, fan airflow or heat sink fin spacing must be sized."
     },
     {
       "confidence": "low",
