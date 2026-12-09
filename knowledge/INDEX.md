@@ -16,11 +16,11 @@ Tablo `python tools/sync.py` ile kartların frontmatter'ından üretilir; elle d
 | [cnc-milling-dfm](dfm-machining/cnc-milling-dfm.md) | CNC milling DFM · CNC frezeleme için tasarım | dfm-machining | A part will be CNC milled. | draft |
 | [cnc-turning-dfm](dfm-machining/cnc-turning-dfm.md) | CNC turning DFM · CNC tornalama için tasarım | dfm-machining | A part will be turned on a lathe. | draft |
 | [hole-design](dfm-machining/hole-design.md) | Hole design · Delik tasarımı | dfm-machining | Adding holes to a machined or moulded part. | draft |
-| [draft-and-parting-lines](dfm-moulding/draft-and-parting-lines.md) | Draft and parting lines · Çıkma açısı ve ayrım çizgisi | dfm-moulding | Adding draft or choosing where the mould splits. | stub |
-| [injection-moulding-dfm](dfm-moulding/injection-moulding-dfm.md) | Injection moulding DFM · Plastik enjeksiyon için tasarım | dfm-moulding | A part will be injection moulded. | stub |
-| [mould-design-basics](dfm-moulding/mould-design-basics.md) | Mould design basics · Kalıp tasarımı temelleri | dfm-moulding | Discussing how a part will be moulded or preparing to talk to a mould maker. | stub |
-| [ribs-bosses-wall-thickness](dfm-moulding/ribs-bosses-wall-thickness.md) | Ribs, bosses and wall thickness · Nervür, vida kulesi ve et kalınlığı | dfm-moulding | Setting wall thickness or adding ribs and bosses. | stub |
-| [undercuts-and-side-actions](dfm-moulding/undercuts-and-side-actions.md) | Undercuts and side actions · Ters açılar ve sürgüler | dfm-moulding | A feature cannot release in the main mould opening direction. | stub |
+| [draft-and-parting-lines](dfm-moulding/draft-and-parting-lines.md) | Draft and parting lines · Çıkma açısı ve ayrım çizgisi | dfm-moulding | Adding draft to a moulded part, choosing a surface texture, or choosing where the mould splits. | draft |
+| [injection-moulding-dfm](dfm-moulding/injection-moulding-dfm.md) | Injection moulding DFM · Plastik enjeksiyon için tasarım | dfm-moulding | A part will be injection moulded and needs a first manufacturability pass or a DFM review. | draft |
+| [mould-design-basics](dfm-moulding/mould-design-basics.md) | Mould design basics · Kalıp tasarımı temelleri | dfm-moulding | Discussing how a part will be moulded, choosing gate and ejector locations, or preparing questions for a mould maker. | draft |
+| [ribs-bosses-wall-thickness](dfm-moulding/ribs-bosses-wall-thickness.md) | Ribs, bosses and wall thickness · Nervür, vida kulesi ve et kalınlığı | dfm-moulding | Setting the nominal wall thickness of a moulded part or adding ribs, gussets and screw bosses. | draft |
+| [undercuts-and-side-actions](dfm-moulding/undercuts-and-side-actions.md) | Undercuts and side actions · Ters açılar ve sürgüler | dfm-moulding | A feature cannot release in the main mould opening direction, such as a side hole, clip, hook, internal lip or thread. | draft |
 | [die-casting-dfm](dfm-other/die-casting-dfm.md) | Die casting DFM · Basınçlı döküm için tasarım | dfm-other | A part will be die cast. | stub |
 | [sheet-metal-design](dfm-other/sheet-metal-design.md) | Sheet metal design · Sac metal tasarımı | dfm-other | Designing a bent sheet metal part. | stub |
 | [sheet-metal-dfm](dfm-other/sheet-metal-dfm.md) | Sheet metal DFM · Sac metal üretilebilirlik | dfm-other | A sheet part goes to laser cutting and press brake bending. | stub |

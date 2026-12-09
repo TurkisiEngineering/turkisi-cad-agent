@@ -211,79 +211,100 @@
       "when_to_use": "Adding holes to a machined or moulded part."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-moulding",
       "id": "draft-and-parting-lines",
       "keywords": [
         "draft",
+        "draft angle",
         "parting line",
+        "texture",
+        "shut-off",
         "çıkma açısı",
-        "kalıp ayrım çizgisi"
+        "kalıp ayrım çizgisi",
+        "doku",
+        "kalıp eğimi"
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-moulding/draft-and-parting-lines.md",
-      "status": "stub",
-      "summary": "Scope of draft angles and parting line placement.",
+      "status": "draft",
+      "summary": "Draft angles on moulded part faces, extra draft for textured surfaces and shut-offs, and how the parting line placement splits the draft.",
       "title": "Draft and parting lines · Çıkma açısı ve ayrım çizgisi",
-      "when_to_use": "Adding draft or choosing where the mould splits."
+      "when_to_use": "Adding draft to a moulded part, choosing a surface texture, or choosing where the mould splits."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-moulding",
       "id": "injection-moulding-dfm",
       "keywords": [
         "injection moulding",
+        "injection molding",
         "DFM",
+        "design for manufacture",
         "plastik enjeksiyon",
-        "kalıp"
+        "kalıp",
+        "kalıplanabilirlik",
+        "imalata uygun tasarım"
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-moulding/injection-moulding-dfm.md",
-      "status": "stub",
-      "summary": "Scope of design rules for injection moulded plastic parts.",
+      "status": "draft",
+      "summary": "Overview of design for manufacture rules for injection moulded plastic parts, covering uniform walls, draft, ribs and bosses, radii, holes and undercuts, with pointers to the detailed cards.",
       "title": "Injection moulding DFM · Plastik enjeksiyon için tasarım",
-      "when_to_use": "A part will be injection moulded."
+      "when_to_use": "A part will be injection moulded and needs a first manufacturability pass or a DFM review."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "dfm-moulding",
       "id": "mould-design-basics",
       "keywords": [
         "mould design",
         "gate",
-        "ejector",
+        "runner",
+        "ejector pin",
+        "cooling channel",
+        "vent",
+        "shrinkage",
         "kalıp tasarımı",
         "yolluk",
-        "itici"
+        "giriş",
+        "itici",
+        "soğutma kanalı",
+        "hava tahliyesi",
+        "çekme payı"
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-moulding/mould-design-basics.md",
-      "status": "stub",
-      "summary": "Scope of mould structure, gates, ejection and cooling as they affect part design.",
+      "status": "draft",
+      "summary": "How mould structure, gates, venting, ejection, cooling and shrinkage affect the design of an injection moulded part, at the level a part designer needs to talk to a mould maker.",
       "title": "Mould design basics · Kalıp tasarımı temelleri",
-      "when_to_use": "Discussing how a part will be moulded or preparing to talk to a mould maker."
+      "when_to_use": "Discussing how a part will be moulded, choosing gate and ejector locations, or preparing questions for a mould maker."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-moulding",
       "id": "ribs-bosses-wall-thickness",
       "keywords": [
         "rib",
         "boss",
         "wall thickness",
+        "gusset",
+        "sink mark",
         "nervür",
         "et kalınlığı",
-        "vida kulesi"
+        "vida kulesi",
+        "çöküntü",
+        "takviye"
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-moulding/ribs-bosses-wall-thickness.md",
-      "status": "stub",
-      "summary": "Scope of wall thickness, rib and boss proportions in moulded parts.",
+      "status": "draft",
+      "summary": "Nominal wall thickness by material, rib and boss proportions relative to the wall, and fillets that avoid sink marks and voids in moulded parts.",
       "title": "Ribs, bosses and wall thickness · Nervür, vida kulesi ve et kalınlığı",
-      "when_to_use": "Setting wall thickness or adding ribs and bosses."
+      "when_to_use": "Setting the nominal wall thickness of a moulded part or adding ribs, gussets and screw bosses."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "dfm-moulding",
       "id": "undercuts-and-side-actions",
       "keywords": [
@@ -291,16 +312,21 @@
         "side action",
         "slide",
         "lifter",
+        "bumpoff",
+        "stripping",
+        "collapsible core",
         "ters açı",
         "maça",
-        "sürgü"
+        "sürgü",
+        "itici maça",
+        "sıyırma"
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-moulding/undercuts-and-side-actions.md",
-      "status": "stub",
-      "summary": "Scope of undercuts and the slides, lifters or design changes that handle them.",
+      "status": "draft",
+      "summary": "Undercuts that block release in the main mould opening direction and the ways to handle them, from redesign and parting line moves to stripping, slides, lifters, collapsible cores and hand-loaded inserts.",
       "title": "Undercuts and side actions · Ters açılar ve sürgüler",
-      "when_to_use": "A feature cannot release in the main mould opening direction."
+      "when_to_use": "A feature cannot release in the main mould opening direction, such as a side hole, clip, hook, internal lip or thread."
     },
     {
       "confidence": "none",
