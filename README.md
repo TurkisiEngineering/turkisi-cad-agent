@@ -139,8 +139,8 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 | Alan | Kart | Stub |
 |---|---|---|
 | [assembly](knowledge/assembly/) | 2 | 2 |
-| [dfm-additive](knowledge/dfm-additive/) | 4 | 4 |
-| [dfm-machining](knowledge/dfm-machining/) | 3 | 3 |
+| [dfm-additive](knowledge/dfm-additive/) | 4 | 0 |
+| [dfm-machining](knowledge/dfm-machining/) | 3 | 0 |
 | [dfm-moulding](knowledge/dfm-moulding/) | 5 | 5 |
 | [dfm-other](knowledge/dfm-other/) | 3 | 3 |
 | [enclosures](knowledge/enclosures/) | 5 | 5 |
@@ -149,7 +149,7 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 | [materials](knowledge/materials/) | 3 | 3 |
 | [mechanisms](knowledge/mechanisms/) | 7 | 7 |
 | [tolerancing](knowledge/tolerancing/) | 5 | 0 |
-| **Toplam** | **51** | **46** |
+| **Toplam** | **51** | **39** |
 <!-- END GENERATED:knowledge -->
 
 ## Durum

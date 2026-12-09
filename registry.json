@@ -88,7 +88,7 @@
       "when_to_use": "Parts could be assembled wrongly or need locating features."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-additive",
       "id": "fdm-dfm",
       "keywords": [
@@ -100,13 +100,13 @@
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-additive/fdm-dfm.md",
-      "status": "stub",
-      "summary": "Scope of design rules for fused filament printing.",
+      "status": "draft",
+      "summary": "Design rules for fused filament printing, covering walls, overhangs, bridges, holes, pins and small details.",
       "title": "FDM DFM · FDM baskı için tasarım",
       "when_to_use": "A part will be printed on an FDM printer."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-additive",
       "id": "printed-tolerances-and-clearances",
       "keywords": [
@@ -117,13 +117,13 @@
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-additive/printed-tolerances-and-clearances.md",
-      "status": "stub",
-      "summary": "Scope of fits and clearances that printed parts reach.",
+      "status": "draft",
+      "summary": "Dimensional accuracy of printed parts and the gaps to design between printed or bought mating parts, per process.",
       "title": "Printed tolerances and clearances · Baskıda tolerans ve boşluklar",
       "when_to_use": "Printed parts must fit each other or bought parts."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-additive",
       "id": "sla-dfm",
       "keywords": [
@@ -133,13 +133,13 @@
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-additive/sla-dfm.md",
-      "status": "stub",
-      "summary": "Scope of design rules for resin printing.",
+      "status": "draft",
+      "summary": "Design rules for resin vat printing, covering walls, overhangs, bridges, holes, details and hollowing.",
       "title": "SLA DFM · SLA baskı için tasarım",
       "when_to_use": "A part will be printed in resin."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-additive",
       "id": "sls-mjf-dfm",
       "keywords": [
@@ -150,13 +150,13 @@
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-additive/sls-mjf-dfm.md",
-      "status": "stub",
-      "summary": "Scope of design rules for powder bed polymer printing.",
+      "status": "draft",
+      "summary": "Design rules for powder bed polymer printing, covering walls, holes, powder escape, details, hinges and accuracy.",
       "title": "SLS and MJF DFM · SLS ve MJF baskı için tasarım",
       "when_to_use": "A part will be printed by SLS or MJF."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-machining",
       "id": "cnc-milling-dfm",
       "keywords": [
@@ -167,13 +167,13 @@
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-machining/cnc-milling-dfm.md",
-      "status": "stub",
-      "summary": "Scope of design rules for milled parts.",
+      "status": "draft",
+      "summary": "Design rules for milled parts, covering pocket depth, internal corner radii, thin walls, tolerances, undercuts and engraving.",
       "title": "CNC milling DFM · CNC frezeleme için tasarım",
       "when_to_use": "A part will be CNC milled."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "dfm-machining",
       "id": "cnc-turning-dfm",
       "keywords": [
@@ -185,13 +185,13 @@
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-machining/cnc-turning-dfm.md",
-      "status": "stub",
-      "summary": "Scope of design rules for turned parts.",
+      "status": "draft",
+      "summary": "Design rules for turned parts, covering slenderness, minimum diameters and walls, grooves, thread relief, holes and tolerances.",
       "title": "CNC turning DFM · CNC tornalama için tasarım",
       "when_to_use": "A part will be turned on a lathe."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "dfm-machining",
       "id": "hole-design",
       "keywords": [
@@ -205,8 +205,8 @@
       ],
       "layer": "knowledge",
       "path": "knowledge/dfm-machining/hole-design.md",
-      "status": "stub",
-      "summary": "Scope of drilled, tapped, counterbored and countersunk holes.",
+      "status": "draft",
+      "summary": "Design rules for drilled, blind, tapped and countersunk holes in machined parts, covering diameters, depths, thread length and tip geometry.",
       "title": "Hole design · Delik tasarımı",
       "when_to_use": "Adding holes to a machined or moulded part."
     },

@@ -9,13 +9,13 @@ Tablo `python tools/sync.py` ile kartların frontmatter'ından üretilir; elle d
 |---|---|---|---|---|
 | [design-for-assembly](assembly/design-for-assembly.md) | Design for assembly · Montaja uygun tasarım | assembly | Reviewing an assembly for part count and assembly steps. | stub |
 | [poka-yoke-and-assembly-features](assembly/poka-yoke-and-assembly-features.md) | Poka-yoke and assembly features · Hata önleme ve montaj detayları | assembly | Parts could be assembled wrongly or need locating features. | stub |
-| [fdm-dfm](dfm-additive/fdm-dfm.md) | FDM DFM · FDM baskı için tasarım | dfm-additive | A part will be printed on an FDM printer. | stub |
-| [printed-tolerances-and-clearances](dfm-additive/printed-tolerances-and-clearances.md) | Printed tolerances and clearances · Baskıda tolerans ve boşluklar | dfm-additive | Printed parts must fit each other or bought parts. | stub |
-| [sla-dfm](dfm-additive/sla-dfm.md) | SLA DFM · SLA baskı için tasarım | dfm-additive | A part will be printed in resin. | stub |
-| [sls-mjf-dfm](dfm-additive/sls-mjf-dfm.md) | SLS and MJF DFM · SLS ve MJF baskı için tasarım | dfm-additive | A part will be printed by SLS or MJF. | stub |
-| [cnc-milling-dfm](dfm-machining/cnc-milling-dfm.md) | CNC milling DFM · CNC frezeleme için tasarım | dfm-machining | A part will be CNC milled. | stub |
-| [cnc-turning-dfm](dfm-machining/cnc-turning-dfm.md) | CNC turning DFM · CNC tornalama için tasarım | dfm-machining | A part will be turned on a lathe. | stub |
-| [hole-design](dfm-machining/hole-design.md) | Hole design · Delik tasarımı | dfm-machining | Adding holes to a machined or moulded part. | stub |
+| [fdm-dfm](dfm-additive/fdm-dfm.md) | FDM DFM · FDM baskı için tasarım | dfm-additive | A part will be printed on an FDM printer. | draft |
+| [printed-tolerances-and-clearances](dfm-additive/printed-tolerances-and-clearances.md) | Printed tolerances and clearances · Baskıda tolerans ve boşluklar | dfm-additive | Printed parts must fit each other or bought parts. | draft |
+| [sla-dfm](dfm-additive/sla-dfm.md) | SLA DFM · SLA baskı için tasarım | dfm-additive | A part will be printed in resin. | draft |
+| [sls-mjf-dfm](dfm-additive/sls-mjf-dfm.md) | SLS and MJF DFM · SLS ve MJF baskı için tasarım | dfm-additive | A part will be printed by SLS or MJF. | draft |
+| [cnc-milling-dfm](dfm-machining/cnc-milling-dfm.md) | CNC milling DFM · CNC frezeleme için tasarım | dfm-machining | A part will be CNC milled. | draft |
+| [cnc-turning-dfm](dfm-machining/cnc-turning-dfm.md) | CNC turning DFM · CNC tornalama için tasarım | dfm-machining | A part will be turned on a lathe. | draft |
+| [hole-design](dfm-machining/hole-design.md) | Hole design · Delik tasarımı | dfm-machining | Adding holes to a machined or moulded part. | draft |
 | [draft-and-parting-lines](dfm-moulding/draft-and-parting-lines.md) | Draft and parting lines · Çıkma açısı ve ayrım çizgisi | dfm-moulding | Adding draft or choosing where the mould splits. | stub |
 | [injection-moulding-dfm](dfm-moulding/injection-moulding-dfm.md) | Injection moulding DFM · Plastik enjeksiyon için tasarım | dfm-moulding | A part will be injection moulded. | stub |
 | [mould-design-basics](dfm-moulding/mould-design-basics.md) | Mould design basics · Kalıp tasarımı temelleri | dfm-moulding | Discussing how a part will be moulded or preparing to talk to a mould maker. | stub |
