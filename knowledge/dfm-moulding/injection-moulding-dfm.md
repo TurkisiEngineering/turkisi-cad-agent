@@ -59,13 +59,13 @@ Her satırda birim ve kaynak zorunlu. t = anma et kalınlığı. Kaynak kısaltm
 | En küçük çıkma açısı, çoğu malzeme: 0.5 | ° | FA, PL-D |
 | Çoğu durumda iyi çalışan çıkma açısı: 1..2 | ° | PL-D, SD |
 | Doku için ek açı, her 0.025 mm doku derinliği başına: 1.5 | ° | SD, FI-T |
-| Nervür kalınlığı, en çok: 0.6 t | mm | SD, PL-R |
-| Nervür yüksekliği: nervür kalınlığının 3 katından az | mm | SD (tek kaynak) |
-| Köşe radyüsü: iç 0.5 t, dış 1.5 t | mm | SD, WP |
-| İç radyüs, gerilme yığılması için önerilen en az: 1 t | mm | SD, WP |
-| Köşe radyüsü (gerilme yığılması eğrisinden genel kural): 0.5 t | mm | DP (tek kaynak) |
+| Nervür kalınlığı, en çok: 0.6 t | oran | SD, PL-R |
+| Nervür yüksekliği: nervür kalınlığının 3 katından az | oran | SD (tek kaynak) |
+| Köşe radyüsü: iç 0.5 t, dış 1.5 t | oran | SD, WP |
+| İç radyüs, gerilme yığılması için önerilen en az: 1 t | oran | SD, WP |
+| Köşe radyüsü (gerilme yığılması eğrisinden genel kural): 0.5 t | oran | DP (tek kaynak) |
 | En küçük köşe radyüsü: 0.5 | mm | DP (tek kaynak) |
-| Kör delik derinliği: maça pimi çapının en çok 2 katı | mm | DP (tek kaynak) |
+| Kör delik derinliği: maça pimi çapının en çok 2 katı | oran | DP (tek kaynak) |
 | Kör delik taban kalınlığı: delik çapının en az 1/6'sı | mm | DP (tek kaynak) |
 
 Not: SD aynı belgede köşe için hem "iç 0.5 t" hem "iç radyüs en az 1 t" önerir; ilki köşede sabit et için,

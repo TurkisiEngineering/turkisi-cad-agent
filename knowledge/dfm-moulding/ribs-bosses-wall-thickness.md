@@ -57,21 +57,21 @@ verilmiştir; mm değeri 25.4 ile çarpılıp iki ondalığa yuvarlandı.
 | Et kalınlığı, polietilen (PE): 0.76..5.08 (0.030..0.200 in) | mm | PL-W, FA |
 | Ortalama enjeksiyon parçası et kalınlığı: 2..4 | mm | SD (tek kaynak) |
 | Komşu duvar en az, komşu duvarın oranı: 40..60 | % | PL-W (tek kaynak) |
-| Nervür kalınlığı (tabanda): 0.4..0.6 t | mm | PL-R, WP |
-| Nervür kalınlığı: 0.5..0.6 t, en çok 0.6 t | mm | SD |
-| Nervür kalınlığı: 1/2..2/3 t | mm | DP (tek kaynak) |
-| Nervür yüksekliği: nervür kalınlığının 3 katından az | mm | SD (tek kaynak) |
-| Nervür yüksekliği: 2.5..3 t | mm | WP (tek kaynak) |
+| Nervür kalınlığı (tabanda): 0.4..0.6 t | oran | PL-R, WP |
+| Nervür kalınlığı: 0.5..0.6 t, en çok 0.6 t | oran | SD |
+| Nervür kalınlığı: 1/2..2/3 t | oran | DP (tek kaynak) |
+| Nervür yüksekliği: nervür kalınlığının 3 katından az | oran | SD (tek kaynak) |
+| Nervür yüksekliği: 2.5..3 t | oran | WP (tek kaynak) |
 | Nervür çıkma açısı, yan başına: 0.25..0.5 | ° | SD, DP (derin nervür) |
-| Nervür taban radyüsü: 0.25..0.4 t | mm | WP (tek kaynak) |
-| Nervürler arası mesafe: en az 2 t | mm | WP (tek kaynak) |
-| Vida kulesi et kalınlığı: 0.4..0.6 t | mm | PL-B, SD (en çok 0.6 t) |
-| Vida kulesi dış çapı: vida ya da insert dış çapının 2.0..2.4 katı | mm | FA (tek kaynak) |
-| Vida kulesi dış çapı: delik çapının 2..3 katı | mm | DP (tek kaynak) |
-| Vida kulesi taban radyüsü: en az 0.25 t | mm | SD, WP (0.25..0.5 t) |
+| Nervür taban radyüsü: 0.25..0.4 t | oran | WP (tek kaynak) |
+| Nervürler arası mesafe: en az 2 t | oran | WP (tek kaynak) |
+| Vida kulesi et kalınlığı: 0.4..0.6 t | oran | PL-B, SD (en çok 0.6 t) |
+| Vida kulesi dış çapı: vida ya da insert dış çapının 2.0..2.4 katı | oran | FA (tek kaynak) |
+| Vida kulesi dış çapı: delik çapının 2..3 katı | oran | DP (tek kaynak) |
+| Vida kulesi taban radyüsü: en az 0.25 t | oran | SD, WP (0.25..0.5 t) |
 | Vida kulesi çıkma açısı (yüksekliğe göre): 0.5..3 | ° | PL-B (tek kaynak) |
-| Uzun vida kulesi sınırı (dolum sorunu): dış çapın 5 katından yüksek | mm | FA (tek kaynak) |
-| Köşe radyüsü: iç 0.5 t, dış 1.5 t | mm | SD, WP |
+| Uzun vida kulesi sınırı (dolum sorunu): dış çapın 5 katından yüksek | oran | FA (tek kaynak) |
+| Köşe radyüsü: iç 0.5 t, dış 1.5 t | oran | SD, WP |
 | En küçük köşe radyüsü: 0.5 | mm | DP (tek kaynak) |
 
 Not: Vida kulesi dış çapı için iki kaynak farklı referans kullanıyor (FA vida ya da insert dış çapı, DP delik

@@ -58,9 +58,9 @@ bağımsız iki kaynak sayılmaz.
 |---|---|---|
 | Kenar girişi kalınlığı, parça kalınlığının oranı: 25..75 | % | AD-G (tek kaynak) |
 | Giriş kalınlığı, dolgusuz malzeme: parça kalınlığının yarısından büyük; çok görünür parçada 2/3 | oran | FI-M (tek kaynak) |
-| Kenar girişi genişliği: giriş kalınlığının 2..10 katı | mm | AD-G (tek kaynak) |
+| Kenar girişi genişliği: giriş kalınlığının 2..10 katı | oran | AD-G (tek kaynak) |
 | Giriş ağzı (land) boyu: 0.5..1.0 | mm | AD-G (tek kaynak) |
-| Soğutma kanalının kalıp boşluğuna uzaklığı: kanal çapının 2..2.5 katı | mm | AD-C1, AD-C2 (2.5 kat), tek kaynak ailesi |
+| Soğutma kanalının kalıp boşluğuna uzaklığı: kanal çapının 2..2.5 katı | oran | AD-C1, AD-C2 (2.5 kat), tek kaynak ailesi |
 | Komşu soğutma kanalları arası: 3..5 D (D = 10..14 mm kanal çapı) | mm | AD-C3 (tek kaynak) |
 | Hava tahliyesi derinliği, amorf reçine, tahliyenin ilk 6.35 mm (1/4 in) boyunca: 0.051'den az (0.0020 in) | mm | FI-M (tek kaynak) |
 | Hava tahliyesi eklenecek gömük unsur derinliği: 10'dan fazla | mm | FI-M (tek kaynak) |

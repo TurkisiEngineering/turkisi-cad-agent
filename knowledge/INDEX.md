@@ -29,13 +29,13 @@ Tablo `python tools/sync.py` ile kartların frontmatter'ından üretilir; elle d
 | [emc-basics](enclosures/emc-basics.md) | EMC basics · EMC temelleri | enclosures | An enclosure must limit emissions or resist interference. | stub |
 | [pcb-mounting](enclosures/pcb-mounting.md) | PCB mounting · PCB montajı | enclosures | Mounting a PCB inside an enclosure. | stub |
 | [thermal-management](enclosures/thermal-management.md) | Thermal management · Isı yönetimi | enclosures | A device generates heat inside an enclosure. | stub |
-| [adhesives](fastening-joining/adhesives.md) | Adhesives · Yapıştırıcılar | fastening-joining | Joining parts with glue or tape instead of fasteners. | stub |
-| [fasteners-and-threads](fastening-joining/fasteners-and-threads.md) | Fasteners and threads · Bağlantı elemanları ve vida dişleri | fastening-joining | Selecting a screw or bolt, sizing a threaded hole or a clearance hole. | stub |
-| [press-fits](fastening-joining/press-fits.md) | Press fits · Sıkı geçmeler | fastening-joining | Pressing a pin, bearing or hub into a bore. | stub |
-| [rivets-and-clinching](fastening-joining/rivets-and-clinching.md) | Rivets and clinching · Perçin ve kenet birleştirme | fastening-joining | Joining sheet metal without welding or screws. | stub |
-| [snap-fits](fastening-joining/snap-fits.md) | Snap fits · Klipsli bağlantılar | fastening-joining | Designing a clip or latch that joins plastic parts without screws. | stub |
-| [threaded-inserts-and-bosses](fastening-joining/threaded-inserts-and-bosses.md) | Threaded inserts and bosses · Dişli insertler ve vida kuleleri | fastening-joining | Designing a screw boss or choosing an insert for a plastic or printed part. | stub |
-| [welding](fastening-joining/welding.md) | Welding · Kaynak | fastening-joining | Designing a welded assembly or reading weld symbols. | stub |
+| [adhesives](fastening-joining/adhesives.md) | Adhesives · Yapıştırıcılar | fastening-joining | Joining parts with glue or tape instead of fasteners. | draft |
+| [fasteners-and-threads](fastening-joining/fasteners-and-threads.md) | Fasteners and threads · Bağlantı elemanları ve vida dişleri | fastening-joining | Selecting a screw or bolt, sizing a threaded hole or a clearance hole. | draft |
+| [press-fits](fastening-joining/press-fits.md) | Press fits · Sıkı geçmeler | fastening-joining | Pressing a pin, bearing or hub into a bore. | draft |
+| [rivets-and-clinching](fastening-joining/rivets-and-clinching.md) | Rivets and clinching · Perçin ve kenet birleştirme | fastening-joining | Joining sheet metal without welding or screws. | draft |
+| [snap-fits](fastening-joining/snap-fits.md) | Snap fits · Klipsli bağlantılar | fastening-joining | Designing a clip or latch that joins plastic parts without screws. | draft |
+| [threaded-inserts-and-bosses](fastening-joining/threaded-inserts-and-bosses.md) | Threaded inserts and bosses · Dişli insertler ve vida kuleleri | fastening-joining | Designing a screw boss or choosing an insert for a plastic or printed part. | draft |
+| [welding](fastening-joining/welding.md) | Welding · Kaynak | fastening-joining | Designing a welded assembly or reading weld symbols. | draft |
 | [bearings](machine-elements/bearings.md) | Bearings · Rulmanlar ve yataklar | machine-elements | Supporting a rotating shaft or choosing a bearing. | stub |
 | [couplings](machine-elements/couplings.md) | Couplings · Kaplinler | machine-elements | Connecting two shafts or a motor to a shaft. | stub |
 | [ip-ratings](machine-elements/ip-ratings.md) | IP ratings · IP koruma sınıfları | machine-elements | An enclosure must meet a water or dust protection level. | stub |

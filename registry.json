@@ -473,99 +473,121 @@
       "when_to_use": "A device generates heat inside an enclosure."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "fastening-joining",
       "id": "adhesives",
       "keywords": [
         "adhesive",
         "bonding",
         "glue",
+        "lap joint",
+        "bondline",
+        "epoxy",
         "yapıştırıcı",
-        "yapıştırma"
+        "yapıştırma",
+        "bindirme",
+        "yapıştırıcı kalınlığı"
       ],
       "layer": "knowledge",
       "path": "knowledge/fastening-joining/adhesives.md",
-      "status": "stub",
-      "summary": "Scope of adhesive types and bonded joint design.",
+      "status": "draft",
+      "summary": "Scope of adhesive types and bonded joint design, with bondline thickness, overlap, joint geometry and surface preparation rules.",
       "title": "Adhesives · Yapıştırıcılar",
       "when_to_use": "Joining parts with glue or tape instead of fasteners."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "fastening-joining",
       "id": "fasteners-and-threads",
       "keywords": [
         "screw",
         "bolt",
         "thread",
+        "tap drill",
+        "clearance hole",
+        "thread engagement",
         "cıvata",
         "vida",
         "diş",
-        "somun"
+        "somun",
+        "kılavuz matkabı",
+        "geçiş deliği"
       ],
       "layer": "knowledge",
       "path": "knowledge/fastening-joining/fasteners-and-threads.md",
-      "status": "stub",
-      "summary": "Scope of screws, bolts, nuts, washers and thread standards for mechanical joints.",
+      "status": "draft",
+      "summary": "Scope of screws, bolts, nuts, washers and thread standards for mechanical joints, with metric coarse threads, tap drills, clearance holes and thread engagement.",
       "title": "Fasteners and threads · Bağlantı elemanları ve vida dişleri",
       "when_to_use": "Selecting a screw or bolt, sizing a threaded hole or a clearance hole."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "fastening-joining",
       "id": "press-fits",
       "keywords": [
         "press fit",
         "interference fit",
+        "shrink fit",
+        "pressing force",
         "sıkı geçme",
-        "pres geçme"
+        "pres geçme",
+        "sıcak geçme",
+        "girişim"
       ],
       "layer": "knowledge",
       "path": "knowledge/fastening-joining/press-fits.md",
-      "status": "stub",
-      "summary": "Scope of interference fits for pins, bearings and hubs.",
+      "status": "draft",
+      "summary": "Scope of interference fits for pins, bearings and hubs, with interference ranges, lead-in chamfers, surface finish and press force estimation.",
       "title": "Press fits · Sıkı geçmeler",
       "when_to_use": "Pressing a pin, bearing or hub into a bore."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "fastening-joining",
       "id": "rivets-and-clinching",
       "keywords": [
         "rivet",
+        "blind rivet",
+        "pop rivet",
         "clinching",
         "rivet nut",
         "perçin",
-        "perçin somun"
+        "kör perçin",
+        "perçin somun",
+        "kenetleme",
+        "sac birleştirme"
       ],
       "layer": "knowledge",
       "path": "knowledge/fastening-joining/rivets-and-clinching.md",
-      "status": "stub",
-      "summary": "Scope of rivets, rivet nuts and clinching for sheet parts.",
+      "status": "draft",
+      "summary": "Scope of blind rivets, rivet nuts and clinching for sheet parts, with hole size, edge distance, pitch and grip rules.",
       "title": "Rivets and clinching · Perçin ve kenet birleştirme",
       "when_to_use": "Joining sheet metal without welding or screws."
     },
     {
-      "confidence": "none",
+      "confidence": "low",
       "domain": "fastening-joining",
       "id": "snap-fits",
       "keywords": [
         "snap fit",
         "latch",
         "clip",
+        "cantilever",
+        "permissible strain",
         "klips",
         "tırnak",
-        "geçmeli bağlantı"
+        "geçmeli bağlantı",
+        "kancalı bağlantı"
       ],
       "layer": "knowledge",
       "path": "knowledge/fastening-joining/snap-fits.md",
-      "status": "stub",
-      "summary": "Scope of cantilever, annular and torsional snap-fit joints in plastic parts.",
+      "status": "draft",
+      "summary": "Scope of cantilever, annular and torsional snap-fit joints in plastic parts, with permissible strain, arm taper and root radius rules.",
       "title": "Snap fits · Klipsli bağlantılar",
       "when_to_use": "Designing a clip or latch that joins plastic parts without screws."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "fastening-joining",
       "id": "threaded-inserts-and-bosses",
       "keywords": [
@@ -573,30 +595,37 @@
         "heat-set insert",
         "boss",
         "insert",
+        "ultrasonic insert",
         "vida kulesi",
-        "dişli burç"
+        "dişli burç",
+        "ısıl insert"
       ],
       "layer": "knowledge",
       "path": "knowledge/fastening-joining/threaded-inserts-and-bosses.md",
-      "status": "stub",
-      "summary": "Scope of heat-set, press-in and moulded-in inserts and the bosses that hold them.",
+      "status": "draft",
+      "summary": "Scope of heat-set, press-in and moulded-in inserts and the bosses that hold them, with hole size, hole depth and boss wall rules.",
       "title": "Threaded inserts and bosses · Dişli insertler ve vida kuleleri",
       "when_to_use": "Designing a screw boss or choosing an insert for a plastic or printed part."
     },
     {
-      "confidence": "none",
+      "confidence": "medium",
       "domain": "fastening-joining",
       "id": "welding",
       "keywords": [
         "welding",
         "weld symbol",
+        "fillet weld",
+        "throat",
+        "leg length",
         "kaynak",
-        "kaynak sembolü"
+        "kaynak sembolü",
+        "köşe kaynağı",
+        "kaynak kalınlığı"
       ],
       "layer": "knowledge",
       "path": "knowledge/fastening-joining/welding.md",
-      "status": "stub",
-      "summary": "Scope of weld joint types, weld symbols and design for welded parts.",
+      "status": "draft",
+      "summary": "Scope of weld joint types, weld symbols and design for welded parts, with minimum fillet weld size and throat to leg relation.",
       "title": "Welding · Kaynak",
       "when_to_use": "Designing a welded assembly or reading weld symbols."
     },

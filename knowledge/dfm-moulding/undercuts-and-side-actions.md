@@ -61,7 +61,7 @@ yalnız bir kaynak veriyor. Sıyırma oranı DP şekil 3.24'teki tanımla: parç
 | Sıyırılabilir ters açı, cam takviyeli, 90 °C kalıp: en çok 2 | % (çapa göre) | DP (tek kaynak) |
 | Kademeli kapatma yüzü açısı, düşeyden en az: 3 | ° | PL-U (tek kaynak) |
 | Kademeli ayrım çizgisinde kapatma yüzü açısı: 5..7 | ° | FI-T (tek kaynak) |
-| Kör delik derinliği (tek ucu tutulan maça pimi): pim çapının en çok 2 katı | mm | DP (tek kaynak) |
+| Kör delik derinliği (tek ucu tutulan maça pimi): pim çapının en çok 2 katı | oran | DP (tek kaynak) |
 | Elle yerleştirilen maça boyutu (Protolabs): 12.7..152.4 | mm | PL-S (tek kaynak) |
 
 Not: PL-U'daki otomatik sürgü boyut ve hareket sınırları yalnız o firmanın kalıp sistemine ait olduğu için karta
