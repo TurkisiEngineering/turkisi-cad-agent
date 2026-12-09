@@ -163,4 +163,5 @@ Testi yapan şu satırı doldurur (yayın notuna ya da PR açıklamasına):
 ```
 tarih | işletim sistemi | ajan aracı | build123d-mcp sürümü | ölçülen hacim | validate | sonuç
 2026-12-08 | Windows 11 | elle stdio istemcisi + düz Python | 0.3.91 | 11497.3452 | PASS | geçti
+2026-12-09 | Windows 11 Pro (sıfır kurulum: uv 0.13.13, build123d 0.14.0) | düz Python (`uv run --with build123d`) + measure.py | 0.3.91 | 11497.3452 | is_valid True | geçti
 ```

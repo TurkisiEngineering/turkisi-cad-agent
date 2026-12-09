@@ -157,5 +157,7 @@ solidcraft-cli eval programs/solidcraft/examples/block-with-hole.json
 |---|---|---|---|---|---|
 | 2026-12-08 | Windows 11, Python 3.13 | 0.53.0 | `mcp_smoke.py` (ajansız MCP istemcisi) | 11497.3 mm³ | GEÇTİ |
 | 2026-12-08 | Windows 11 | 0.53.0 | `solidcraft-cli eval` | 11497.3 mm³ | GEÇTİ |
+| 2026-12-09 | Windows 11 Pro, Python 3.12, sıfır kurulum | 0.59.0 | `mcp_smoke.py` (ajansız MCP istemcisi) | 11497.3 mm³ | GEÇTİ |
+| 2026-12-09 | Windows 11 Pro, sıfır kurulum | 0.59.0 | `solidcraft-cli eval` | 11497.345 mm³ | GEÇTİ |
 
 Açık: Claude Code, Codex ve Antigravity ile adım 3 bu makinede denenmedi: yayında denenip bu tabloya yazılacak.
