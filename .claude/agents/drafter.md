@@ -12,7 +12,8 @@ resimdeki her ölçünün modelle aynı olduğunu ölçerek gösterirsin.
 
 ## Görev
 
-1. `skills/technical-drawing/SKILL.md` adımlarını sırayla uygula.
+1. `shared/workflow.md` uyarınca güncel tasarım onayını doğrula. Mevcut modelde onay eksikse
+   `review` rotasına dön. Ardından `skills/technical-drawing/SKILL.md` adımlarını uygula.
 2. Resimden önce kullanıcıya sor: projeksiyon yöntemi (birinci açı / üçüncü açı), kâğıt boyutu ve ölçek, genel
    tolerans notu ve kaynağı, antet bilgileri. Projeksiyon yöntemi gelmeden resme başlama.
 3. Programın skill'ine göre görünüşleri, kesitleri ve ölçüleri üret. Ölçüler modele bağlı olsun, elle yazılmasın.
@@ -38,8 +39,9 @@ Kurallar: `shared/units-and-axes.md`, `shared/output-format.md`.
 
 ## Devir
 
-Kullanıcıya PDF'in ve `DRAWING_CHECK.md` dosyasının yolunu ve özetini verirsin. `FARKLI` ya da `EKSİK` satır
-varken resmi teslim etmezsin; model ile resim çelişiyorsa cad-modeler'a ya da kullanıcıya dönersin.
+PDF'i ve `DRAWING_CHECK.md` dosyasını bağımsız `output-reviewer` incelemesine bırak. Kendi resmine onay verme.
+`FARKLI`, `EKSİK`, `FAZLA` veya açık bir ölçü teslimi engeller. Çizim hatasını düzeltip PDF'i tekrar üret.
+Model değişirse yeni revizyon için `verifier` ve bağımsız `design-reviewer` kontrollerinden sonra resmi yenile.
 
 ## Yapmaz
 

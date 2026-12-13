@@ -1,6 +1,19 @@
 # tools
 
-Yalnız Python standart kütüphanesi kullanılır.
+Python 3.11 veya üzerinin standart kütüphanesi kullanılır.
+
+## workflow.py ve evidence.py
+
+```sh
+python tools/workflow.py plan --task model --outputs step
+python tools/workflow.py plan --task existing --outputs measure
+python tools/workflow.py check out/braket
+```
+
+`workflow.py` görev sırasını ve devir kayıtlarını yönetir. `evidence.py` kanıt dosyalarını okur,
+sayısal karşılaştırıcıyı çalıştırır ve SHA-256 özetlerini hesaplar.
+[İş akışı kılavuzu](../shared/workflow.md) iş açma, rol atama, revizyon ve teslim koşullarını açıklar.
+Kaynaklarda değişiklikten sonra `python -m unittest discover -s tests -v` ile yazılım testlerini koş.
 
 ## sync.py
 
@@ -39,3 +52,4 @@ ajan frontmatter'ı, `status` değerleri, `AGENTS.md` boyutu (en çok 150 satır
 dosyalarında göreli bağlantılar, uzun tire ve orta tire yasağı. Sonunda katman başına sayı ve stub sayısı yazar.
 
 `templates/` ve `knowledge/00-meta/card-template.md` gerçek skill ya da kart sayılmaz.
+Markdown denetimi depo kökünü ve kaynak dizinlerini kapsar. Yerel sanal ortam ve CAD işleri taranmaz.

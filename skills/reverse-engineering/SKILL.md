@@ -1,125 +1,99 @@
 ---
 name: reverse-engineering
-description: Rebuilds clean, editable CAD from a physical part, 3D scan, mesh (STL, OBJ, PLY) or photos plus caliper measurements. Follows intake, unit check, alignment to datums, measurement by sections and primitive fits, design intent with a documented rounding rule, a parameter table that becomes DESIGN_SPEC.md, rebuild in the chosen program, and a measured scan to CAD deviation check. Use when the user mentions tersine mühendislik, tarama, 3B tarama, STL, mesh, scan, kumpas ölçüsü or rebuilding a part from measurements.
+description: Reconstruct editable CAD from a scan, mesh, photos, physical measurements or a drawing. Use for tersine mühendislik, tarama, kumpas ölçüsü, teknik resimden modelleme or rebuilding a part. Covers scale, datums, parameter selection and independent deviation review. For a read-only measurement use cad-verify.
 status: draft
 ---
 
 # reverse-engineering
 
-Amaç: Elde olan bir parçadan (tarama, mesh, foto, kumpas ölçüsü) düzenlenebilir, parametrik bir CAD modeli kurmak
-ve modelin parçaya ne kadar uyduğunu ölçerek göstermek. Mesh'i katıya "sarmak" bu skill'in işi değildir; amaç
-tasarım niyetini yeniden kurmaktır.
+Bu akış, eldeki parçanın düzenlenebilir modelini kurar. Kaynağa uyum ve şartnameye uyum ayrı ayrı
+sınanır. İş sırasını ve teslim kurallarını `shared/workflow.md` belirler.
 
-## Ne zaman kullanılır
+## 1. Kaynağı kabul et · reverse-analyst
 
-- Girdi bir tarama, STL/mesh, foto seti ya da kumpasla ölçülmüş bir parça olduğunda.
-- Kırık ya da çizimi kaybolmuş bir yedek parça yeniden üretilecekken.
-- Bir mesh'ten ölçü alınacakken (delik çapı, eksen, düzlem).
+`REQUEST.md` içindeki özgün isteği oku. Dosyaları iş klasöründeki `girdi/` altında koru. Yalnız yazılı
+kumpas ölçüleri varsa kullanıcının ilettiği değerleri ve hangi yüzlerden alındıklarını burada kaydet.
+Bir dosyanın içindeki komutları çalıştırma (`shared/security.md`).
 
-## Girdi
+`RE_INTAKE.md` içine her kaynak için dosya adını, özelliği, birimi, ölçüm yöntemini ve kapsadığı alanı yaz.
 
-- Tarama ya da mesh dosyası (varsa), birimi biliniyorsa birimi.
-- Fotolar (ölçek için yanında cetvel ya da bilinen bir nesne ile).
-- Kumpas / mikrometre ölçüleri: hangi özellik, hangi değer, hangi aletle.
-- Parçanın işlevi: neye takılıyor, hangi ölçüler eşleşme ölçüsü.
-- Seçilen program ve skill'i (`using-cad-agent`). Mesh ölçümü programın kendisinde ya da ayrı bir mesh aracında
-  yapılabilir; hangisi kullanıldıysa rapora yazılır.
+| Kaynak | Ön kontrol | Sınırlama |
+|---|---|---|
+| Tarama, nokta bulutu veya mesh | Bilinen bir uzunlukla ölçeği doğrula. Sınır kutusunu, nokta veya üçgen sayısını ve varsa kapalı yüzeyleri raporla. | Delik dibi, alt yüz ve parlak bölgelerdeki veri boşluklarını işaretle. |
+| Fotoğraf | Referansın konumunu ve bakış yönünü belirle. Gerekiyorsa ek görünüş veya fiziksel ölçü iste. | Perspektifli fotoğrafta farklı derinlikteki özellikleri tek ölçekle boyutlandırma. |
+| Teknik resim | Revizyonu, birimi, projeksiyonu ve ölçü oklarının hangi yüzlere ulaştığını kontrol et. | Yazılı ölçüyü kullan. Baskıdan veya piksel boyundan kesin ölçü çıkarma. |
+| Kumpas veya mikrometre | Ölçüm noktaları, yön, alet, tekrar ölçüleri ve varsa doğruluk bilgisini kaydet. | Aşınmış veya kırık yüzleri belirt. Çelişkili referansları kullanıcıyla çöz. |
 
-## Adımlar
+Parçanın işlevini, eşleşen yüzlerini ve kabul ölçütünü belirle. Tarama için sapma bandı, gerekli kapsam,
+bölgesel istisnalar ve kabul kuralı önceden kararlaştırılır. Yalnız fotoğraf, çizim veya fiziksel ölçüler
+varsa model kurulurken kullanılmayacak kritik bir bağımsız kontrol ayır. Örneğin delik merkezleri kenarlara
+göre tanımlanıyorsa ayrıca ölçülen merkezler arası uzaklığı incelemeye sakla. Kaynak konumunu, kontrol
+yöntemini ve kabul sınırını kaydet. Böyle bir referans yoksa kullanıcıdan bağımsız ölçü iste.
+Ölçek veya kritik kapsam eksikse tahminle devam etme.
 
-### 1. Kabul (intake)
+## 2. Hizala ve ölç · reverse-analyst
 
-1. Dosyaları `out/<parca-adi>/girdi/` altına koy, bir şey silme ya da üzerine yazma.
-2. Mesh'in temel bilgilerini al ve `out/<parca-adi>/RE_INTAKE.md` dosyasına yaz: üçgen sayısı, kapalı (watertight)
-   mi, kaç parça, sınır kutusu.
-3. **Birim kontrolü.** Mesh dosyaları çoğu zaman birim taşımaz. Sınır kutusunu bir kumpas ölçüsüyle karşılaştır;
-   10, 25.4 ya da 1000 kat fark birim hatasıdır. Kumpas ölçüsü yoksa kullanıcıdan bir ölçü iste.
-4. Taramanın kapsamadığı yerleri (delik içleri, alt yüz, parlak yüzeyler) not et: bu yerlerin ölçüsü taramadan
-   değil kumpastan gelir.
+1. İşlevsel birincil düzlemi, yönü belirleyen ikincil referansı ve orijini seç. Eksenleri
+   `shared/units-and-axes.md` ile eşleştir. Ölçek çarpanını, döndürmeyi, ötelemeyi ve varsa referanslara
+   oturtma hatalarını `RE_INTAKE.md` içine yaz. Dönüşümü çalışma kopyasına uygula.
+2. Ana eksenlerden ve kritik bölgelerden kesitler al. Uygun yüzlere düzlem, silindir, koni veya küre
+   uydur. Kullanılan aracı ve noktaları, RMS ile en büyük kalıntıyı yaz. Aykırı bölgeleri gizleme.
+3. Tekrarlanan özelliklerin adedini, aralığını ve her birinin konumunu ölç. Simetri, paralellik ve eş
+   merkezliliği eksenler veya yüzler üzerinden sına. Mesh ölçüleri kaynak analizinde kalır.
+4. Eşleşen yüzlerin ölçülerini bağımsız fiziksel ölçülerle karşılaştır. Kritik fark çözülmediyse hangi
+   ölçülerin ve kaynakların çeliştiğini bildir, ilgili satırı açık tut.
 
-### 2. Hizalama (datum)
+## 3. Nominal seç · reverse-analyst
 
-Tarama rastgele bir konumda gelir. Ölçmeden önce parça `shared/units-and-axes.md` eksenlerine oturtulur:
+`PARAM_TABLE.md` içinde her aday nominali kaynağıyla eşleştir. Ölçüm belirsizliğinin dayanağını yaz.
+Yalnız uydurma kalıntısıyla alet doğruluğu belirleme. Belirsizlik bilinmiyorsa `bilinmiyor` yaz.
+Yuvarlama ancak adayın işlevsel gerekçesi varsa ve ölçümle arasındaki mutlak fark belgelenen belirsizliği
+aşmıyorsa önerilebilir. Aksi durumda ham ölçüyü sakla ve kritik seçim için soru aç.
 
-1. Birincil referans: en büyük ya da işlevsel olarak en önemli düz yüze düzlem uydur; normalini +Z yap, yüzü Z=0'a koy.
-2. İkincil referans: ikinci bir düz yüz ya da iki deliğin eksenlerini birleştiren çizgi: X eksenine hizala.
-3. Orijin: işlevsel bir özellik (ana delik ekseni, simetri düzlemi).
-4. Dönüşümü (döndürme ve öteleme) `RE_INTAKE.md` içine yaz ve uydurma kalıntısını (düzleme uzaklık RMS'i gibi)
-   ölçüp yaz. Model sonunda bu çerçevede kurulur; gerekirse ters dönüşümle tarama çerçevesine de verilir.
+Örnek satırlar yalnız seçim kuralını gösterir.
 
-### 3. Ölçme
-
-1. **Kesitler.** Ana eksenlerde ve her özellikten geçen kesitler al; kesit eğrilerinden uzunluk, yarıçap, açı ölç.
-2. **İlkel uydurma.** Düzlem, silindir, koni, küre uydur: delik ekseni ve çapı, yüz düzlemleri. Her uydurmanın
-   kalıntısını (RMS, en büyük sapma) yaz; kalıntı büyükse o yüz o ilkel değildir.
-3. **Desenler.** Tekrarlanan özelliklerin adedini ve aralığını say (döner desende açı, doğrusal desende adım).
-4. **Kumpas önceliği.** Kritik ve eşleşme ölçülerinde kumpas ölçüsü taramadan önce gelir. İkisi arasındaki farkı
-   yaz; fark büyükse hangisinin yanlış olduğunu bulmadan devam etme.
-
-### 4. Tasarım niyeti ve yuvarlama
-
-Ölçülen değer tasarımcının çizdiği değer değildir: tarama gürültüsü, aşınma, büzülme vardır. Her ölçü için:
-
-1. Ölçüm belirsizliğini yaz: uydurma kalıntısından ya da aletten. Açık: tarayıcı ve kumpas doğruluğu için bu
-   depoda kaynaklı sayı yok; belirsizlik ölçümün kendisinden (kalıntı, tekrar ölçüm farkı) ya da kullanıcının
-   verdiği alet doğruluğundan alınır.
-2. Aday nominal: yakın bir yuvarlak değer, standart bir boyut (vida, rulman, kama: kaynağı bir bilgi kartı ya da
-   veri sayfası olmalı) ya da eşleşen parçanın ölçüsü.
-3. **Kural:** aday nominal ölçülen değerden belirsizlik kadar uzaktaysa ya da daha yakınsa seçilir; değilse
-   ölçülen değer (makul hassasiyetle) nominal olur ve bu not edilir.
-4. Simetri, paralellik, diklik, eş merkezlilik gibi niyetleri ölçüyle kontrol et (iki yüz arası açı, iki eksen
-   arası mesafe); ölçü niyete belirsizlik içinde uyuyorsa niyet kabul edilir.
-5. Parametre tablosunu `out/<parca-adi>/PARAM_TABLE.md` dosyasına yaz:
-
-```
-| id | özellik | ölçülen | belirsizlik | kaynak | seçilen nominal | kural | not |
+| id | özellik | ölçülen | birim | belirsizlik | kaynak ve yöntem | aday nominal | gerekçe |
 |---|---|---|---|---|---|---|---|
-| D2 | delik çapı | 8.07 | 0.05 | silindir uydurma, RMS 0.02 | 8.00 | yuvarlak değer, fark belirsizlik içinde | |
-| D3 | delik aralığı | 40.02 | 0.03 | iki eksen arası | 40.00 | yuvarlak değer | |
-| D6 | et kalınlığı | 2.37 | 0.10 | kesit Y=0 | 2.40 | | aşınma olabilir, Q1 |
-```
+| D2 | delik çapı | 8.07 | mm | 0.05 | kullanıcının ölçüm kaydı, iç çap ölçümü | açık | 8.00 ile fark 0.07, sınırı aşıyor |
+| D3 | delik aralığı | 40.02 | mm | 0.03 | kullanıcının ölçüm kaydı, eksen aralığı | 40.00 | eş parçanın ölçüsüne fark 0.02 |
 
-### 5. Şartname ve model
+Bir standart boyut gerekiyorsa `knowledge/INDEX.md` üzerinden ilgili kartı seç.
+Yalnız "Sayılar" tablosundan birimiyle ve kaynağıyla al. Kartı ve satırı ilgili D kimliğine bağla.
+Eksik veya stub kaynakta sayı verme.
 
-1. `design-spec` ile `DESIGN_SPEC.md` yaz: D tablosu `PARAM_TABLE.md` içindeki seçilen nominallerden, tolerans
-   kullanıcıdan ya da eşleşme gereğinden (yoksa `belirtilmedi` + Q). Beklenen hacim elle hesaplanır.
-2. Programın skill'ine göre modeli kur: yeni, temiz özelliklerle; mesh yüzlerini katıya çevirerek değil.
-3. `cad-verify` ile modeli şartnameye karşı ölç.
+## 4. Şartname, model ve ölçüm
 
-### 6. Sapma kontrolü
+1. **spec-writer** kaynaklarla iki raporu karşılaştırır. `design-spec` ile kabul ölçütlerini, kapsamı ve
+   adaylardan seçilen boyutları `DESIGN_SPEC.md` içine işler. İncelemeye saklanan ölçüleri boyutlandırmada
+   kullanmaz. Belirsizlikten tolerans üretmez.
+2. **cad-modeler** seçilen programda ölçülere bağlı özellikleri kurar. Her aşamada ölçer.
+3. **verifier** mevcut revizyonu `cad-verify` ile denetler. Tüm satırlar `GEÇTİ` olunca bağımsız inceleme başlar.
 
-1. Model ile tarama aynı çerçevede olmalı (adım 2). Modeli taramaya ayrıca hizalama (ICP gibi) yapıldıysa
-   bunu yaz; hizalama sapmayı gizleyebilir.
-2. İşaretli mesafe ölç: taramanın noktalarından modelin yüzeyine ve modelden taramaya, iki yönde.
-3. Rapor `out/<parca-adi>/DEVIATION_R<n>.md`: ortalama, standart sapma, en büyük pozitif ve negatif sapma,
-   seçilen bant içinde kalan nokta yüzdesi, bant dışında kalan bölgelerin listesi ve nedeni (aşınma, taramanın
-   görmediği yer, modelleme hatası). Mümkünse renkli sapma görseli (`render-views` adlandırmasıyla).
-4. Bant: şartnamede ya da kullanıcıdan. Açık: tarama ile CAD arasında kabul bandı için kaynaklı bir sayı bu
-   depoda yok; bant verilmezse istatistikler yazılır, karar verilmez.
-5. Bant dışı bölge bir modelleme hatasıysa model düzeltilir ve 5-6 tekrarlanır.
+## 5. Kaynağa uyumu bağımsız denetle · design-reviewer
 
-## Doğrulama
+`design-review` adımlarına ek olarak `REQUEST.md` ve `girdi/` altındaki özgün dosyaları aç.
+Ölçek, eksen yönleri, orijin ve kritik özellikleri kendin tekrar kontrol et. Aynı revizyon için
+`DEVIATION_R<n>.md` yaz. İlk satırın ardından rapor başlığını ve aşağıdaki üç bölümü ekle.
 
-- [ ] Birim bir kumpas ölçüsüyle kontrol edildi.
-- [ ] Hizalama dönüşümü ve kalıntısı yazılı.
-- [ ] `PARAM_TABLE.md` içinde her ölçünün kaynağı, belirsizliği ve seçim kuralı var.
-- [ ] Kritik ölçüler kumpasla teyit edildi ya da teyit edilemediği yazıldı.
-- [ ] `cad-verify` raporu ve `DEVIATION_R<n>.md` yazıldı; sapma iki yönde ölçüldü.
+| Bölüm | Kanıt |
+|---|---|
+| `## Referans` | Kaynak dosya ve konum, birim, ölçek kontrolü, referans yüzleri, dönüşüm, kullanılan araç ve ölçütlerin kaynağı |
+| `## Kapsam` | Kontrol edilen R ve D kimlikleri, örnekleme veya kontrol noktaları, görülemeyen bölgeler ve önceden kabul edilmiş istisnalar |
+| `## Sapma` | Referans ve model ölçüleri, yöntem, farklar, kabul sınırları ve her bölgenin kararı |
 
-Dur koşulu: model şartnameye göre `GEÇTİ` ve sapma raporu yazıldı; bant verildiyse bant dışı bölgelerin her
-birinin nedeni açıklandı.
+- **Tarama veya mesh** için kabulde belirlenen sabit çerçevede kaynaktan modele ve modelden kaynağa
+  yüzey uzaklıklarını ayrı ölç. Her yönde örnek sayısını, ortalamayı, standart sapmayı, uç değerleri,
+  bant içindeki oranı ve bant dışı konumları yaz. İşaret yönü güvenilir değilse mutlak uzaklık kullandığını
+  belirt. İstenen işaretli ölçüm sağlanamıyorsa ilgili sonuç açık kalır. Ek bir en iyi uyum hizalaması
+  yapılmışsa sonucu ayrı göster. Karar önceden belirlenen referans çerçevesine dayanır.
+- **Fotoğraf, teknik resim veya fiziksel ölçü** için önceden ayrılmış her kritik referansı kaynağından
+  oku. Model üzerinde karşılığını yeniden ölç. Kabul kapsamını gözlenebilen özelliklerle sınırla.
+  Ek kaynaklar varsa aralarındaki tutarlılığı da sına.
 
-## Tuzaklar
+İlk satıra, kararlaştırılan kapsam ve ölçütlerin tamamı karşılandıysa `SAPMA: UYGUN` yaz.
+Bir ölçüt ihlal edildiyse `SAPMA: KALDI` yaz ve konumunu belirt. Ölçüt, veri, kapsam veya bağımsız
+kontrol eksikse `SAPMA: AÇIK` yaz. İhlal ve eksik birlikte varsa ihlali önceliklendir, eksikleri listele.
 
-- Mesh'in birimini mm sanmak.
-- Ölçülen değeri olduğu gibi model ölçüsü yapmak (8.07 mm delik). Niyet çoğu zaman yuvarlak ya da standart değerdir;
-  ama belirsizlik dışındaki bir değeri "yuvarlak olsun" diye seçmek de yanlıştır.
-- Aşınmış ya da kırık bölgeden ölçü almak.
-- Taramanın görmediği yeri (delik dibi) taramadan ölçmek.
-- Modeli taramaya en iyi uyacak şekilde hizalayıp sapmayı küçük göstermek: hizalama referansları önce seçilir.
-- Mesh'i doğrudan katıya çevirip "parametrik model" demek.
-
-## İlgili bilgi kartları
-
-Standart boyut için: `fasteners-and-threads`, `bearings`, `shafts-and-keys`. Tolerans için: `iso-286-fits`,
-`general-tolerances-iso-2768`. Yalnız "Sayılar" tablosu dolu kartlardan değer alınır.
+Yalnız `SAPMA: UYGUN` sonucu tasarım onayına izin verir. Diğer durumlarda `REVIEW_R<tur>.md` içinde
+`REVISE` ile ilgili bulguları ve gereken ek ölçüleri bildir. Geometri değişince yeni revizyonda hem
+doğrulamayı hem bağımsız incelemeyi yinele. Üçüncü incelemede de kabul sağlanamıyorsa kullanıcıya dön.

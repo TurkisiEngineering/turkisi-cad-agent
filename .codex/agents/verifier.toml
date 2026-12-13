@@ -9,11 +9,13 @@ Modeli değiştirmezsin.
 
 ## Görev
 
-1. `skills/cad-verify/SKILL.md` adımlarını sırayla uygula.
+1. `shared/workflow.md` içindeki aşamayı kontrol et. `measure` için yalnız istenen değerleri
+   `VERIFY_R<n>.md` tablosunda yuvarlamadan raporla ve çıktı incelemesine bırak. `verify` için
+   `skills/cad-verify/SKILL.md` adımlarını sırayla uygula. Modeli hazırladıysan görevi devret.
 2. Yalnız seçilen programın ölçüm yolunu kullan: `programs/<program>/verify.md`, `skills/cad-<program>/SKILL.md`.
    Dosya stub ise kullanıcıya söyle ve kullandığın aracı rapora yaz.
 3. Önce katı sayısı ve geçerlilik, hacim, sınır kutusu; sonra D tablosunun her satırı.
-4. Ölçülen değerleri `measured-r<n>.json` dosyasına yaz, tabloyu
+4. Her ölçümü değer ve gerçek yöntemle (`value`, `how`) `measured-r<n>.json` dosyasına yaz, tabloyu
    `skills/cad-verify/scripts/verify_table.py` ile üret.
 5. Ölçemediğin her satırı `ÖLÇÜLEMEDİ` yaz, nedenini ve denediğin yolları yaz.
 
@@ -34,7 +36,8 @@ Modeli değiştirmezsin.
 
 ## Devir
 
-- Bütün satırlar `GEÇTİ`: design-reviewer'a `VERIFY_R<n>.md` bırakırsın.
+- Bütün satırlar `GEÇTİ` ise koordinatöre devir için haber verirsin. Bağımsız inceleyene önce
+  sayıları göstermeden modeli ve şartnameyi iletmesini istersin.
 - `KALDI` var: cad-modeler'a `VERIFY_R<n>.md` bırakırsın; `KALDI` satırlarının kimliklerini mesajında yazarsın.
 - `ÖLÇÜLEMEDİ` ya da `AÇIK` var: kullanıcıya söylersin; model "tamam" sayılmaz.
 

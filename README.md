@@ -5,6 +5,27 @@ Aynı klasörü Claude Code, OpenAI Codex ve Google Antigravity açabilir. Kulla
 söylediğinde (SolidCraft, build123d, FreeCAD, Fusion 360) ajan yalnız o programın skill'ini ve MCP sunucusunu yükler.
 Amaç: tek bir kaynaktan yönetilen, ölçmeden konuşmayan, her araçta aynı davranan bir CAD ajanı.
 
+## v1 · Bağımsız inceleme ve teslim kontrolü
+
+Bir delik yanlış yerde olsa da parçanın hacmi ve dış ölçüleri doğru çıkabilir.
+[Gerçek build123d denemesinde](tests/cad-build123d/shifted-hole.md) merkezden kaydırılan deliği
+yalnız eksen konumu kontrolü yakaladı. Bu nedenle modelleyen, ölçen ve özgün isteğe göre inceleyen
+ajanlar ayrı oturumlarda çalışır. Son kullanıcıya gidecek dosyalar da yeniden açılır.
+
+| Örnek istek | İzlenen yol |
+|---|---|
+| “Yeni parça modelle” veya “şu deliği taşı” | Şartname, modelleme, tüm ölçüler, bağımsız tasarım incelemesi |
+| “Taramadan parametrik modeli çıkar” | Kaynak analizi, tasarım akışı, bağımsız sapma kontrolü |
+| “Bu modeli denetle, teknik resmini hazırla” | Şartname, ölçüm, tasarım incelemesi, çizim ve PDF kontrolü |
+| “Bu STEP'in ölçülerini bildir” | Modeli değiştirmeden ölçüm ve raporun bağımsız kontrolü |
+
+Ana ajan [iş akışını](shared/workflow.md) yönetir. `tools/workflow.py` devirleri kaydeder ve
+teslimden önce dosya özetlerini, ölçümleri, kararları ve istenen çıktıları denetler. Araç ajanları
+başlatmaz veya kimliklerinin gerçekliğini doğrulamaz. Bağımsız inceleme mümkün değilse çalışma taslak kalır.
+
+[Araştırma ve tasarım kararları](docs/v1-arastirma.md) · [Ajanlar](agents/README.md) ·
+[Testler](tests/README.md) · [v0 arşivi](https://github.com/TurkisiEngineering/turkisi-cad-agent/releases/tag/v0)
+
 ## Mimari
 
 <img src="https://raw.githubusercontent.com/TurkisiEngineering/turkisi-cad-hub/main/kurs/sifirdan-cad/bolum-01/gorsel/01-buyuk-resim.png" alt="Büyük resim" width="100%">
@@ -58,10 +79,17 @@ Ayrıntı ve CLI seçenekleri: [programs/README.md](programs/README.md)
 
 1. Depoyu klonla: `git clone https://github.com/TurkisiEngineering/turkisi-cad-agent.git`
 2. Klasörü ajanında aç (Claude Code, Codex ya da Antigravity).
-3. Üretilen dosyaları tazele: `python tools/sync.py`
-4. Depoyu kontrol et: `python tools/validate.py`
+3. Python 3.11 veya üzeriyle `python tools/validate.py` ve `python tools/sync.py --check` çalıştır.
+4. İşe uygun örnek planı incele veya ajana CAD programıyla birlikte isteğini yaz.
 
-Araçlar yalnız Python standart kütüphanesini kullanır, ek paket gerekmez.
+```sh
+python tools/workflow.py plan --task reverse --outputs step drawing
+python tools/workflow.py plan --task existing --outputs measure
+python -m unittest discover -s tests
+```
+
+Planlama, kanıt kontrolü ve yazılım testleri Python standart kütüphanesini kullanır.
+Gerçek geometri ölçümü için ilgili CAD programı ve çalışır bir adaptör gerekir.
 
 ## Klasör yapısı
 
@@ -75,7 +103,8 @@ turkisi-cad-agent/
   agents/              tasarım döngüsünün rolleri
   shared/              birimler, ölçüm ilkesi, çıktı biçimi, adlandırma, güvenlik
   templates/           yeni skill, program, kart ve ajan şablonları
-  tools/               sync.py, validate.py
+  tools/               sync.py, validate.py, workflow.py, evidence.py
+  docs/                araştırma ve tasarım kararları
   tests/               skill testleri ve değerlendirmeleri
   .claude/ .agents/ .codex/ .mcp.json registry.json   ÜRETİLİR, elle düzenlenmez
 ```
@@ -127,7 +156,9 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 | [design-reviewer](agents/design-reviewer.md) | draft |
 | [dfm-reviewer](agents/dfm-reviewer.md) | draft |
 | [drafter](agents/drafter.md) | draft |
+| [output-reviewer](agents/output-reviewer.md) | draft |
 | [renderer](agents/renderer.md) | draft |
+| [reverse-analyst](agents/reverse-analyst.md) | draft |
 | [spec-writer](agents/spec-writer.md) | draft |
 | [verifier](agents/verifier.md) | draft |
 <!-- END GENERATED:agents -->
@@ -154,7 +185,7 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
 
 ## Durum
 
-9 Aralık 2026 itibarıyla:
+14 Aralık 2026 itibarıyla:
 
 - **Program kartları, skill'ler, roller, ortak kurallar:** ilk taslak (draft) yazıldı, birincil kaynaklardan.
 - **SolidCraft ve build123d:** MCP sunucusu bir Windows makinede çalıştırıldı, duman testi parçası ölçüldü
@@ -165,8 +196,11 @@ Bu tablolar `python tools/sync.py` ile yeniden üretilir.
   geçti. build123d için ajansız MCP testi eklendi: `skills/cad-build123d/scripts/mcp_smoke.py`.
 - **Bilgi kartları (51):** hepsi taslak (draft). Her sayı açılıp okunmuş bir kaynağa bağlı, tek kaynaklı satırlar
   işaretli. Hiçbiri henüz gözden geçirilmiş (reviewed) değil; seride birlikte gözden geçiriliyor.
-- **Testler:** `tests/` altında üç test var (build123d MCP, `verify_table.py`, `step_header.py`), hepsi koşuldu.
-- Codex ve Antigravity ile uçtan uca deneme henüz yapılmadı.
+- **Testler:** GitHub Actions kaynakları, üretilen kopyaları, ölçüm karşılaştırıcısını ve iş akışlarını
+  denetler. Gerçek CAD denemeleri ayrıca çalıştırılır.
+- **Uçtan uca deneme:** Codex'te hazır STEP'in ölçümü ve bağımsız çıktı incelemesi ayrı oturumlarda
+  çalıştırıldı. [Deneme kaydı](tests/README.md) kapsamı açıklar. Tüm rotalar ve tüm uygulamalarla
+  uçtan uca doğrulama henüz yapılmadı.
 
 İçerik "Sıfırdan Yapay Zekâ ile CAD" serisinde canlı yayında, öğrencilerle birlikte gelişiyor.
 Hiçbir MCP sunucusu duman testi geçmeden etkinleştirilmez.

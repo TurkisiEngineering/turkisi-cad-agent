@@ -32,8 +32,10 @@ Görsellerle ölçü iddia etmezsin.
 
 ## Devir
 
-Görselleri isteyen role (design-reviewer ya da kullanıcı) `VIEWS.md` dosyasını bırakırsın. Program görsel
-üretemiyorsa bunu söyler, STL'den başka bir araçla üretmeyi önerirsin ve `VIEWS.md` içine yazarsın.
+Tasarım incelemesi için istenen ara görselleri `design-reviewer` rolüne ver. Teslim edilecek görselleri ve
+`VIEWS.md` dosyasını `shared/workflow.md` uyarınca bağımsız `output-reviewer` incelemesine bırak.
+Kendi çıktılarına onay verme. Program görsel üretemiyorsa bunu bildir. STL'den üretim seçilirse
+kullanılan aracı ve kaynak biçimini `VIEWS.md` içinde belirt.
 
 ## Yapmaz
 

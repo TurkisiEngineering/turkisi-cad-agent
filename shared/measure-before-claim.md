@@ -63,5 +63,5 @@ Bir değer ölçülemiyorsa (program o sorguyu sunmuyor, MCP sunucusu stub, mode
    araçta ölçmek. Denediğini yaz.
 3. Yine olmuyorsa kullanıcıya söyle ve ne gerektiğini yaz (ör. "programın verify.md dosyası stub, ölçüm aracı
    tanımlı değil").
-4. `ÖLÇÜLEMEDİ` satırı olan model "tamam" ya da `APPROVED` sayılmaz; kullanıcı açıkça kabul ederse rapora
-   "kullanıcı kabulü" diye yazılır.
+4. `ÖLÇÜLEMEDİ` satırı olan model taslak kalır. Kullanıcı bu eksikle teslim isterse kapsamı ve
+   kullanıcı kabulünü rapora yaz. Bu kabul bağımsız tasarım onayı sağlamaz.

@@ -16,6 +16,10 @@ kullanıcının modeli aynı şekilde görmesini sağlamak.
 - Kullanıcı görsel, render, ekran görüntüsü istediğinde.
 - Teslimde (onaylanmış revizyonun sunum görselleri).
 
+`shared/workflow.md` uyarınca yalnız mevcut modelin görselleri istenirse `existing` rotasında
+geometriyi değiştirmeden çalış. Yeni veya değiştirilmiş modelde teslim görselleri için önce güncel
+doğrulama ve bağımsız tasarım onayı gerekir. İnceleme sırasında gereken kesitler ara çıktıdır.
+
 ## Girdi
 
 - Model ve revizyonu `r<n>`.
@@ -52,7 +56,9 @@ geçiyorsa `VIEWS.md` içinde o D satırının kimliği yazılır.
 3. **Kesitler.** Kesit düzlemini sayıyla ve eksenle belirle. Kesitte kesilen yüzler kesilmeyenlerden ayırt
    edilebilir olmalı (program destekliyorsa farklı renk ya da tarama).
 4. **Kaydet.** Dosyaları `out/<parca-adi>/views/` altına tablodaki adlarla kaydet. Eski revizyonların görselleri
-   silinmez.
+   silinmez. Tasarım incelemesinde kayda alınmış görsel aynıysa olduğu gibi kullan.
+   Kadraj, stil veya çözünürlük değişecekse ayrı dosya adı kullan (ör. `-izo-sunum.png`).
+   `VIEWS.md` içine yalnız teslim edilecek güncel PNG dosyalarını yaz.
 5. **Kontrol et.** Her dosyayı aç ve bak: boş mu, model görünüyor mu, kırpılmış mı, yön doğru mu (ön görünüşte Z
    yukarı mı). Yanlışsa yeniden üret.
 6. **Listele.** `out/<parca-adi>/VIEWS.md`: rapor başlığı ve tablo:
@@ -72,7 +78,10 @@ geçiyorsa `VIEWS.md` içinde o D satırının kimliği yazılır.
 - [ ] Dosya adlarında revizyon var ve modelin revizyonuyla aynı.
 - [ ] `VIEWS.md` yazıldı.
 
-Dur koşulu: `VIEWS.md` yazıldı ve dosyalar kontrol edildi.
+Ara görselleri isteyen inceleyiciye ilet. Kullanıcıya verilecek PNG'leri ve `VIEWS.md` dosyasını
+bağımsız `output-reviewer` incelemesine bırak. İnceleyici her dosyayı açıp yön, kadraj, kesit ve
+revizyonu kontrol eder. Hatalı görseli yenileyip tekrar incelet. Model değişirse önce `verifier`
+ve bağımsız `design-reviewer` kontrollerini yenile.
 
 ## Tuzaklar
 

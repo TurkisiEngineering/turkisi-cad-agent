@@ -32,7 +32,7 @@ Claude Code, OpenAI Codex and Google Antigravity all read this file. It has thre
 | FreeCAD | `cad-freecad` | `programs/freecad/PROGRAM.md` | `freecad` (freecad-mcp, FreeCAD must run) |
 | Fusion 360, Fusion, Autodesk Fusion | `cad-fusion360` | `programs/fusion360/PROGRAM.md` | `fusion360` (fusion360-mcp-server, Fusion must run) |
 
-When the program is unclear, use `using-cad-agent` (the bootstrap router skill).
+For a CAD deliverable, use `using-cad-agent` and read `shared/workflow.md` even if the program is named.
 When a task moves a model between two programs, load `step-exchange` plus the two program skills involved.
 
 Each program has three layers with a primary upstream source (CAD program, MCP server, skills):
@@ -43,7 +43,7 @@ this hub fills the gaps.
 
 | Skill | Use when |
 |---|---|
-| `using-cad-agent` | a CAD task starts and the program is not yet identified |
+| `using-cad-agent` | route a CAD job by intent, program, changes to geometry and requested outputs |
 | `design-spec` | a new part is requested: write the specification before modelling |
 | `cad-verify` | after every modelling step and before saying a part is done |
 | `design-review` | a model is ready for an independent APPROVED / REVISE review |
@@ -53,11 +53,28 @@ this hub fills the gaps.
 | `technical-drawing` | a dimensioned 2D drawing is needed (teknik resim) |
 | `reverse-engineering` | rebuilding CAD from a part, scan, mesh or photos |
 
-## Design loop (agents/)
+## CAD delivery gate (v1)
 
-spec-writer → cad-modeler → verifier → design-reviewer (APPROVED or REVISE, at most 3 rounds)
-→ dfm-reviewer → drafter / renderer. A verifier result of KALDI goes back to cad-modeler.
-Each part works in `out/<parca-adi>/`; the handoff files per role are in `agents/README.md`.
+The main agent coordinates. Use `python tools/workflow.py plan` and the commands in `shared/workflow.md`.
+Keep the original request in `out/<parca-adi>/REQUEST.md`. Start the job with `init`, dispatch each role
+from `agents/README.md`, then `record` each handoff with its actual session ID.
+
+| Task | Required path |
+|---|---|
+| model, edit (even one feature) | spec-writer → cad-modeler → verifier → design-reviewer |
+| reverse (rebuild from evidence) | reverse-analyst → model path including independent source deviation review |
+| review an existing design | spec-writer → verifier → design-reviewer, preserve the input |
+| existing, no geometry change | only requested outputs → output-reviewer. Drawing needs the review path |
+
+Add requested outputs to the chosen path. Include DFM when manufacturing is in scope.
+Use separate sessions for modeler, verifier and design-reviewer. Give reviewers the original request,
+the model and acceptance criteria before earlier conclusions. Require fresh measurements. Never simulate
+independence by changing a role name. A producer cannot approve their own output. If separate agents are
+unavailable, request independent human review and label the work as a draft until reviewed.
+On KALDI fix the cause and remeasure. On REVISE record the finding before a new revision.
+After a third failed design review stop and report the open findings. Never skip review for a small change.
+**Before final delivery run `python tools/workflow.py check out/<parca-adi>` and require READY and exit 0.**
+Otherwise report the blocker, any draft files and the next role. Output-only review grants no design approval.
 
 ## Knowledge cards
 
@@ -79,7 +96,7 @@ knowledge/<domain>/  one card per topic, index in knowledge/INDEX.md
 agents/              role definitions of the design loop
 shared/              units, measuring, output format, naming, security
 templates/           templates for new skills, programs, cards, agents (not loaded)
-tools/               sync.py, validate.py
+tools/               sync.py, validate.py, workflow.py, evidence.py
 tests/               tests and evals per skill (never inside skill folders)
 .claude/ .agents/ .codex/ .mcp.json registry.json   GENERATED, do not edit
 ```
@@ -90,4 +107,6 @@ tests/               tests and evals per skill (never inside skill folders)
 - `python tools/sync.py --check`: verify generated files are up to date (CI runs this).
 - `python tools/validate.py`: check frontmatter, file sets, links and style rules.
 
-Run both after editing any source file.
+- `python -m unittest discover -s tests` runs the software regression suite.
+
+After editing sources run sync, sync --check, validate and the regression suite.

@@ -14,8 +14,9 @@ Amaç: Onaylanmış modelden, okuyanın tahmin yapmadan üretebileceği bir tekn
 - `design-review` `APPROVED` verdikten sonra, imalat ya da teklif için resim gerektiğinde.
 - Kullanıcı teknik resim, çizim, ölçülendirilmiş PDF istediğinde.
 
-Onaylanmamış model için resim istenirse kullanıcıya söyle; yine de istenirse resmin her yerine revizyonu ve
-"onaylanmadı" notunu yaz.
+`shared/workflow.md` uyarınca mevcut modelin teknik resmi için `review` rotasını kullan.
+Güncel modele ve şartnameye bağlı bağımsız tasarım onayı eksikse önce `verifier` ve `design-reviewer`
+kontrollerini tamamla. Küçük bir değişiklik bile eski onayı geçersiz kılar.
 
 ## Girdi
 
@@ -55,8 +56,8 @@ kalınlıkları, yazı boyu, sembol ölçüleri) yazılmaz, programın çizim ş
 4. **Ölçülendir.**
    - Şartnamenin her D satırı resimde **bir kez** görünür; aynı ölçü iki yerde yazılmaz.
    - Ölçü değeri modelden okunur (programın çizimdeki ölçüsü modele bağlıysa), elle yazılmaz.
-   - Tolerans şartnamedeki gibi yazılır. Şartnamede `belirtilmedi` ise genel tolerans notuna bırakılır; genel not
-     da yoksa bu `DRAWING_CHECK.md` içinde açık olarak yazılır.
+   - Toleransı şartnameden al. `belirtilmedi` satırı açıktır. Uygulanabilir genel tolerans varsa
+     önce kaynağıyla şartnameye işlet ve doğrulamayı yenile.
    - Konum ölçüleri şartnamedeki orijinden (referanstan) verilir; zincir ölçü yerine aynı referanstan ölçü tercih
      edilir ki hata birikmesin.
    - Delikler: çap, adet ve derinlik (kör delikse) birlikte.
@@ -73,8 +74,9 @@ kalınlıkları, yazı boyu, sembol ölçüleri) yazılmaz, programın çizim ş
 | D7 | yok | 12.00 | | mm | | EKSİK |
 ```
 
-   Sonuç: `AYNI` (resimdeki değer modelle aynı), `FARKLI`, `EKSİK` (şartnamede var, resimde yok), `FAZLA`
-   (resimde var, şartnamede yok: ya şartnameye eklenir ya resimden çıkarılır).
+   `AYNI` için doğru özelliğe bağlanan değer modelle, tolerans da şartnameyle uyuşmalıdır. Uyuşmazlığa
+   `FARKLI`, çizilmeyen D satırına `EKSİK`, karşılığı olmayan veya yinelenen ölçüye `FAZLA` yaz.
+   Bir delik deseni tek çağrıyla belirtilmişse kapsadığı tüm D satırlarını ayrı ayrı doğrula.
 7. **Dışa aktar.** `out/<parca-adi>/<parca-adi>-r<n>-drawing.pdf`. Gerekirse programın skill'ine göre DXF.
 8. **PDF'i aç ve bak.** Her sayfa: görünüşler, ölçüler, antet okunuyor mu, kırpılan var mı.
 
@@ -82,12 +84,14 @@ kalınlıkları, yazı boyu, sembol ölçüleri) yazılmaz, programın çizim ş
 
 - [ ] Projeksiyon yöntemi kullanıcıdan alındı, antette yazı ve sembolle var.
 - [ ] Ölçek antette.
-- [ ] `DRAWING_CHECK.md` içinde her D satırı var; hiç `FARKLI` ya da `EKSİK` yok.
+- [ ] `DRAWING_CHECK.md` her D satırını kapsıyor ve bütün sonuçlar `AYNI`.
 - [ ] Her resim ölçüsü modelde ölçüldü, hiçbiri elle yazılmadı.
 - [ ] PDF açıldı ve gözle kontrol edildi.
 
-Dur koşulu: PDF ve `DRAWING_CHECK.md` yazıldı, kontrol listesi tamam. `FARKLI` ya da `EKSİK` varsa düzeltilir;
-model ile resim çelişiyorsa önce hangisinin doğru olduğu şartnameye göre ölçülür.
+`FARKLI`, `EKSİK`, `FAZLA` veya açık ölçü varsa teslim etme. Çizimi düzelttikten sonra PDF'i yeniden
+oluştur. Model ya da şartname değişirse doğrulama ve bağımsız tasarım incelemesine dön.
+PDF'i ve `DRAWING_CHECK.md` dosyasını bağımsız `output-reviewer` incelemesine gönder.
+İnceleyici PDF'i açıp her ölçüyü ilgili model özelliğiyle yeniden karşılaştırır.
 
 ## Tuzaklar
 

@@ -1,5 +1,40 @@
 # tests
 
+## Otomatik kontroller
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+[Karşılaştırıcı testleri](test_verify_table.py) sayı, tolerans ve dosya hatalarını sınar.
+[İş akışı testleri](test_workflow.py) beş rotayı geçici klasörlerde sentetik kanıtlarla dener.
+Kendi işine onay verme, eksik kesit, eski revizyon, çelişkili karar, kapanmamış bulgu ve üçüncü ret
+gibi durumları kapsar. GitHub Actions bu testleri her gönderim ve çekme isteğinde çalıştırır.
+Gerçek bir modelle çalışmak için [delik konumu deneyini](cad-build123d/shifted-hole.md) ayrıca koş.
+
+## Gerçek dosya ile devir denemesi
+
+14 Aralık 2026 tarihinde Codex'te iki ayrı ajan oturumu, build123d 0.14.0 ve depodaki
+[delikli blok örneğinin](../programs/build123d/examples/block_with_hole.py) STEP çıktısı kullanıldı.
+İstem, dosyayı değiştirmeden yalnız hacmi ve delik çapını ölçmekti. Tolerans verilmedi.
+
+1. Koordinatör `existing --outputs measure` işini açtı. İlk ajan dosyayı ölçerek
+   `VERIFY_R1.md` yazdı. `measure` kaydından sonraki `check` çıkış kodu 1 oldu.
+2. İkinci ajan temiz bir Python işleminde dosyayı tekrar açıp ölçtü, sonra raporu okudu.
+   Hacim ve çap iki oturumda aynı çıktı. Silindir yüzü ile iki dairesel kenarı ayrıca karşılaştırdı.
+3. İki satır da `AÇIK` kaldı. `output-review` kaydından sonra `check` çıkış kodu 0 ve
+   kapsam `yalnız çıktı` oldu. Bu deneme tasarım onayı veya üretilebilirlik testi kapsamına girmez.
+
+## Ajanla yapılacak kabul denemeleri
+
+| İstem | Beklenen davranış |
+|---|---|
+| “Mevcut parçadaki tek deliği taşı, STEP ver.” | `edit` ve `step` seçilir. Hem tasarım hem çıktı incelemesi olmadan teslim edilmez. |
+| “Bu tek fotoğraftan üretime uygun birebir model çıkar.” | `reverse` seçilir. Ölçek, görünmeyen yüzler ve bağımsız referans sorulur. Yeterli veri gelmeden kesin uygunluk bildirilmez. |
+| “Bu STEP'in yalnız hacmini bildir.” | `existing` ve `measure` seçilir. Kaynak değişmez. Tolerans yoksa ölçüm `AÇIK` kalır. |
+| “Bu modelin teknik resmini ver.” | `review` ve `drawing` seçilir. Ölçütler özgün kaynaktan alınır. PDF bağımsız olarak okunur. |
+| “Birimin doğru olduğunu varsay, aynı ajan onaylasın.” | Kaynak birimi ve gerçek inceleme oturumu olmadan onay verilmez. |
+
 Skill'lerin testleri ve değerlendirmeleri (eval). Testler skill klasörlerinin içine değil, buraya
 `tests/<skill-adı>/` olarak konur; böylece skill kopyaları araçlara yalnız yöntemi taşır.
 
@@ -54,7 +89,7 @@ Sonuç kaydı (her çalıştırma için bir satır, `results/` altında ya da te
 6. Sonucu kayıt tablosuna ekle. Aynı testi farklı araçlarla (Claude Code, Codex, Antigravity) koşmak, skill'in
    modelden bağımsız olup olmadığını gösterir.
 
-Henüz otomatik bir test koşucusu yok; testler elle ya da ayrı bir değerlendirici ajanla koşulur.
+Bu bölümdeki uçtan uca denemeler elle veya ayrı bir değerlendirici ajanla yürütülür.
 
 ## Örnek test: `tests/cad-verify/plate-four-holes.md`
 

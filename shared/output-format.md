@@ -10,11 +10,15 @@ Kullanıcı başka bir yer verirse o kullanılır. Adlandırma: [naming.md](nami
 
 ```
 out/<parca-adi>/
+  REQUEST.md                  özgün istek ve kapsam
+  WORKFLOW.json               tools/workflow.py tarafından tutulan devirler ve dosya özetleri
   DESIGN_SPEC.md              şartname (design-spec, spec-writer)
   MODEL_LOG.md                model notları, revizyon geçmişi (cad-modeler)
   measured-r<n>.json          ölçülen değerler, makine okur (cad-verify)
   VERIFY_R<n>.md              ölçüm tablosu, her revizyon için (cad-verify, verifier)
-  REVIEW_R<n>.md              APPROVED / REVISE kararı, her tur için (design-review)
+  rechecked-r<n>.json         bağımsız inceleyicinin ham ölçümleri
+  REVIEW_R<tur>.md            APPROVED / REVISE kararı, her tur için (design-review)
+  OUTPUT_REVIEW_R<n>.md       teslim dosyalarının bağımsız incelemesi
   DFM_REVIEW.md               üretilebilirlik raporu (dfm-review)
   EXCHANGE_R<n>.md            STEP aktarımı öncesi / sonrası ölçüm (step-exchange)
   DRAWING_CHECK.md            teknik resim kontrol tablosu (technical-drawing)
@@ -26,11 +30,13 @@ out/<parca-adi>/
   views/                      PNG görseller
 ```
 
-`<n>` revizyon numarasıdır: ilk model r1, her REVISE turundan sonra bir artar. Eski revizyon dosyaları silinmez.
+`<n>` model revizyonudur. `<tur>` kaydedilmiş tasarım incelemelerini sayar. Bir doğrulama hatası
+modeli r2'ye taşısa da ilk inceleme hâlâ tur 1 olabilir. Eski revizyon dosyalarını koru.
+[İş akışı](workflow.md) her adımın kanıtını ve teslim koşullarını tanımlar.
 
 ## Rapor başlığı
 
-Her rapor aynı başlıkla başlar:
+Karar veya sapma raporunda ilk satırı sonuca ayır. Hemen altında, diğer raporlarda ise başta bu başlığı kullan.
 
 ```
 # <RAPOR ADI> · <parca-adi> · r<n>
@@ -46,7 +52,8 @@ Her rapor aynı başlıkla başlar:
 
 - Ondalık ayırıcı nokta: `80.00`. Binlik ayırıcı kullanılmaz: `62832.0`.
 - Uzunluk ve açı 2 ondalıkla, hacim ve alan 1 ondalıkla yazılır; program daha az hassasiyet veriyorsa olduğu gibi.
-- Karşılaştırma yuvarlanmamış değerle yapılır, yazarken yuvarlanır.
+- Karşılaştırma yuvarlanmamış değerle yapılır, yazarken yuvarlanır. `measure` ve `step` için
+  ham ölçümler tablonun kendisinde saklanır. Bu iki tabloda ölçülen değerleri yuvarlama.
 - Birim tablo sütununda bir kez yazılır, hücrelerde tekrar edilmez.
 
 ## Ölçüm tablosu
@@ -73,7 +80,9 @@ Her rapor aynı başlıkla başlar:
 
 ## İnceleme kararı
 
-`design-review` raporunun ilk satırı karar satırıdır:
+`design-review` raporunun ilk satırı karardır. Onayda her gereksinime ait `## R1` benzeri bölümler
+ve `## Karşı test` gerekir. Gerekliyse `## Ölçüm farkı` bölümünü ekle. Ayrıntılar
+[design-review](../skills/design-review/SKILL.md) içindedir.
 
 ```
 KARAR: APPROVED
@@ -93,6 +102,10 @@ Bulgular tablosu:
 
 Önem değerleri: `kritik` (şartnameyi bozar, APPROVED engeller), `büyük` (işlevi ya da üretimi riske atar,
 APPROVED engeller), `küçük` (düzeltilmesi iyi olur, APPROVED engellemez). Kimlik: `RV<tur>-<sıra>`.
+
+Teslim dosyaları için `OUTPUT_REVIEW_R<n>.md` ilk satırında `KARAR: APPROVED` veya `KARAR: REVISE`
+bulunur. Her istenen çıktı için kodunu taşıyan bir başlık ve kontrol kanıtı yaz
+(`## measure`, `## dfm`, `## step`, `## drawing`, `## views`).
 
 ## DFM raporu
 

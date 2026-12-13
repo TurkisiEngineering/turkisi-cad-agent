@@ -13,7 +13,8 @@ Depodaki dosya ve klasör adları İngilizce, küçük harf, kebab-case: `snap-f
 - İş klasöründeki raporlar: `DESIGN_SPEC.md`, `MODEL_LOG.md`, `VERIFY_R<n>.md`, `REVIEW_R<n>.md`,
   `DFM_REVIEW.md`, `EXCHANGE_R<n>.md`, `DRAWING_CHECK.md`, `VIEWS.md`, tersine mühendislikte `RE_INTAKE.md`,
   `PARAM_TABLE.md`, `DEVIATION_R<n>.md`. Büyük harf, bunların insan için rapor olduğunu gösterir.
-  Liste: [output-format.md](output-format.md).
+  `REQUEST.md`, `WORKFLOW.json` ve `OUTPUT_REVIEW_R<n>.md` işin kapsamını, devirleri ve çıktı kararını tutar.
+  Tam liste [output-format.md](output-format.md) içinde.
 
 ## Parça adları
 

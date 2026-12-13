@@ -25,9 +25,6 @@ ROUTES = {"mcp", "python", "mcp+python"}
 CARD_KEYS = ["id", "title", "domain", "summary", "when_to_use", "keywords", "status", "confidence",
              "sources", "updated"]
 DASHES = {chr(0x2014): "em dash", chr(0x2013): "en dash"}
-# Generated paths: never checked as hand-written.
-GENERATED_DIRS = [".claude", ".agents", ".codex"]
-GENERATED_FILES = {"registry.json", ".mcp.json"}
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|!\[[^\]]*\]\(([^)\s]+)\)")
 
 errors: list[str] = []
@@ -35,10 +32,6 @@ errors: list[str] = []
 
 def err(path, msg):
     errors.append(f"{path}: {msg}")
-
-
-def is_generated(relpath: str) -> bool:
-    return relpath in GENERATED_FILES or any(relpath == d or relpath.startswith(d + "/") for d in GENERATED_DIRS)
 
 
 def load_fm(path: Path):
@@ -184,11 +177,12 @@ def validate_agents_md():
 
 
 def hand_written_md():
-    for p in sorted(ROOT.rglob("*.md")):
-        r = sync.rel(p)
-        if r.startswith(".git/") or is_generated(r):
-            continue
-        yield p, r
+    # Limit traversal to sources. A local CAD job or virtualenv is not repo documentation.
+    for p in sorted(ROOT.glob("*.md")):
+        yield p, sync.rel(p)
+    for name in ("agents", "docs", "knowledge", "programs", "shared", "skills", "templates", "tests", "tools", ".github"):
+        for p in sorted((ROOT / name).rglob("*.md")):
+            yield p, sync.rel(p)
 
 
 def strip_code(text: str) -> str:

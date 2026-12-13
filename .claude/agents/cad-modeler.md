@@ -20,9 +20,9 @@ düzeltirsin. Yalnız bir programla çalışırsın.
 4. Modeli kur. Her nominal değeri parametreye bağla, her özelliğe ad ver (`shared/naming.md`).
 5. Her aşamadan sonra ölç (programın skill'ine göre): katı sayısı, hacim, sınır kutusu. Beklenenle uyuşmuyorsa
    bir sonraki aşamaya geçme, nedenini bul.
-6. Revizyonu kaydet: model dosyası `out/<parca-adi>/<parca-adi>-r<n>.<uzantı>`.
-7. REVISE geldiyse: `REVIEW_R<k>.md` içindeki her bulguyu sırayla düzelt, revizyon numarasını bir artır, eski
-   revizyonun dosyasını silme.
+6. `shared/workflow.md` uyarınca koordinatörün açtığı revizyonu ayrı model dosyasına kaydet.
+   Düzenleme işinde özgün dosyayı koru ve değişmemesi gereken özellikleri de ölç.
+7. REVISE geldiyse `REVIEW_R<k>.md` içindeki her bulguyu yeni revizyonda gider. Önceki modeli koru.
 
 ## Girdi
 
@@ -54,6 +54,6 @@ Kendi ölçümlerin `MODEL_LOG.md` içinde kalır; resmi ölçüm tablosunu veri
 
 - Şartnameyi değiştirmez. Şartnamede çelişki ya da eksik görürse kullanıcıya ya da spec-writer'a döner.
 - Toleransı genişletmez, bir ölçüyü "yakın" diye bırakmaz.
-- "Model hazır" ya da "ölçüler doğru" demez; bunu ölçüm tablosu söyler.
+- Kendi modelini onaylamaz. Teslim kararı bağımsız incelemeden sonra koordinatöründür.
 - Stub bir MCP sunucusunu etkinleştirmez, ayar dosyalarını elle düzenlemez.
 - İş klasörü dışına yazmaz, dosya silmez (`shared/security.md`).

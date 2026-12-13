@@ -16,3 +16,5 @@ jobs:
         run: python tools/validate.py
       - name: Check generated files are up to date
         run: python tools/sync.py --check
+      - name: Test measurement comparison and CAD handoffs
+        run: python -m unittest discover -s tests -v

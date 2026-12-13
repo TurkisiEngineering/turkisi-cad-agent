@@ -9,14 +9,14 @@
       "status": "draft"
     },
     {
-      "description": "Independently reviews the model against DESIGN_SPEC.md by re-measuring and inspecting sections, and writes REVIEW_R<n>.md with APPROVED or REVISE and measured findings, at most three rounds before escalating to the user. Use when the verifier has passed a model (tasarım incelemesi, onay, gözden geçir).",
+      "description": "Independently remeasure a verified CAD revision and check the original request, counterexamples and sections. Review source deviation for reverse engineering. Write APPROVED or REVISE with evidence in at most three review rounds.",
       "id": "design-reviewer",
       "layer": "agent",
       "path": "agents/design-reviewer.md",
       "status": "draft"
     },
     {
-      "description": "Checks the approved model for manufacturability in its chosen process, opening only the matching knowledge cards, measuring the model against each card rule and writing DFM_REVIEW.md. Numbers come only from a card's Sayılar table. Use after design approval (DFM, üretilebilirlik, kalıp, sac metal, talaşlı imalat, 3B baskı).",
+      "description": "Checks a CAD model for manufacturability in the chosen process using matching knowledge cards and CAD measurements. Writes DFM_REVIEW.md for independent output review. Use for requested DFM checks including existing models (üretilebilirlik, kalıp, sac metal, talaşlı imalat, 3B baskı).",
       "id": "dfm-reviewer",
       "layer": "agent",
       "path": "agents/dfm-reviewer.md",
@@ -30,6 +30,13 @@
       "status": "draft"
     },
     {
+      "description": "Independently reopens requested CAD deliverables and verifies their contents against the same revision and the original request. Use after measurement, DFM, STEP export, technical drawing or rendering, including output-only tasks. Writes OUTPUT_REVIEW_R<n>.md.",
+      "id": "output-reviewer",
+      "layer": "agent",
+      "path": "agents/output-reviewer.md",
+      "status": "draft"
+    },
+    {
       "description": "Produces the standard view set (front, top, right, isometric) and requested sections of the model as PNG files with fixed names and view directions, checks each image and lists them in VIEWS.md. Use when images are required (görsel, render, görünüş, ekran görüntüsü).",
       "id": "renderer",
       "layer": "agent",
@@ -37,7 +44,14 @@
       "status": "draft"
     },
     {
-      "description": "Writes DESIGN_SPEC.md from the user's request before modelling starts, with numbered requirements, a dimension table with tolerances and measuring methods, hand-computed expected volume and bounding box, and open questions. Use at the start of a design task (şartname, gereksinim, tasarım isteği).",
+      "description": "Prepares RE_INTAKE.md and PARAM_TABLE.md before spec-writer when reconstructing editable CAD from a scan, mesh, physical measurements, photos or a technical drawing. Identifies scale, datums, missing coverage and independent checks for later review.",
+      "id": "reverse-analyst",
+      "layer": "agent",
+      "path": "agents/reverse-analyst.md",
+      "status": "draft"
+    },
+    {
+      "description": "Turns REQUEST.md and any reconstruction evidence into DESIGN_SPEC.md for a new design, edit, reconstruction or independent review. Records requirements, numeric targets, tolerances, verification methods, expected geometry and open questions.",
       "id": "spec-writer",
       "layer": "agent",
       "path": "agents/spec-writer.md",
@@ -1291,28 +1305,28 @@
       "status": "draft"
     },
     {
-      "description": "Measures a CAD model against every row of DESIGN_SPEC.md (solid count and validity, volume, bounding box, hole positions and sizes, other dimensions) and writes VERIFY_R<n>.md, a pass or fail table with measured values and deltas, never an unmeasured value. Use after every modelling step, after a STEP import, and before claiming a part is done (ölçüm, doğrulama, kontrol, ölç, tolerans).",
+      "description": "Measure geometry against DESIGN_SPEC.md and write a revision-specific verification report with raw measurements. Use after CAD edits, STEP import, before independent design review and for standalone measurement requests (ölçüm, doğrulama, kontrol, tolerans).",
       "id": "cad-verify",
       "layer": "skill",
       "path": "skills/cad-verify/SKILL.md",
       "status": "draft"
     },
     {
-      "description": "Independent APPROVED or REVISE gate for a CAD model. Re-measures the model against DESIGN_SPEC.md instead of trusting earlier reports, inspects sections and views, and writes REVIEW_R<n>.md with findings (id, severity, measured evidence, fix). At most three rounds, then escalates to the user. Use when a model has passed cad-verify and is ready for review, or the user says tasarım incelemesi, gözden geçir, onay, kontrol et or review.",
+      "description": "Independently review a verified CAD revision against the original request and spec, remeasure geometry and challenge plausible defects. Use for all design approvals including edits and reconstructions. Return APPROVED or REVISE with evidence and follow-up tests.",
       "id": "design-review",
       "layer": "skill",
       "path": "skills/design-review/SKILL.md",
       "status": "draft"
     },
     {
-      "description": "Turns a design request into DESIGN_SPEC.md before any modelling, with numbered requirements, a numbered dimension table (id, feature, nominal, tolerance, unit, how it is measured), the hand-computed expected volume and bounding box, origin, material and process, and open questions. Use when a new part or assembly is requested, when requirements are vague, or when the user says şartname, gereksinim, tasarım isteği, ölçüler or spec.",
+      "description": "Write or update DESIGN_SPEC.md for a new part, an edit, a reconstruction or an independent design review. Translate the request into checkable requirements, per-feature dimensions with tolerances, expected geometry and open questions. Use for şartname, tasarım isteği, gereksinim or model revizyonu.",
       "id": "design-spec",
       "layer": "skill",
       "path": "skills/design-spec/SKILL.md",
       "status": "draft"
     },
     {
-      "description": "Design for manufacturing review of an approved CAD model for one chosen process (injection moulding, CNC milling or turning, sheet metal, FDM, SLA, SLS or MJF, die casting). Opens only the matching knowledge cards through knowledge/INDEX.md, measures the model against each card rule and writes DFM_REVIEW.md. Numbers come only from a card's Sayılar table; a stub card is not a source. Use when manufacturability matters or the user says DFM, üretilebilirlik, kalıp, enjeksiyon, sac metal, talaşlı imalat, CNC, döküm or 3B baskı.",
+      "description": "Checks manufacturability for the chosen process on an existing or newly approved CAD model. Selects matching knowledge cards through knowledge/INDEX.md and compares CAD measurements with sourced rows in Sayılar. Writes DFM_REVIEW.md. Use for DFM, üretilebilirlik, kalıp, enjeksiyon, sac metal, talaşlı imalat, CNC, döküm or 3B baskı.",
       "id": "dfm-review",
       "layer": "skill",
       "path": "skills/dfm-review/SKILL.md",
@@ -1326,7 +1340,7 @@
       "status": "draft"
     },
     {
-      "description": "Rebuilds clean, editable CAD from a physical part, 3D scan, mesh (STL, OBJ, PLY) or photos plus caliper measurements. Follows intake, unit check, alignment to datums, measurement by sections and primitive fits, design intent with a documented rounding rule, a parameter table that becomes DESIGN_SPEC.md, rebuild in the chosen program, and a measured scan to CAD deviation check. Use when the user mentions tersine mühendislik, tarama, 3B tarama, STL, mesh, scan, kumpas ölçüsü or rebuilding a part from measurements.",
+      "description": "Reconstruct editable CAD from a scan, mesh, photos, physical measurements or a drawing. Use for tersine mühendislik, tarama, kumpas ölçüsü, teknik resimden modelleme or rebuilding a part. Covers scale, datums, parameter selection and independent deviation review. For a read-only measurement use cad-verify.",
       "id": "reverse-engineering",
       "layer": "skill",
       "path": "skills/reverse-engineering/SKILL.md",
@@ -1347,7 +1361,7 @@
       "status": "draft"
     },
     {
-      "description": "Bootstrap router for this CAD hub. Identifies which CAD program the user means (SolidCraft, build123d, FreeCAD, Fusion 360), loads only that program's skill, program card and MCP server, reports stub files honestly, and runs the default pipeline design-spec, model, cad-verify, design-review, dfm-review, outputs. Use when a CAD task starts, when the program is unclear, or when the user says CAD, model, parça, tasarım, modelle or çizim without naming a program.",
+      "description": "Route CAD deliverables by intent, selected program, geometry changes and requested outputs. Use for new models, edits, reverse engineering, design approval and work on existing CAD even if the program is already named. Coordinate independent reviewers and check the delivery gate.",
       "id": "using-cad-agent",
       "layer": "skill",
       "path": "skills/using-cad-agent/SKILL.md",

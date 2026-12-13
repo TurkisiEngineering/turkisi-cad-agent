@@ -21,7 +21,8 @@ Başka bir CAD programı adı geçiyorsa bu skill'i yükleme (`AGENTS.md`, kural
 ## Girdi
 
 - Program kartı: `programs/build123d/PROGRAM.md` (birim mm, iki yol, sınırlar).
-- Şartname: ölçüler, toleranslar, malzeme. Yoksa önce `design-spec` skill'i.
+- Tasarım için ölçü, tolerans ve ilgili malzemeyi `design-spec` ile kaydet.
+  Salt ölçüm veya görsel istendiğinde `shared/workflow.md` içindeki `existing` rotasını izle.
 - MCP durumu: `programs/build123d/mcp.json` (`"status": "active"` ise MCP yolu açık).
 
 ## İki yol: hangisi ne zaman
@@ -43,12 +44,11 @@ A ile çalışırken bile parça sonunda bir betik olarak kaydedilir (B'nin çı
    boolean ıskaladı. Görüntü ancak sayılar tuttuktan sonra (`render_view`).
 4. **Riskli adımdan önce** `save_snapshot("ad")`; bozulursa `restore_snapshot("ad")`.
 5. **Doğrula.** `validate("part")`: PASS ve `n_solids` 1 olmalı. FAIL ise b123d-repair (aşağıda).
-6. **STEP dışa aktar.** `export(filename="out/<parca>.step", format="step", object_name="part")`.
-   Yol B: `export_step(part, "out/<parca>.step")`.
-7. **STEP'i ölç.** `python skills/cad-build123d/scripts/measure.py out/<parca>.step --expect-volume V --expect-bbox X Y Z`.
-   Çıkış kodu 0 ve `"pass": true` olmalı.
-8. **Şartnameyle karşılaştır**, farkı raporla, düzelt ve 3. adımdan tekrarla. En çok 3 tur; sonra kullanıcıya dön.
-9. **Betiği kaydet:** parametre bloğu + yapım adımları + dışa aktarma, tek `.py` dosyası.
+6. **Betiği kaydet.** Parametreler ve yapım adımlarını iş klasöründe revizyonlu `.py` dosyasına yaz.
+   Koordinatörün `shared/workflow.md` uyarınca doğrulama ve bağımsız incelemeyi başlatmasını sağla.
+7. **STEP istenirse** onaylı revizyonu `step-exchange` ile aktar. MCP'de `export`, Python'da
+   `export_step` kullan. Yeni belgede tekrar ölç. `skills/cad-build123d/scripts/measure.py` ile hacmi
+   ve sınır kutusunu karşılaştır. Kritik özellikleri ayrıca kontrol edip çıktı incelemesine bırak.
 
 Hata olursa: `last_error` (satır ve kod parçası), `repair_hints` (öneri). Hata sonrası önceki şekil korunur.
 
@@ -112,7 +112,8 @@ Betik: `programs/build123d/examples/block_with_hole.py`.
 ## İlgili bilgi kartları
 
 Dizin: `knowledge/INDEX.md`. build123d'ye özel kart yok; parçanın konusuna göre kart aç (örnek: 3B baskı için
-`dfm-additive`, delik ve toleranslar için `tolerancing`). Kartlar şu an stub: sayı alınmaz, kullanıcıya söylenir.
+`dfm-additive`, delik ve toleranslar için `tolerancing`). Kartın güncel durumunu dizinden kontrol et.
+Sayıyı yalnız "Sayılar" satırından birim ve kaynağıyla al. Stub karttan sayı alma.
 
 ## Kaynak ve lisans
 

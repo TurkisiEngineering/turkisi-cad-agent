@@ -1,53 +1,36 @@
-# agents
+# Ajanlar ve devirler
 
-Tasarım döngüsündeki roller. Her rol bir Markdown dosyasıdır; `tools/sync.py` bunları `.claude/agents/`,
-`.agents/agents/` ve `.codex/agents/` altına kopyalar. Dosyanın gövdesi o aracın alt ajanına sistem talimatı
-olarak verilir; bu yüzden gövde ajana doğrudan hitap eder ("Sen ölçücüsün ...").
+Ana ajan işi yönlendirir. [İş akışı](../shared/workflow.md) görev seçimini, komutları ve düzeltme döngüsünü
+tanımlar. Bu tablo hangi rolün hangi kanıtı ürettiğini gösterir. Roller `out/<parca-adi>/` içindeki dosyalarla
+haberleşir. Her rol yalnız kendi çıktısını yazar. `WORKFLOW.json` kaydını koordinatör araçla yönetir.
 
-## Döngü
+| Aşama | Rol | Girdi ve teslim |
+|---|---|---|
+| `intake` | [reverse-analyst](reverse-analyst.md) | Özgün kaynakları değerlendirir. `RE_INTAKE.md` ve `PARAM_TABLE.md` yazar. |
+| `spec` | [spec-writer](spec-writer.md) | `REQUEST.md` ve varsa kaynak analizinden `DESIGN_SPEC.md` oluşturur. |
+| `model` | [cad-modeler](cad-modeler.md) | Şartname ve önceki bulgulardan yeni revizyonu ve `MODEL_LOG.md` dosyasını üretir. |
+| `verify` | [verifier](verifier.md) | Sabit revizyonu ölçer. `measured-r<n>.json` ve `VERIFY_R<n>.md` yazar. |
+| `review` | [design-reviewer](design-reviewer.md) | Özgün isteği ve modeli inceler. `rechecked-r<n>.json`, kesitler, `REVIEW_R<tur>.md` ve `reverse` için `DEVIATION_R<n>.md` yazar. |
+| `measure` | [verifier](verifier.md) | Hazır modelde istenen ölçüleri `VERIFY_R<n>.md` dosyasında bildirir. |
+| `dfm` | [dfm-reviewer](dfm-reviewer.md) | Seçilen işlem için kartları ve ölçüleri `DFM_REVIEW.md` içinde karşılaştırır. |
+| `step` | [step-exchange](../skills/step-exchange/SKILL.md) uygulayan ajan | STEP'i kaydeder, geri alıp ölçer ve `EXCHANGE_R<n>.md` yazar. |
+| `drawing` | [drafter](drafter.md) | Onaylı modelden PDF ve `DRAWING_CHECK.md` üretir. |
+| `views` | [renderer](renderer.md) | İstenen PNG dosyalarını üretir ve `VIEWS.md` içinde listeler. |
+| `output-review` | [output-reviewer](output-reviewer.md) | Her teslim dosyasını açıp bağımsız kontrol eder. `OUTPUT_REVIEW_R<n>.md` yazar. |
 
-```
-spec-writer → cad-modeler → verifier → design-reviewer
-verifier: KALDI          → cad-modeler'a geri döner
-design-reviewer: REVISE  → cad-modeler'a geri döner (en çok 3 tur, sonra kullanıcıya)
-design-reviewer: APPROVED → dfm-reviewer → drafter / renderer
-```
+## Oturum sınırları
 
-1. **spec-writer** isteği tasarım şartnamesine çevirir.
-2. **cad-modeler** şartnameyi seçilen programda modeller (yalnız o programın skill'i).
-3. **verifier** modeli şartnameye göre ölçer, yalnız ölçülmüş değerleri raporlar.
-4. **design-reviewer** modeli bağımsız inceler: APPROVED ya da REVISE. REVISE en çok 3 tur sürer; sonra kullanıcıya dönülür.
-5. **dfm-reviewer** onaylanan modeli üretim yöntemine göre inceler.
-6. **drafter** teknik resmi, **renderer** görselleri üretir.
+- Aynı revizyonu modelleyen, doğrulayan ve bağımsız inceleyen farklı oturumlarda çalışır.
+  Tasarım inceleyicisi şartnameyi veya kaynak analizini de hazırlamamış olmalıdır.
+- İnceleyiciyi temiz bağlamla başlat. Özgün talebi, kaynakları, ölçütleri ve değiştirilmeyecek modeli ver.
+  İlk ölçümünü kaydettikten sonra önceki sonuçları, modeli kuranın açıklamasını ve bulguları açsın.
+- Dosya üreticisi kendi çıktısını onaylayamaz. Alt ajan desteği yoksa bağımsız bir insan veya ayrı
+  inceleme oturumu gerekir. Bu gerçekleşene kadar sonucu taslak olarak bildir.
+- CAD oturumunu paylaşan ajanları sırayla çalıştır. Kalıcı belgeyi değiştirecek deneyler ayrı kopyada yapılır.
 
-## Devir sözleşmesi
+## Rol tanımları
 
-Roller birbirine yalnız iş klasöründeki (`out/<parca-adi>/`) dosyalarla iş devreder; sohbet geçmişine güvenilmez.
-Biçimler: `shared/output-format.md`.
-
-| Rol | Okur | Yazar | Sonraki rol |
-|---|---|---|---|
-| spec-writer | kullanıcının isteği | `DESIGN_SPEC.md` | cad-modeler |
-| cad-modeler | `DESIGN_SPEC.md`, son `REVIEW_R<k>.md`, son `VERIFY_R<n>.md` | `<parca-adi>-r<n>.*`, `MODEL_LOG.md` | verifier |
-| verifier | `DESIGN_SPEC.md`, model | `measured-r<n>.json`, `VERIFY_R<n>.md` | design-reviewer (hepsi GEÇTİ) ya da cad-modeler |
-| design-reviewer | şartname, model, `VERIFY_R<n>.md`, önceki incelemeler | `REVIEW_R<tur>.md`, `views/` | dfm-reviewer (APPROVED) ya da cad-modeler |
-| dfm-reviewer | şartname, model, `knowledge/INDEX.md` ve seçilen kartlar | `DFM_REVIEW.md` | drafter, renderer |
-| drafter | şartname, model, `VERIFY_R<n>.md` | `<parca-adi>-r<n>-drawing.pdf`, `DRAWING_CHECK.md` | kullanıcı |
-| renderer | model | `views/*.png`, `VIEWS.md` | isteyen rol ya da kullanıcı |
-
-Alt ajan çalıştıramayan bir araçta aynı ajan rolleri sırayla üstlenir; devir dosyaları yine yazılır.
-
-## Roller
-
-- [spec-writer](spec-writer.md)
-- [cad-modeler](cad-modeler.md)
-- [verifier](verifier.md)
-- [design-reviewer](design-reviewer.md)
-- [dfm-reviewer](dfm-reviewer.md)
-- [drafter](drafter.md)
-- [renderer](renderer.md)
-
-Her dosyanın frontmatter'ı: `name` (dosya adıyla aynı), `description` (İngilizce), `status`. Başka anahtar
-eklenmez; `tools/sync.py` frontmatter'ı her araç için dönüştürür.
-Gövde bölümleri: Görev, Girdi, Çıktı, Kullandığı skill'ler, Devir, Yapmaz. Rol dosyaları içinde başka dosyalara
-depo kökünden yol ile (ters tırnak içinde) işaret edilir, göreli bağlantı kullanılmaz.
+Her Markdown dosyası bir rol tanımlar. Başlıktaki alanlar `name`, İngilizce `description` ve `status` ile
+sınırlıdır. Gövde bölümleri Görev, Girdi, Çıktı, Kullandığı skill'ler, Devir ve Yapmaz şeklindedir.
+Dosya yollarını depo kökünden ters tırnak içinde ver. `tools/sync.py` kaynakları Claude Code, Codex ve
+Antigravity için üretir. Ajanı çağırma sorumluluğu kullanılan uygulamadaki koordinatöre aittir.

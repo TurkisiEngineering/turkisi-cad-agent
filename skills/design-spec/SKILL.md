@@ -1,93 +1,75 @@
 ---
 name: design-spec
-description: Turns a design request into DESIGN_SPEC.md before any modelling, with numbered requirements, a numbered dimension table (id, feature, nominal, tolerance, unit, how it is measured), the hand-computed expected volume and bounding box, origin, material and process, and open questions. Use when a new part or assembly is requested, when requirements are vague, or when the user says şartname, gereksinim, tasarım isteği, ölçüler or spec.
+description: Write or update DESIGN_SPEC.md for a new part, an edit, a reconstruction or an independent design review. Translate the request into checkable requirements, per-feature dimensions with tolerances, expected geometry and open questions. Use for şartname, tasarım isteği, gereksinim or model revizyonu.
 status: draft
 ---
 
 # design-spec
 
-Amaç: İsteği, modelden önce, ölçülebilir bir şartnameye (`DESIGN_SPEC.md`) çevirmek. Şartnamedeki her satır
-sonradan `cad-verify` ile ölçülür; ölçülemeyecek satır şartnameye yazılmaz.
+`shared/workflow.md` içindeki görev türünü kontrol et. Yeni parça, değişiklik, tersine mühendislik ve
+tasarım onayı için `DESIGN_SPEC.md` gerekir. Salt ölçüm veya görsel talebine kendiliğinden tasarım ekleme.
 
-## Ne zaman kullanılır
+## Girdi ve sürüm
 
-- Yeni bir parça ya da montaj istendiğinde, modellemeye başlamadan önce.
-- İstek belirsizse (ölçü yok, malzeme yok, nereye takılacağı belli değil).
-- Var olan bir parçada büyük değişiklik istendiğinde (yeni revizyon için şartname güncellenir).
+- `REQUEST.md` içindeki özgün isteği, verilen çizimleri ve eşleşen parça bilgilerini oku.
+  Tersine mühendislikte önce reverse-analyst'in `RE_INTAKE.md` ve `PARAM_TABLE.md` raporlarını al.
+- `out/<parca-adi>/` içinde `skills/design-spec/references/design-spec-template.md` şablonunu kullan.
+  Örnek verileri gerçek işin bilgileriyle değiştir. Seçilen programı ve revizyonu başlığa yaz.
+- Değişiklikte önceki şartnameyi koru. Etkilenen satırları güncelle, değişiklik geçmişine işle, korunacak
+  özellikleri açıkça belirt. Kimlikleri yeniden kullanma (`shared/naming.md`). Küçük bir değişiklikte de
+  beklenen değerleri güncelle ve modelin tamamını doğrulama ile bağımsız incelemeye gönder.
+- Mevcut modelin onayı isteniyorsa ölçütleri özgün istek veya bağımsız bir şartnameden al. İncelenen
+  modelin ölçülerini kendi kabul hedeflerine dönüştürme.
 
-Küçük değişikliklerde (bir delik ekle) yeni şartname yazılmaz: mevcut `DESIGN_SPEC.md` içine yeni `D<n>` satırı
-ve değişiklik notu eklenir.
+## Gereksinimler ve boyutlar
 
-## Girdi
+1. Parçanın işlevini, eşleştiği yüzleri, birimi, yönleri ve orijini yaz (`shared/units-and-axes.md`).
+2. `id | gereksinim | nasıl kontrol edilir | kaynak` tablosunda `R1` ile başla. Özgün isteğin her şartını
+   bir satıra bağla. Kontrol sütununda D/V kimliklerini veya tekrarlanabilir kontrolü belirt. Nitel
+   tercihleri kaybetme. Kabulü etkiliyorlarsa somut bir ölçüt iste.
+3. `D1` ile başlayan boyut tablosunda her özelliğe sayısal nominal, tolerans, birim, ölçüm yöntemi,
+   parametre ve kaynak yaz. Bir hücrede tek ölçü bulunsun. Her delik için çap, X ve Y ayrı kimlikler
+   alır. Aynı parametreyle oluşturulan kopyalar da ayrı ayrı ölçülür. Desen adedini ayrıca denetle.
+4. Toleransı yalnız kullanıcıdan, eşleşme şartından veya dayanağı olan bilgi kartından al. Yüzde,
+   simetrik ya da asimetrik toleransı şablondaki biçimde yaz. Tolerans bilinmiyorsa `belirtilmedi`
+   yazıp Q sorusu aç. Bu satır `AÇIK` kalır ve şartnamenin devrini engeller. Sıfır yalnız kesin eşitlik
+   gerektiğinde yazılır.
+5. Tersine mühendislikte her boyutu `PARAM_TABLE.md` içindeki ilgili kaynağa bağla. Ayrılan bağımsız
+   kontrolleri, gerekli kapsamı ve kabul ölçütlerini R tablosuna ekle. İncelemeye ayrılan değerleri
+   parametre seçerken kullanma. Ölçüm belirsizliği tasarım toleransını belirlemez.
 
-- Kullanıcının isteği: metin, eskiz, foto, var olan parça, eşleşeceği parçalar (vida, PCB, rulman).
-- Seçilen program (`using-cad-agent`). Şartname programdan bağımsızdır; program yalnız başlıkta yazılır.
-- Şablon: `skills/design-spec/references/design-spec-template.md`.
-- Birim ve eksen kuralları: `shared/units-and-axes.md`. Kimlikler: `shared/naming.md`.
+## Beklenen geometri
 
-## Adımlar
+Modelden önce bağımsız hesap yap. Hesabı, dayanağını ve varsa ihmal edilen ayrıntıların etkisini
+tablonun altında göster. Tolerans hücrelerine yalnız karşılaştırıcının okuyacağı değerleri yaz.
 
-1. **İş klasörünü aç.** Parça adını `shared/naming.md` kuralıyla seç, `out/<parca-adi>/` oluştur.
-2. **Şablonu kopyala.** `references/design-spec-template.md` dosyasını `out/<parca-adi>/DESIGN_SPEC.md` olarak
-   yaz ve başlığını doldur.
-3. **Amaç ve bağlam.** Parçanın ne işe yaradığını, neye bağlandığını, neyle eşleştiğini 2-4 cümleyle yaz.
-4. **Gereksinimler (R tablosu).** Her gereksinim bir satır, ölçülebilir ya da kontrol edilebilir:
-   "R2: 4 adet vida ile sabitlenir" iyi; "R2: sağlam olsun" değil. Ölçülemeyen istekleri (ör. "şık görünsün")
-   gereksinim değil not olarak yaz.
-5. **Orijin ve eksenler.** Orijinin nerede olduğunu ve parçanın eksenlere göre duruşunu yaz
-   (`shared/units-and-axes.md`, "Orijin" sırası). Bütün konum ölçüleri bu orijine göredir.
-6. **Boyut tablosu (D tablosu).** Her ölçü bir satır:
-   - `id` (`D1`, `D2` ...), `özellik`, `nominal`, `tolerans`, `birim`, `nasıl ölçülür`, `parametre`, `kaynak`.
-   - Konum ölçüsü orijine göre ve eksen adıyla yazılır: "D5: sol üst delik ekseni X=-30.00, Y=20.00".
-   - Tekrarlanan özellikler tek satırda adetle yazılabilir ama her örneğin konumu ayrı satırda ölçülür
-     (4 delik = 1 çap satırı + 4 konum satırı).
-   - `tolerans` boş bırakılmaz. Kullanıcı vermediyse ve kaynaklı bir genel tolerans yoksa satıra `belirtilmedi`
-     yaz ve bir `Q` sorusu aç; `cad-verify` bu satırı `AÇIK` olarak raporlar.
-   - `kaynak`: ölçü nereden geldi (kullanıcı, eşleşen parçanın veri sayfası, bilgi kartı satırı, varsayım).
-     Varsayım ise açıkça "varsayım" yaz ve Q sorusu aç.
-   - `nasıl ölçülür`: `cad-verify` için yöntem (sınır kutusu, silindir ekseni, iki yüz mesafesi, kesit, hacim).
-7. **Beklenen değerler (V tablosu), elle hesapla.** Modelden önce, kâğıt hesabıyla:
-   - `V0` katı sayısı (genelde 1).
-   - `V1` hacim: parçayı basit cisimlere ayır (kutu, silindir, prizma), topla, çıkar. Hesabı adım adım
-     şartnameye yaz; yuvarlatma ve pah gibi küçük detayları ihmal ettiysen bunu ve yaklaşık etkisini yaz.
-   - `V2` sınır kutusu: xmin..xmax, ymin..ymax, zmin..zmax.
-   - Her V satırına tolerans ver. Hacim toleransı, elle hesapta ihmal edilen detayları karşılayacak kadar olur ve
-     gerekçesi yazılır. Bu hesap model hatalarını yakalamak içindir: ölçülen hacim beklenenden uzaksa bir özellik
-     eksik ya da fazladır.
-8. **Malzeme ve üretim yöntemi.** Malzeme ve yöntem kullanıcıdan gelir. Gelmediyse aday yaz, Q sorusu aç.
-   Yöntem `dfm-review` adımında hangi bilgi kartlarının açılacağını belirler.
-9. **İlgili bilgi kartları.** `knowledge/INDEX.md` içinde `when_to_use` sütunu işe uyan kartları seç, kimliklerini
-   yaz. Kart `stub` ise yanına "stub" yaz; ondan sayı alma.
-10. **Açık sorular (Q tablosu).** Bilinmeyen her şey bir soru. Soru, cevap gelmezse kullanılacak varsayımla
-    birlikte yazılır.
-11. **Kullanıcıya göster.** Özet: R ve D satır sayısı, beklenen hacim ve sınır kutusu, açık sorular.
-    Kritik soru (ana ölçü, yöntem) cevapsızsa modellemeye geçme.
+| Kimlik | Beklenen | Ölçüm yolu |
+|---|---|---|
+| `V0` | Tasarımdaki katı adedi, tolerans 0 | Katı sorgusu |
+| `V1` | Eklenen ve çıkarılan hacimlerin elle hesaplanan toplamı | Hacim aracı |
+| `V2`, `V3`, `V4` | Sırasıyla X, Y, Z eksenlerinde `min..max` | Sınır kutusunun iki ucu |
+| `V5` | 1, tolerans 0, birim adet | CAD çekirdeğinde tüm katılar geçerliyse 1, geçersizse 0 |
 
-## Doğrulama
+Geçerlilik sorgusu desteklenmiyorsa ölçüm aşamasında `ÖLÇÜLEMEDİ` yazılır. Beklenen değer
+hesaplanamıyorsa eksik girdiyi sor. Hacim veya sınır kutusu toleransını sonuçlara bakarak genişletme.
 
-Şartname tamam sayılmadan önce kontrol et:
+## Malzeme, üretim ve bilgi kartları
 
-- [ ] Her D satırında nominal, birim, `nasıl ölçülür` dolu; tolerans ya dolu ya `belirtilmedi` + Q sorusu.
-- [ ] Orijin yazılı ve bütün konum ölçüleri ona göre.
-- [ ] V0, V1, V2 elle hesaplanmış, hesap adımları yazılı.
-- [ ] Her varsayım bir Q satırına bağlı.
-- [ ] Bilgi kartından alınan her sayı kart kimliği ve satırıyla; stub karttan sayı yok.
-- [ ] Hiçbir satır "sağlam", "yeterli", "uygun" gibi ölçülemeyen bir kelimeyle bitmiyor.
+Yöntem ve malzeme istenmişse veya bir tasarım kararını etkiliyorsa kaynağıyla belirt. DFM kapsamındaysa
+yöntemi netleştir. Kapsam dışı üretim bilgileri için modellemeyi bekletme.
 
-Dur koşulu: kontrol listesi tamam ve kullanıcı kritik soruları cevapladı (ya da varsayımları kabul etti).
+1. `knowledge/INDEX.md` içinde yalnız `when_to_use` alanı işe uyan kartları seç.
+2. Kullanılan her değeri R veya D kimliğiyle, kart kimliğiyle, "Sayılar" satırıyla, birimi ve satırın
+   kaynağıyla kaydet. Kartın kapsamını malzeme, işlem ve ölçü aralığı bakımından denetle.
+3. "CAD'de doğrula" adımını ilgili kontrol veya ölçüm yöntemine taşı. Kart stub ise kullanıcıya söyle.
+   Gerekli satır yoksa veya kaynaklar çelişiyorsa sayı verme, açık soru yaz.
 
-## Tuzaklar
+## Devir kontrolü
 
-- Toleransı uydurmak. Kaynak yoksa `belirtilmedi` + Q.
-- Beklenen hacmi modelden ölçüp şartnameye yazmak. Hacim modelden **önce** elle hesaplanır, yoksa hiçbir şeyi
-  yakalamaz.
-- Konum ölçüsünü "ortada" diye yazmak. Sayı ve eksenle yaz.
-- Eşleşen parçanın ölçüsünü ezberden yazmak (vida başı, PCB delik aralığı). Kaynağı veri sayfası ya da kullanıcı
-  ölçümü olmalı; yoksa Q sorusu.
-- Tek dosyada birden çok parçayı karıştırmak. Montajda her parçanın kendi D tablosu olur.
-
-## İlgili bilgi kartları
-
-Kart seçimi işe göre `knowledge/INDEX.md` üzerinden yapılır. Şartnamede sık gerekenler: `general-tolerances-iso-2768`,
-`iso-286-fits`, `fasteners-and-threads`, `material-properties-table`, `plastics-selection`, `metals-selection`.
-Hepsi yalnız "Sayılar" tablosu doluysa sayı kaynağıdır.
+- Özgün isteği satır satır karşılaştır. R ve D tabloları dolu, kimlikler tekil, V0 ile V5 arasındaki
+  tüm satırlar mevcut olmalı. Tüm D/V satırlarında sayısal hedef, birim ve yöntem bulunmalı.
+- Q tablosunda yalnız açık soruları tut. Kritik soruyu kullanıcıya yönelt. Yanıt geldiğinde etkilenen
+  satırları güncelle ve soruyu kimliği, yanıtı ve kaynağıyla değişiklik geçmişine taşı.
+- Kritik soru, eksik tolerans veya eksik kabul ölçütü varken şartnameyi taslakta tut.
+  Özetinde beklenen hesapları ölçüm sonuçlarından ayır, açık konuları ve etkilenen satırları belirt.
+- Koşullar sağlandığında görev türüne göre cad-modeler'a ya da mevcut model için verifier'a devret.
