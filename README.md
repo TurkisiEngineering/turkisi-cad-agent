@@ -1,3 +1,5 @@
+[![Türkişi CAD Agent • KUMPAS ve delik konumu testi](docs/img/kumpas-agent.svg)](tests/cad-build123d/shifted-hole.md "Delik konumu testini aç")
+
 # turkisi-cad-agent
 
 Mekanik CAD için modelden bağımsız bir ajan merkezi. Türkişi Engineering tarafından hazırlanıyor.
@@ -6,6 +8,8 @@ söylediğinde (SolidCraft, build123d, FreeCAD, Fusion 360) ajan yalnız o progr
 Amaç: tek bir kaynaktan yönetilen, ölçmeden konuşmayan, her araçta aynı davranan bir CAD ajanı.
 
 ## v1 · Bağımsız inceleme ve teslim kontrolü
+
+[![Yeni parça için şartname, modelleme, ölçüm ve bağımsız tasarım incelemesi](docs/img/kumpas-workflow.svg)](shared/workflow.md "Ajanların görevlerini incele")
 
 Bir delik yanlış yerde olsa da parçanın hacmi ve dış ölçüleri doğru çıkabilir.
 [Gerçek build123d denemesinde](tests/cad-build123d/shifted-hole.md) merkezden kaydırılan deliği
