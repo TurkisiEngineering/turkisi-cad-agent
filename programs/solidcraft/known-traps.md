@@ -55,7 +55,11 @@ Amaç: SolidCraft ile yaşanan ve tekrar edilmemesi gereken hataları kaydetmek.
 ## Dışa aktarma
 
 - **T18 · İzinli klasörler.** MCP sunucusu yalnız tasarımın klasörüne, `--allow-path` klasörlerine ve kendi geçici
-  klasörüne yazar; gizli klasörler (`.git`, `AppData`) dışarıda (kaynak: `docs/mcp.md`). Bu makinede denenmedi.
+  klasörüne yazar; gizli klasörler (`.git`, `AppData`) dışarıda (kaynak: `docs/mcp.md`). Bu makinede denendi
+  (15 Aralık 2026, SolidCraft 0.59.0, uygulama kapalıyken headless sunucu): `file.save_as` depodaki `out/` altına
+  yazmayı `outside the folders this agent may use ... allow another folder with --allow-path DIR` hatasıyla
+  reddetti; izinli klasörler `%LOCALAPPDATA%\SolidCraft\recovery` ve sunucunun geçici klasörüydü. Çözüm: dosyayı
+  geçici klasöre kaydedip kopyala, ya da sunucuyu `--allow-path <iş klasörü>` ile başlat.
 - **T19 · `run` hata verirse hiçbir şey yazılmaz** (kaynak: `solidcraft-cli --help`). Bozuk bir STEP kalmaz,
   ama eski bir STEP klasörde durabilir: tarihine bak.
 

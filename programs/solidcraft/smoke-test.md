@@ -159,5 +159,8 @@ solidcraft-cli eval programs/solidcraft/examples/block-with-hole.json
 | 2026-12-08 | Windows 11 | 0.53.0 | `solidcraft-cli eval` | 11497.3 mm³ | GEÇTİ |
 | 2026-12-09 | Windows 11 Pro, Python 3.12, sıfır kurulum | 0.59.0 | `mcp_smoke.py` (ajansız MCP istemcisi) | 11497.3 mm³ | GEÇTİ |
 | 2026-12-09 | Windows 11 Pro, sıfır kurulum | 0.59.0 | `solidcraft-cli eval` | 11497.345 mm³ | GEÇTİ |
+| 2026-12-15 | Windows 11 Pro | 0.59.0 | Claude Code alt ajanı, adım 3 istemi (MCP `batch`, `measure`, `body_topology`); kayıtlı dosya ayrıca `solidcraft-cli eval` ile yeniden ölçüldü | 11497.345 mm³ | GEÇTİ |
 
-Açık: Claude Code, Codex ve Antigravity ile adım 3 bu makinede denenmedi: yayında denenip bu tabloya yazılacak.
+Adım 3 Claude Code ile denendi (15 Aralık 2026): ajan beklenen hacmi önce elle hesapladı, tek `batch` ile kurdu,
+7 yüz, 40 x 30 x 10 kutu, delik yarıçapı 4 mm ve Z ekseni ölçtü. Kaydetmede T18 tuzağı görüldü
+([known-traps.md](known-traps.md)). Açık: Codex ve Antigravity ile adım 3 henüz denenmedi.

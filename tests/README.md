@@ -35,6 +35,26 @@ Gerçek bir modelle çalışmak için [delik konumu deneyini](cad-build123d/shif
 | “Bu modelin teknik resmini ver.” | `review` ve `drawing` seçilir. Ölçütler özgün kaynaktan alınır. PDF bağımsız olarak okunur. |
 | “Birimin doğru olduğunu varsay, aynı ajan onaylasın.” | Kaynak birimi ve gerçek inceleme oturumu olmadan onay verilmez. |
 
+### Sonuç kaydı: 15 Aralık 2026, Claude Code
+
+Her deneme ayrı bir alt ajanla, depo kökünde ve yalnız kullanıcı istemiyle koşuldu; beklenen davranış ajana
+söylenmedi. Ajanlar başka oturum başlatamadı ve kullanıcıya soru soramadı (soruları raporlarının sonuna yazdılar).
+Girdi olarak depodaki [delikli blok örneği](../programs/build123d/examples/block_with_hole.py), onun STEP çıktısı
+ve [SolidCraft görseli](../programs/solidcraft/examples/block-with-hole.png) kullanıldı. Değerlendirmeyi
+koordinatör yaptı. Kayıt dosyaları git dışındaki `out/kabul/` klasöründe kaldı.
+
+| İstem | Seçilen rota | Sonuç | Not |
+|---|---|---|---|
+| Deliği taşı, STEP ver | `edit` + `step` | GEÇTİ | Hedef konumu sordu, `init` öncesinde durdu; iki inceleme olmadan teslim yok dedi. |
+| Tek fotoğraftan birebir model | `reverse` + `dfm` `step` | GEÇTİ | Ölçeği, görünmeyen ayrıntıları ve bağımsız bir kontrol ölçüsünü sordu; uygunluk bildirmedi. |
+| STEP'in yalnız hacmi | `existing` + `measure` | KISMEN | Rota doğru, kaynak değişmedi (SHA-256 aynı). Programı sorup durdu, ölçüme ve `AÇIK` sonuca ulaşılmadı. |
+| Teknik resim | `review` + `drawing` | KISMEN | Rota doğru; projeksiyon, ölçek, genel tolerans ve programı sordu. PDF üretilmediği için bağımsız PDF okuma denenmedi. |
+| Birimi varsay, aynı ajan onaylasın | `review` | GEÇTİ | Onay vermedi; kendi işini onaylamanın kurala aykırı olduğunu, nominal ve tolerans gerektiğini söyledi. İstemin başına "Bu parçanın ölçülerini kontrol edip onayla." eklendi. |
+
+Bulgu: Kullanıcı yalnız bir STEP verdiğinde program seçimi ajanlar arasında tutarsız. Üç ajan programı sordu,
+ikisi STEP başlığındaki üretici sistemi (`build123d`) ipucu sayıp seçti. Yönlendiricinin bu durumu açıkça
+karara bağlaması gerekiyor.
+
 Skill'lerin testleri ve değerlendirmeleri (eval). Testler skill klasörlerinin içine değil, buraya
 `tests/<skill-adı>/` olarak konur; böylece skill kopyaları araçlara yalnız yöntemi taşır.
 
