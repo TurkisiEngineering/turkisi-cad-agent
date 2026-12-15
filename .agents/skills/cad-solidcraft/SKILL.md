@@ -107,7 +107,9 @@ En sık beşi (hepsi: `programs/solidcraft/known-traps.md`):
 ## İlgili bilgi kartları
 
 Dizin: `knowledge/INDEX.md`. Parçaya göre seç (ör. delik ve vida için `fastening-joining`, baskı için
-`dfm-additive`); kartlar henüz stub ise sayıyı karttan alma, kullanıcıya söyle.
+`dfm-additive`).
+Kart `stub` ise sayısını kullanma, kullanıcıya söyle. Kart `draft` ise sayıyı satırındaki kaynakla birlikte
+kullan; "(tek kaynak)" işaretli satırı kullanıcıya ayrıca bildir.
 
 ## Kaynak ve lisans
 

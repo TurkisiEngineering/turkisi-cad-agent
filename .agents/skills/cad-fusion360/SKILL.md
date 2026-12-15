@@ -152,7 +152,9 @@ Kaynakta yazılı olanlar. Tam tablo: `programs/fusion360/known-traps.md`.
 ## İlgili bilgi kartları
 
 Dizin: `knowledge/INDEX.md`. Yalnız göreve uyan kartı aç (ör. delik ve vida için `fastening-joining`, 3B baskı
-için `dfm-additive`). Kartların çoğu henüz stub; stub kartın sayısını kullanma.
+için `dfm-additive`).
+Kart `stub` ise sayısını kullanma, kullanıcıya söyle. Kart `draft` ise sayıyı satırındaki kaynakla birlikte
+kullan; "(tek kaynak)" işaretli satırı kullanıcıya ayrıca bildir.
 
 ## Kaynak ve lisans
 
