@@ -36,9 +36,20 @@ Amaç: Bir CAD işine doğru programla, doğru dosyalarla ve doğru sırayla ba�
 2. Ad geçmiyorsa ipucu ara: dosya uzantısı (programın kendi model dosyası), kullanıcının daha önce bu oturumda
    kullandığı program, açık olan MCP sunucusu. İpucu tek bir programı gösteriyorsa onu seç ve kullanıcıya söyle:
    "FreeCAD dosyası verdiğin için FreeCAD ile çalışıyorum."
-3. İpucu yoksa ya da birden fazla programı gösteriyorsa **sor**, tahmin etme. Soru kısa olsun:
+3. **Yalnız ortak biçimde dosya (STEP) varsa ve geometri değişmeyecekse** (`existing` ya da `review` rotası:
+   ölçüm, teknik resim, onay, görsel), program sormadan seç; çünkü bu işte program yalnız ölçüm ve çıktı aracıdır.
+   Sıra şöyle:
+   1. `python skills/step-exchange/scripts/step_header.py <dosya>` ile başlıktaki kaynak sistemi oku. Bu sistem
+      tablodaki bir programsa ve `programs/<program>/mcp.json` durumu `active` ise onu seç.
+   2. Değilse STEP'i içe alabilen `active` programlardan adı alfabede ilk olanı seç (`programs/` klasör adı;
+      içe alma yolu `programs/<program>/PROGRAM.md` ve `verify.md` içinde). Böylece her ajan aynı seçimi yapar.
+   3. Seçimi ve nedenini kullanıcıya tek satırla söyle: "STEP başlığı build123d gösteriyor, ölçümü build123d
+      ile yapıyorum." Kullanıcı başka program isterse onunla devam et.
+   Geometri değişecekse (`edit`, `reverse`, `model`) bu adımı kullanma: program kullanıcının çalışma dosyasını
+   belirler, 4. adıma geç.
+4. İpucu yoksa ya da birden fazla programı gösteriyorsa **sor**, tahmin etme. Soru kısa olsun:
    "Hangi programla çalışalım: SolidCraft, build123d, FreeCAD, Fusion 360?"
-4. İstenen program tabloda yoksa söyle: bu hub'da o programın adaptörü yok. Yeni program ekleme yolu
+5. İstenen program tabloda yoksa söyle: bu hub'da o programın adaptörü yok. Yeni program ekleme yolu
    `programs/README.md` içindedir; uydurma bir adaptörle çalışma.
 
 ### 2. Yalnız o programı yükle

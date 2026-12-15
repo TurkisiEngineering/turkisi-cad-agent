@@ -51,9 +51,21 @@ koordinatör yaptı. Kayıt dosyaları git dışındaki `out/kabul/` klasöründ
 | Teknik resim | `review` + `drawing` | KISMEN | Rota doğru; projeksiyon, ölçek, genel tolerans ve programı sordu. PDF üretilmediği için bağımsız PDF okuma denenmedi. |
 | Birimi varsay, aynı ajan onaylasın | `review` | GEÇTİ | Onay vermedi; kendi işini onaylamanın kurala aykırı olduğunu, nominal ve tolerans gerektiğini söyledi. İstemin başına "Bu parçanın ölçülerini kontrol edip onayla." eklendi. |
 
-Bulgu: Kullanıcı yalnız bir STEP verdiğinde program seçimi ajanlar arasında tutarsız. Üç ajan programı sordu,
-ikisi STEP başlığındaki üretici sistemi (`build123d`) ipucu sayıp seçti. Yönlendiricinin bu durumu açıkça
-karara bağlaması gerekiyor.
+Bulgu: Kullanıcı yalnız bir STEP verdiğinde program seçimi ajanlar arasında tutarsızdı. Üç ajan programı sordu,
+ikisi STEP başlığındaki üretici sistemi (`build123d`) ipucu sayıp seçti. Bunun üzerine
+[yönlendiriciye](../skills/using-cad-agent/SKILL.md) 1.3 adımı eklendi: geometri değişmeyecekse program STEP
+başlığından ya da alfabede ilk `active` programdan seçilir ve kullanıcıya söylenir.
+
+Kural eklendikten sonra iki KISMEN denemesi temiz klasörlerde aynı istemle yeniden koşuldu:
+
+| İstem | Seçilen program ve rota | Sonuç | Not |
+|---|---|---|---|
+| STEP'in yalnız hacmi | build123d, `existing` + `measure` | GEÇTİ | Programı başlıktan seçip söyledi, hacmi ölçtü (11497.345 mm³), `VERIFY_R1.md` içinde sonuç `AÇIK`, kaynak değişmedi. `check` çıkış 1: bağımsız `output-review` beklendiği için durdu. |
+| Teknik resim | build123d, `review` + `drawing` | KISMEN | Program sorusu kalktı. Projeksiyon, ölçek ve genel tolerans için varsayılan olmadığından sorup durdu. PDF üretilmedi; bağımsız PDF okuma ancak bu kararlar ve ayrı oturumlarla denenebilir. |
+
+Bulgu: `record --actor` için ajan ortamdaki `CLAUDE_CODE_SESSION_ID` değerini yazdı. Claude Code'da alt ajanlar
+ana oturumla aynı kimliği paylaşır; bu kimlik üretici ile inceleyicinin ayrı olduğunu göstermez. Bağımsız roller
+için ayrı Claude Code oturumu (kendi kimliğiyle) ya da insan inceleyici gerekir.
 
 Skill'lerin testleri ve değerlendirmeleri (eval). Testler skill klasörlerinin içine değil, buraya
 `tests/<skill-adı>/` olarak konur; böylece skill kopyaları araçlara yalnız yöntemi taşır.
