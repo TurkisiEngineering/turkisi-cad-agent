@@ -97,6 +97,7 @@ agents/              role definitions of the design loop
 shared/              units, measuring, output format, naming, security
 templates/           templates for new skills, programs, cards, agents (not loaded)
 tools/               sync.py, validate.py, workflow.py, evidence.py
+examples/            finished example projects for people, not loaded during a job
 tests/               tests and evals per skill (never inside skill folders)
 .claude/ .agents/ .codex/ .mcp.json registry.json   GENERATED, do not edit
 ```
