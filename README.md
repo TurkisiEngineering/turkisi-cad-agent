@@ -7,6 +7,24 @@ Aynı klasörü Claude Code, OpenAI Codex ve Google Antigravity açabilir. Kulla
 söylediğinde (SolidCraft, build123d, FreeCAD, Fusion 360) ajan yalnız o programın skill'ini ve MCP sunucusunu yükler.
 Amaç: tek bir kaynaktan yönetilen, ölçmeden konuşmayan, her araçta aynı davranan bir CAD ajanı.
 
+## Örnek proje: tek motorlu burç montaj makinesi
+
+[![Döner tabla ilerliyor, robot parça taşıyor, pres burcu basıyor ve bıçak bitmiş parçayı oluğa doğru itiyor](examples/opus56-mechanical-automation/images/running.gif)](examples/opus56-mechanical-automation/README.md "Örnek projeyi aç")
+
+Bu makineyi Claude Opus 5.6, depodaki ajan rolleriyle SolidCraft'ta sıfırdan tasarladı. Tek motor, dokuz kam ve bir Cenevre mekanizması
+altı istasyonu birlikte çalıştırıyor: robot parçayı yüklüyor, pres burcu basıyor, bıçak bitmiş parçayı oluğa atıyor.
+
+[![Patlatılmış görünüş: muhafaza, pres, döner tabla, robot, magazinler, kam mili ve tahrik](examples/opus56-mechanical-automation/images/exploded.jpg)](examples/opus56-mechanical-automation/images/exploded.jpg "Patlatılmış görünüşü büyüt")
+
+**28 ölçünün 28'i doğruydu, makine yine de onay almadı.** Bağımsız inceleyici beş istasyon işlevini eksik buldu.
+Örneğin burcun yüksekliğini kontrol eden prob, burç hiç olmasa da aynı değeri gösteriyordu.
+Şartname 28 ölçüden 48 ölçüye çıktı, altıncı revizyon onaylandı.
+Prototip yapılmadı, kuvvet ve tork sonuçları hesaptır.
+
+[Örnek projeyi incele](examples/opus56-mechanical-automation/README.md) ·
+[CAD dosyaları ve raporlar](https://github.com/TurkisiEngineering/turkisi-cad-hub/tree/main/yayinlar/2026-12-22-opus-56-cad/otomasyon) ·
+[Canlı yayını izle](https://www.youtube.com/watch?v=BYmoY9qsriU)
+
 ## v1 · Bağımsız inceleme ve teslim kontrolü
 
 [![Yeni parça için şartname, modelleme, ölçüm ve bağımsız tasarım incelemesi](docs/img/kumpas-workflow.svg)](shared/workflow.md "Ajanların görevlerini incele")
@@ -109,6 +127,7 @@ turkisi-cad-agent/
   templates/           yeni skill, program, kart ve ajan şablonları
   tools/               sync.py, validate.py, workflow.py, evidence.py
   docs/                araştırma ve tasarım kararları
+  examples/            tamamlanmış örnek proje: şartname, ölçüm ve inceleme kayıtları
   tests/               skill testleri ve değerlendirmeleri
   .claude/ .agents/ .codex/ .mcp.json registry.json   ÜRETİLİR, elle düzenlenmez
 ```
