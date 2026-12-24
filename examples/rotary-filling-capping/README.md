@@ -1,6 +1,6 @@
 # Örnek proje: döner tablalı şişe dolum ve kapak kapatma makinesi
 
-[← turkisi-cad-agent](../../README.md) · [Bütün SolidWorks dosyaları](https://github.com/Olmustur/dolum-kapatma-makinasi) · [Video](https://github.com/Olmustur/dolum-kapatma-makinasi/blob/main/gorseller/calisan-makina.mp4)
+[← turkisi-cad-agent](../../README.md) · [Bütün SolidWorks dosyaları](https://github.com/TurkisiEngineering/makinalar/tree/main/dolum-kapatma-makinasi) · [Video](https://github.com/TurkisiEngineering/makinalar/blob/main/dolum-kapatma-makinasi/gorseller/calisan-makina.mp4)
 
 ![Koruma kabini gizlenmiş makine çalışıyor: şişeler dolum karuselinden kapatma karuseline geçiyor](images/running.gif)
 
@@ -48,7 +48,7 @@ Son denetimde açık kritik ya da orta bulgu kalmadı, üç küçük not kaldı.
 | Ana tahrik | 0,75 kW motor-redüktör, dişli ve triger kayış | Hesap |
 
 SolidWorks dosyaları yaklaşık 200 MB olduğu için bu depoya konmadı. Parçalar, montajlar ve malzeme listesi
-[dolum-kapatma-makinasi](https://github.com/Olmustur/dolum-kapatma-makinasi) deposundadır.
+[makinalar](https://github.com/TurkisiEngineering/makinalar/tree/main/dolum-kapatma-makinasi) deposundadır.
 
 ## Neyi kanıtlamıyor
 
