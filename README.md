@@ -47,6 +47,19 @@ Prototip yapılmadı, kuvvet ve tork sonuçları hesaptır.
 [CAD dosyaları ve raporlar](https://github.com/TurkisiEngineering/turkisi-cad-hub/tree/main/yayinlar/2026-12-22-opus-56-cad/otomasyon) ·
 [Canlı yayını izle](https://www.youtube.com/watch?v=BYmoY9qsriU)
 
+## Örnek proje: döner dolum ve kapatma makinesi
+
+[![Şişeler dolum karuselinden geçiyor, kapaklarını alıyor ve kapatma karuselinde sıkılıyor](examples/rotary-filling-capping/images/running.gif)](examples/rotary-filling-capping/README.md "Örnek projeyi aç")
+
+Saatte 7200 şişe hedefiyle tasarlanmış, 24 dolum istasyonlu ve 8 kapatma başlıklı makine: 313 çeşit imalat parçası, 28 montaj.
+Modeli Claude, SolidWorks'ün programlama arayüzünden betiklerle kurdu. SolidWorks bu deponun desteklediği programlar arasında değil.
+
+**Çakışma taraması temizdi, bağımsız denetim yine de 8 kritik hata buldu.** Takılamayan cıvatalar, mili tutmayan kavramalar
+ve hiçbir yere bağlı olmayan bir oluk vardı. Hepsi düzeltildi. Prototip yapılmadı, makine imalata hazır değil.
+
+[Örnek projeyi incele](examples/rotary-filling-capping/README.md) ·
+[SolidWorks dosyaları](https://github.com/Olmustur/dolum-kapatma-makinasi)
+
 ## v1 · Bağımsız inceleme ve teslim kontrolü
 
 [![Yeni parça için şartname, modelleme, ölçüm ve bağımsız tasarım incelemesi](docs/img/kumpas-workflow.svg)](shared/workflow.md "Ajanların görevlerini incele")
@@ -149,7 +162,7 @@ turkisi-cad-agent/
   templates/           yeni skill, program, kart ve ajan şablonları
   tools/               sync.py, validate.py, workflow.py, evidence.py
   docs/                araştırma ve tasarım kararları
-  examples/            tamamlanmış örnek proje: şartname, ölçüm ve inceleme kayıtları
+  examples/            örnek projeler: ölçüm ve inceleme sonuçları, görseller
   tests/               skill testleri ve değerlendirmeleri
   .claude/ .agents/ .codex/ .mcp.json registry.json   ÜRETİLİR, elle düzenlenmez
 ```
