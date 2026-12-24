@@ -58,7 +58,7 @@ Modeli Claude, SolidWorks'ün programlama arayüzünden betiklerle kurdu. SolidW
 ve hiçbir yere bağlı olmayan bir oluk vardı. Hepsi düzeltildi. Prototip yapılmadı, makine imalata hazır değil.
 
 [Örnek projeyi incele](examples/rotary-filling-capping/README.md) ·
-[SolidWorks dosyaları](https://github.com/Olmustur/dolum-kapatma-makinasi)
+[SolidWorks dosyaları](https://github.com/TurkisiEngineering/makinalar/tree/main/dolum-kapatma-makinasi)
 
 ## v1 · Bağımsız inceleme ve teslim kontrolü
 
