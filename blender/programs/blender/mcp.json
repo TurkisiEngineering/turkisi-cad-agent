@@ -1,0 +1,11 @@
+{
+  "name": "blender",
+  "status": "active",
+  "transport": "stdio",
+  "command": "python",
+  "args": ["blender/server.py", "--workspace", "out/drive"],
+  "url": null,
+  "env": ["BLENDER_BIN"],
+  "source": "https://github.com/TurkisiEngineering/turkisi-cad-agent/blob/main/blender/server.py",
+  "note": "Yalnız Blender işi için depo kökünden başlat. out/drive yerine hazırlanmış iş klasörünü ver. Genel MCP ayarlarına ekleme."
+}

@@ -30,14 +30,14 @@
       "status": "draft"
     },
     {
-      "description": "Independently reopens requested CAD deliverables and verifies their contents against the same revision and the original request. Use after measurement, DFM, STEP export, technical drawing or rendering, including output-only tasks. Writes OUTPUT_REVIEW_R<n>.md.",
+      "description": "Independently reopens requested CAD deliverables and verifies their contents against the same revision and the original request. Use after measurement, DFM, STEP export, technical drawing, rendering or animation, including output-only tasks. Writes OUTPUT_REVIEW_R<n>.md.",
       "id": "output-reviewer",
       "layer": "agent",
       "path": "agents/output-reviewer.md",
       "status": "draft"
     },
     {
-      "description": "Produces the standard view set (front, top, right, isometric) and requested sections of the model as PNG files with fixed names and view directions, checks each image and lists them in VIEWS.md. Use when images are required (görsel, render, görünüş, ekran görüntüsü).",
+      "description": "Produces and checks standard CAD views and sections (views), product stills (render) and assembly or mechanism videos (animation). Use for görsel, görünüş, kesit, ürün renderı or animasyon.",
       "id": "renderer",
       "layer": "agent",
       "path": "agents/renderer.md",

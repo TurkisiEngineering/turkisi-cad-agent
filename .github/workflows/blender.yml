@@ -1,0 +1,35 @@
+name: Blender
+
+on:
+  pull_request:
+    paths: ['blender/**', 'tools/**', '.github/workflows/blender.yml']
+  push:
+    branches: [main]
+    paths: ['blender/**', 'tools/**', '.github/workflows/blender.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test optional module without Blender or packages
+        run: python -m unittest discover -s blender/tests -v
+      - name: Install pinned Blender LTS and test dependencies
+        run: |
+          curl -fLsS --retry 3 https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "1109ac2261edee8d1074283ddefc6f150a7590e1d6c73ac00144ce64cc81ffad  $RUNNER_TEMP/blender.tar.xz" | sha256sum --check
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender-4.5.18-linux-x64/blender" >> "$GITHUB_ENV"
+          python -m pip install cadquery==2.8.0 mcp==1.30.0 imageio-ffmpeg==0.8.2 pillow
+      - name: Round-trip STEP, render and reopen animated assembly
+        run: python blender/tests/live.py
+      - name: Exercise stdio tools in a real client session
+        run: python -m blender.tests.test_mcp

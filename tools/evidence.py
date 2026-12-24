@@ -176,6 +176,17 @@ def check_exchange(report):
         require(all(vt.judge(a, tol, b)[1] for a, b in zip(*values)), f"{key}: STEP aktarımı tolerans dışında")
 
 
+def blender_module(name):
+    """Only load the repository's own validators, and only for requested studio outputs."""
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    path = Path(__file__).resolve().parents[1] / "blender" / f"{name}.py"
+    spec = spec_from_file_location(f"cad_blender_{name}", path)
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def proof(root, job, stage):
     """Return file hashes and verdict. A negative review is a recorded event."""
     n, k = job["revision"], job["round"]
@@ -231,6 +242,8 @@ def proof(root, job, stage):
         files = [root / "DFM_REVIEW.md"]
     elif stage == "drawing":
         files = [root / "DRAWING_CHECK.md", root / f"{stem}-drawing.pdf"]
+    elif stage in {"render", "animation"}:
+        return blender_module("proof").verify(root, job, blender_module("shot"), fingerprint), verdict
     elif stage == "views":
         index = root / "VIEWS.md"
         fingerprint(root, [index])
