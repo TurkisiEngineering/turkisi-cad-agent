@@ -58,9 +58,13 @@ class WorkspaceTests(unittest.TestCase):
                 server.execute(self.root, link.name, True)
         # Windows can require elevated privileges to create a symbolic link.
         self.assertTrue(server.linked(os.stat_result([stat.S_IFLNK] + [0] * 9)))
-        with patch.object(server.os.path, "samestat", return_value=False):
-            with self.assertRaisesRegex(ValueError, "Input changed"):
-                server.execute(self.root, self.job.name, True)
+        # POSIX TemporaryDirectory cleanup also calls samestat. Limit the
+        # simulated replacement race to the input copy itself.
+        with TemporaryDirectory(dir=self.root) as folder:
+            with patch.object(server.os.path, "samestat", return_value=False):
+                with self.assertRaisesRegex(ValueError, "Input changed"):
+                    server.snapshot(self.root, Path(folder), self.job.name, {".json"})
+            self.assertFalse(list(Path(folder).iterdir()))
 
     def test_private_copy_no_overwrite_and_no_interleaved_calls(self):
         def launch(command, **kwargs):
