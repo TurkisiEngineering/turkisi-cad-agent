@@ -1,4 +1,4 @@
-# CAD teslim akışı · v1
+# CAD teslim akışı · v2
 
 Ana ajan koordinatördür. Görevi seçer, bağımsız oturumları başlatır, her devirde kanıtları kaydeder ve
 sonuçları kullanıcıya iletir. [Roller](../agents/README.md) ve [rapor biçimi](output-format.md) bütün araçlarda ortaktır.
@@ -12,7 +12,7 @@ Komutlar depo kökünde Python 3.11 veya üzeriyle çalışır.
 | Hazır CAD'de değişiklik, tek ölçü bile olsa | `edit` | spec → model → verify → review |
 | Fotoğraf, tarama, ölçü, teknik resim veya aktarılmış geometriden yeniden kurma | `reverse` | intake → spec → model → verify → review ve kaynak sapması |
 | Var olan tasarıma onay veya bu modelden teknik resim | `review` | spec → verify → review |
-| Geometriyi değiştirmeden ölçüm, DFM raporu, STEP veya görsel | `existing` | istenen çıktılar → output-review |
+| Geometriyi değiştirmeden ölçüm, DFM raporu, STEP, görsel veya animasyon | `existing` | istenen çıktılar → output-review |
 
 Birleşik isteklerde geometriyi üreten rota önceliklidir. Çıktıları aynı işe ekle. Üretim yöntemiyle
 birlikte uygunluk isteniyorsa `dfm` ekle. `measure` yalnız `existing` içindir. Diğer rotalar zaten modelin
@@ -23,7 +23,14 @@ ile biter. Tasarım incelemesinin kendi kesitleri teslim görseli talebi sayılm
 python tools/workflow.py plan --task edit
 python tools/workflow.py plan --task reverse --outputs step drawing
 python tools/workflow.py plan --task existing --outputs measure views
+python tools/workflow.py plan --task existing --outputs render animation
 ```
+
+Standart CAD görünüşleri ve kesitleri için `views` seç. Yalnız ürün renderı (`render`) veya hareketli
+sunum (`animation`) istenirse [Blender dizinini](../blender/INDEX.md) aç. Bu kodlar çıktı türleridir.
+Bir CAD işinde `--program` kaynak CAD programını belirtmeye devam eder. Yalnız sunum için verilmiş
+hazır STEP, STP, GLB veya STL dosyasında `--task existing --program blender` seçilebilir. Bu yol
+yalnız `render` ve `animation` kodlarını kabul eder.
 
 Sadece açıklama, kurulum veya şartname taslağı istendiğinde CAD teslimi açma. Desteklenmeyen bir
 çıktıyı başka bir kodla kaydetme. Böyle bir dosyayı kapsamı belirtilmiş taslak olarak bildir.
@@ -91,6 +98,23 @@ python tools/workflow.py check out/braket
   `measure` tablosuna ölçümü tam hassasiyetle yaz. Nominal veya tolerans yoksa sonuç `AÇIK` kalır.
   Bu durumda onay yalnız raporun doğruluğu içindir.
 
+### İsteğe bağlı stüdyo çıktıları
+
+`renderer` iş klasöründeki STEP, STP, GLB veya STL modeli doğrudan kullanır. Diğer biçimlerde aynı
+modelden iş klasörüne aynı ad ve revizyonla bir sunum kopyası çıkarır. Örneğin `braket-r1.py` için
+`braket-r1.step` kullanılabilir. Kopyanın modelle eşleşmesini bağımsız inceleyici ayrıca kontrol eder.
+
+| Kod | Çekim ayarı | İş klasöründeki teslim dosyası |
+|---|---|---|
+| `render` | `still` | `render/still.png` |
+| `animation` | `animation` | `render/animation.mp4` |
+| İkisi | `both` | Tek çalıştırmada iki dosya |
+
+Her üç durumda `render/manifest.json` ve `render/scene.blend` de gereklidir. İki çıktı birlikte
+istenirse önce `record ... render`, sonra `record ... animation` çalıştır. İkisini aynı oturum ürettiyse
+iki kayıtta da o oturumun kimliğini kullan. Bağımsız inceleyici tek raporda her çıktı için ayrı
+bölüm yazar. Dosya başlığı, çekim ayarı ve SHA-256 kontrolleri görsel incelemenin yerini tutmaz.
+
 ## 4. Karara göre ilerle
 
 | Durum | Eylem |
@@ -114,7 +138,8 @@ python tools/workflow.py redo-outputs out/braket
   yeniden denet. Mevcut modelin salt okunur incelemesinde değişiklik gerekiyorsa ayrı `edit` işi aç.
 - Yalnız çıktı düzeliyorsa `redo-outputs` kayıtlı çıktı adımlarını ve bunların incelemesini sıfırlar.
   Tasarım onayı korunur. Önceki çıktı inceleme raporunu iş klasöründe ayrı bir arşive taşı.
-  Dosyaları tekrar üretip kaydet. Yeni çıktı incelemesini ancak son üretici kaydından sonra yazdır.
+  Stüdyo işi için eski `render/` dizinini de arşivle. Dosyaları tekrar üretip kaydet.
+  Yeni çıktı incelemesini ancak son üretici kaydından sonra yazdır.
 - Değişmiş bir kayıtla karşılaşırsan önce özgün, kayıtlı sürümü geri bul. Bulamıyorsan işi yeni klasörde
   yeniden doğrulat. Dosya özeti değişen modeli eski onayla teslim etme.
 - `check` için çıkış kodu 0 yalnız `READY`, 1 açık aşama veya ret, 2 geçersiz girdi veya kanıt demektir.

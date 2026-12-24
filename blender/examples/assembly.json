@@ -1,0 +1,84 @@
+{
+  "source": "drive.glb",
+  "width": 768,
+  "height": 576,
+  "samples": 8,
+  "azimuth": -65,
+  "elevation": 31,
+  "materials": {
+    "*": "steel",
+    "Sole": "rubber",
+    "Trim": "orange",
+    "Housing": "graphite",
+    "InputWheel": "orange",
+    "OutputWheel": "aluminum",
+    "InputSeal": "rubber",
+    "OutputSeal": "rubber",
+    "InputHub": "graphite",
+    "OutputHub": "graphite",
+    "InputRace": "aluminum",
+    "OutputRace": "steel",
+    "InputBolt": "graphite",
+    "OutputBolt": "graphite"
+  },
+  "output": "both",
+  "frames": 96,
+  "fps": 24,
+  "still_at": 0.5,
+  "tracks": [
+    {
+      "nodes": ["InputWheel"],
+      "degrees": 98,
+      "axis": [0, 0, 1],
+      "pivot_mm": [-24, 0, 0],
+      "start": 0,
+      "end": 0.23,
+      "back": [0.77, 1]
+    },
+    {
+      "nodes": ["OutputWheel"],
+      "degrees": 98,
+      "axis": [0, 0, 1],
+      "pivot_mm": [36, 0, 0],
+      "teeth": [36, 24],
+      "start": 0,
+      "end": 0.23,
+      "back": [0.77, 1]
+    },
+    {
+      "nodes": ["InputBolt", "OutputBolt"],
+      "offset_mm": [0, 0, 84],
+      "start": 0.23,
+      "end": 0.4,
+      "back": [0.6, 0.77]
+    },
+    {
+      "nodes": ["InputSeal", "OutputSeal"],
+      "offset_mm": [0, 0, 67],
+      "start": 0.25,
+      "end": 0.42,
+      "back": [0.58, 0.75]
+    },
+    {
+      "nodes": ["InputRace", "OutputRace"],
+      "offset_mm": [0, 0, 50],
+      "start": 0.27,
+      "end": 0.44,
+      "back": [0.56, 0.73]
+    },
+    {
+      "nodes": ["InputWheel", "OutputWheel"],
+      "offset_mm": [0, 0, 29],
+      "start": 0.3,
+      "end": 0.47,
+      "back": [0.53, 0.7]
+    },
+    {
+      "nodes": ["Fastener0", "Fastener1", "Fastener2", "Fastener3"],
+      "offset_mm": [0, 0, 32],
+      "start": 0.24,
+      "end": 0.41,
+      "back": [0.59, 0.76]
+    }
+  ]
+}

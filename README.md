@@ -7,6 +7,28 @@ Aynı klasörü Claude Code, OpenAI Codex ve Google Antigravity açabilir. Kulla
 söylediğinde (SolidCraft, build123d, FreeCAD, Fusion 360) ajan yalnız o programın skill'ini ve MCP sunucusunu yükler.
 Amaç: tek bir kaynaktan yönetilen, ölçmeden konuşmayan, her araçta aynı davranan bir CAD ajanı.
 
+## v2 · Blender ile ürün görseli ve montaj animasyonu
+
+[![İşlenmiş metal ve turuncu dişlilerle ürün çekimi](blender/examples/product.png)](blender/README.md)
+
+[![Dişli çifti dönüyor, montaj açılıyor ve tekrar kapanıyor](blender/examples/assembly.gif)](blender/examples/assembly.mp4)
+
+STEP, GLB veya STL'den düzenlenebilir Blender sahnesi, PNG ve MP4 üretin. Örnekte iki dişli
+ters yönde dönüyor. Cıvatalar, bilezikler ve dişliler sırayla ayrılıp yerine oturuyor.
+Kamera tüm hareketi kadrajda tutuyor. Stüdyo ışıkları ve yüzeyler yerel olarak oluşturuluyor.
+
+```sh
+python blender/run.py blender/examples/product.json --out out/product
+python blender/run.py blender/examples/assembly.json --out out/assembly
+```
+
+[Kurulum ve örnekler](blender/README.md) · [MP4](blender/examples/assembly.mp4) ·
+[10 araştırmanın bulguları](blender/RESEARCH.md) · [Ajanlar için konu dizini](blender/INDEX.md)
+
+Blender yalnız ilgili istekte açılır. Standart CAD görünüşleri, çizimler, ölçümler ve STEP teslimi
+mevcut yollarını kullanır. Ürün renderı ve animasyon bağımsız çıktı incelemesinden geçer.
+Görseller ve hareketler tasarımın imalata uygunluğunu göstermez.
+
 ## Örnek proje: tek motorlu burç montaj makinesi
 
 [![Döner tabla ilerliyor, robot parça taşıyor, pres burcu basıyor ve bıçak bitmiş parçayı oluğa doğru itiyor](examples/opus56-mechanical-automation/images/running.gif)](examples/opus56-mechanical-automation/README.md "Örnek projeyi aç")

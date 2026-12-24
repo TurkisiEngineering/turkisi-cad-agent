@@ -1,11 +1,14 @@
 """Exercise CLI handoffs with synthetic evidence. These tests never load or approve a CAD model."""
+import hashlib
 import io
 import json
 import sys
 import tempfile
 import unittest
+import zlib
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -256,6 +259,180 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("yalnız çıktı", self.cli("check"))
         self.write("box-r1.step", "modified STEP")
         self.cli("check", code=2)
+
+    def test_blender_routing_is_opt_in(self):
+        with patch.object(evidence, "blender_module", side_effect=AssertionError("unexpected Blender load")):
+            for outputs in (["views"], ["step", "measure"], ["animation"], ["render"], ["animation", "render"]):
+                with self.subTest(outputs=outputs):
+                    output = io.StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(workflow.main(["plan", "--task", "existing", "--outputs", *outputs]), 0)
+                    lines = output.getvalue().splitlines()
+                    count = len({"animation", "render"}.intersection(outputs))
+                    self.assertEqual(sum("blender/INDEX.md" in line for line in lines), int(count > 0))
+                    self.assertEqual(sum(line.endswith(" renderer") for line in lines), count + int("views" in outputs))
+                    self.assertEqual(sum("output-reviewer" in line for line in lines), 1)
+            self.write("box-r1.py", "# source")
+            self.init("existing", "views")
+            self.write("views/box-r1-izo.png", "synthetic image")
+            self.write("VIEWS.md", "views/box-r1-izo.png")
+            self.record("views")
+            self.write("OUTPUT_REVIEW_R1.md", "KARAR: APPROVED\n## views\nbox-r1-izo.png")
+            self.record("output-review")
+            self.assertIn("READY", self.cli("check"))
+
+    def studio(self, mode="both", source="box-r1.step"):
+        """Minimal synthetic container metadata. Deliberately no actual video or Blender session."""
+        def chunk(kind, payload):
+            return len(payload).to_bytes(4) + kind + payload + zlib.crc32(kind + payload).to_bytes(4)
+
+        def box(kind, payload):
+            return (8 + len(payload)).to_bytes(4) + kind + payload
+
+        if not (self.root / source).exists():
+            self.write(source, "synthetic STEP")
+        shot = dict(evidence.blender_module("shot").DEFAULTS, output=mode, width=96, height=64,
+                    frames=6, fps=24, orbit=180, source=source)
+        if source.endswith(".stl"):
+            shot["stl_unit"] = "mm"
+        files = {"scene.blend": b"BLENDER17-01v0503REND" + b"ENDB" + bytes(28)}
+        if mode in ("still", "both"):
+            ihdr = (96).to_bytes(4) + (64).to_bytes(4) + bytes([8, 2, 0, 0, 0])
+            rgb = zlib.compress(bytes((96 * 3 + 1) * 64))
+            files["still.png"] = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr)
+                                  + chunk(b"IDAT", rgb) + chunk(b"IEND", b""))
+        if mode in ("animation", "both"):
+            tkhd = box(b"tkhd", (96 << 16).to_bytes(4) + (64 << 16).to_bytes(4))
+            mdhd = box(b"mdhd", bytes(12) + (24).to_bytes(4) + (6).to_bytes(4))
+            stsz = box(b"stsz", bytes(8) + (6).to_bytes(4))
+            mdia = box(b"mdia", mdhd + box(b"minf", box(b"stbl", stsz)))
+            files["animation.mp4"] = (box(b"ftyp", b"isom") + box(b"moov", box(b"trak", tkhd + mdia))
+                                      + box(b"mdat", b"fixture"))
+        matrix = [[int(i == j) for i in range(4)] for j in range(4)]
+        nodes = [{"name": "wheel", "type": "MESH", "parent": None, "matrix_world": matrix}]
+        report = dict(shot=shot, nodes=nodes, blender_version="5.3.1", source=source,
+                      source_sha256=hashlib.sha256((self.root / source).read_bytes()).hexdigest(),
+                      files={name: hashlib.sha256(data).hexdigest() for name, data in files.items()})
+        self.write("render/manifest.json", json.dumps(report))
+        for name, data in files.items():
+            (self.root / "render" / name).write_bytes(data)
+        return report
+
+    def test_render_requires_the_revision_source_and_complete_manifest(self):
+        self.write("box-r1.py", "# native source")
+        self.init("existing", "render")
+        self.record("render", code=2)
+        self.studio("still", "box-r2.step")
+        self.record("render", code=2)
+        report = self.studio("still")
+        for changes in [{"source": "../box-r1.step"}, {"source_sha256": "0" * 64},
+                        {"blender_version": "4.5.1"}, {"nodes": []}, {"nodes": report["nodes"] * 2},
+                        {"nodes": [report["nodes"][0] | {"parent": "wheel"}]},
+                        {"nodes": [report["nodes"][0] | {"matrix_world": [[0]]}]},
+                        {"files": {}}, {"files": report["files"] | {"../sidecar": "x"}},
+                        {"shot": report["shot"] | {"source": "box-r2.step"}},
+                        {"shot": report["shot"] | {"width": 120}},
+                        {"shot": report["shot"] | {"samples": True}}]:
+            with self.subTest(changes=changes):
+                self.write("render/manifest.json", json.dumps(report | changes))
+                self.record("render", code=2)
+        self.write("render/manifest.json", '{"source":"box-r1.step",' + json.dumps(report)[1:])
+        self.record("render", code=2)
+        self.write("render/manifest.json", json.dumps(report))
+        self.record("render")
+        self.write("OUTPUT_REVIEW_R1.md", "KARAR: APPROVED\n## render\nscene.blend ve still.png açıldı.")
+        self.record("output-review", " SESSION-RENDER ", code=2)
+        self.record("output-review")
+        self.assertIn("yalnız çıktı", self.cli("check"))
+        self.write("box-r1.step", "modified presentation copy")
+        self.cli("check", code=2)
+
+    def test_blender_program_is_presentation_only(self):
+        self.write("box-r1.step", "direct source")
+        for task, output in (("model", "render"), ("review", "render"), ("existing", "views"),
+                             ("existing", "measure"), ("existing", "dfm")):
+            self.cli("init", "--task", task, "--program", "blender", "--model", "box-r1.step",
+                     "--outputs", output, code=2)
+        self.cli("init", "--task", "existing", "--program", "blender", "--model", "box-r1.step",
+                 "--outputs", "render")
+        self.studio("still")
+        self.record("render")
+        self.assertIn("output-review", self.cli("check", code=1))
+
+    def test_animation_uses_direct_model_and_checks_movie_metadata(self):
+        self.write("box-r1.step", "direct source")
+        self.cli("init", "--task", "existing", "--program", "build123d", "--model", "box-r1.step",
+                 "--outputs", "animation")
+        self.studio("animation", "box-r1.stp")
+        self.record("animation", code=2)
+        report = self.studio("animation")
+        for change in [{"frames": 5}, {"fps": 12}, {"height": 72}, {"orbit": 0}]:
+            with self.subTest(change=change):
+                self.write("render/manifest.json", json.dumps(report | {"shot": report["shot"] | change}))
+                self.record("animation", code=2)
+        self.write("render/manifest.json", json.dumps(report))
+        self.record("animation")
+        self.write("OUTPUT_REVIEW_R1.md", "KARAR: APPROVED\n## animation\nscene.blend ve animation.mp4 açıldı.")
+        self.record("output-review", "session-animation", code=2)
+        self.record("output-review")
+        self.cli("check")
+
+    def test_mesh_sources_are_checked_before_render_handoff(self):
+        self.write("box-r1.py", "# native source")
+        self.init("existing", "render")
+        glb = b"glTF" + (2).to_bytes(4, "little") + (24).to_bytes(4, "little") + (4).to_bytes(4, "little")
+        fixtures = {"box-r1.glb": glb + b"JSON{}  ", "box-r1.stl": bytes(80) + (1).to_bytes(4, "little") + bytes(50)}
+        for name, valid in fixtures.items():
+            with self.subTest(source=name):
+                (self.root / name).write_bytes(b"not a mesh")
+                self.studio("still", name)
+                self.record("render", code=2)
+                (self.root / name).write_bytes(valid)
+                report = self.studio("still", name)
+                if name.endswith(".stl"):
+                    report["shot"].pop("stl_unit")
+                    self.write("render/manifest.json", json.dumps(report))
+                    self.record("render", code=2)
+                    self.studio("still", name)
+                self.record("render")
+                self.cli("redo-outputs")
+
+    def test_combined_studio_outputs_require_one_unchanged_bundle_and_independent_review(self):
+        self.write("box-r1.py", "# native source")
+        self.init("existing", "animation", "render")
+        self.studio("still")
+        self.record("render", code=2)
+        report = self.studio()
+        for filename in report["files"]:
+            with self.subTest(invalid=filename):
+                path = self.root / "render" / filename
+                original = path.read_bytes()
+                for bad in [b"broken", original[:-1]]:
+                    path.write_bytes(bad)
+                    hashes = report["files"] | {filename: hashlib.sha256(bad).hexdigest()}
+                    self.write("render/manifest.json", json.dumps(report | {"files": hashes}))
+                    self.record("render", code=2)
+                path.write_bytes(original)
+        self.write("render/manifest.json", json.dumps(report))
+        self.record("animation", code=2)
+        self.record("render")
+        self.record("animation")
+        self.cli("check", code=1)
+        partial = "KARAR: APPROVED\n## render\nscene.blend ve still.png açıldı."
+        self.write("OUTPUT_REVIEW_R1.md", partial)
+        self.record("output-review", code=2)
+        self.write("OUTPUT_REVIEW_R1.md", partial + "\n## animation\nanimation.mp4 incelendi.")
+        for actor in ("session-render", "session-animation"):
+            self.record("output-review", actor, code=2)
+        self.record("output-review")
+        self.cli("check")
+        for filename in [*report["files"], "manifest.json"]:
+            with self.subTest(changed=filename):
+                path = self.root / "render" / filename
+                original = path.read_bytes()
+                path.write_bytes(original + b"\n")
+                self.cli("check", code=2)
+                path.write_bytes(original)
 
     def test_step_recomputes_limits_from_source_and_target(self):
         for report in (STEP.replace("±0.1%", "belirtilmedi"), STEP.replace("8 | 8", "8 | 8000"),

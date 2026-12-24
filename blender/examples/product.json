@@ -1,0 +1,24 @@
+{
+  "source": "drive.glb",
+  "width": 1440,
+  "height": 960,
+  "samples": 48,
+  "azimuth": -68,
+  "elevation": 43,
+  "materials": {
+    "*": "steel",
+    "Sole": "rubber",
+    "Trim": "orange",
+    "Housing": "graphite",
+    "InputWheel": "orange",
+    "OutputWheel": "aluminum",
+    "InputSeal": "rubber",
+    "OutputSeal": "rubber",
+    "InputHub": "graphite",
+    "OutputHub": "graphite",
+    "InputRace": "aluminum",
+    "OutputRace": "steel",
+    "InputBolt": "graphite",
+    "OutputBolt": "graphite"
+  }
+}

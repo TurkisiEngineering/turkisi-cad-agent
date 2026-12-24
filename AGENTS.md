@@ -39,6 +39,14 @@ Each program has three layers with a primary upstream source (CAD program, MCP s
 see the "Birincil kaynaklar" table in `programs/<program>/PROGRAM.md`. Prefer the upstream MCP and skills;
 this hub fills the gaps.
 
+## Optional presentation work
+
+Only for an explicit Blender request, product render, exploded presentation, or assembly/mechanism animation,
+open `blender/INDEX.md` and select the relevant topics there. Otherwise do not read, index, import or start
+anything in `blender/`. Ordinary CAD views and sections stay on `views`. For CAD deliveries keep the source
+CAD program and its review path, adding `render` and/or `animation` as requested. Standalone Blender shots
+use the local CLI. The optional stdio registration lives under that module's own `programs/blender/`.
+
 ## Cross-program skills
 
 | Skill | Use when |

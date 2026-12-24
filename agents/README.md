@@ -16,6 +16,7 @@ haberleşir. Her rol yalnız kendi çıktısını yazar. `WORKFLOW.json` kaydın
 | `step` | [step-exchange](../skills/step-exchange/SKILL.md) uygulayan ajan | STEP'i kaydeder, geri alıp ölçer ve `EXCHANGE_R<n>.md` yazar. |
 | `drawing` | [drafter](drafter.md) | Onaylı modelden PDF ve `DRAWING_CHECK.md` üretir. |
 | `views` | [renderer](renderer.md) | İstenen PNG dosyalarını üretir ve `VIEWS.md` içinde listeler. |
+| `render`, `animation` | [renderer](renderer.md) | Ürün PNG'si veya MP4 ile birlikte sahneyi ve kaynak özetini hazırlar. |
 | `output-review` | [output-reviewer](output-reviewer.md) | Her teslim dosyasını açıp bağımsız kontrol eder. `OUTPUT_REVIEW_R<n>.md` yazar. |
 
 ## Oturum sınırları

@@ -18,12 +18,13 @@ ROUTES = {
     "review": ["spec", "verify", "review"],
     "existing": [],
 }
-OUTPUTS = ["measure", "dfm", "step", "drawing", "views"]
+OUTPUTS = ["measure", "dfm", "step", "drawing", "views", "render", "animation"]
 ROLES = {
     "intake": "reverse-analyst", "spec": "spec-writer", "model": "cad-modeler",
     "verify": "verifier", "review": "design-reviewer", "measure": "verifier",
     "dfm": "dfm-reviewer", "step": "step-exchange (skill)", "drawing": "drafter",
-    "views": "renderer", "output-review": "output-reviewer",
+    "views": "renderer", "render": "renderer", "animation": "renderer",
+    "output-review": "output-reviewer",
 }
 PROGRAMS = Path(__file__).resolve().parents[1] / "programs"
 STATE = "WORKFLOW.json"
@@ -86,8 +87,14 @@ def independent(job, stage, actor):
 def inspect(root, job):
     """Recompute the plan and every recorded proof. Never trust a cached pass flag."""
     require(job["version"] == 1 and job["revision"] == revision(job["model"]), "Geçersiz revizyon")
-    check_program(job["program"])
     stages = route(job["task"], job["outputs"])
+    if job["program"] == "blender":
+        require(job["task"] == "existing" and set(job["outputs"]) <= {"render", "animation"}
+                and Path(job["model"]).suffix.lower() in {".step", ".stp", ".glb", ".stl"},
+                "Blender yalnız hazır modelden render veya animation üretir")
+        require((PROGRAMS.parent / "blender" / "run.py").is_file(), "Blender modülü eksik")
+    else:
+        check_program(job["program"])
     require(job["inputs"] == inputs(root, job), "İstek, kaynak, program veya kapsam değişti")
     k = 1
     for i, old in enumerate(job["history"]):
@@ -138,6 +145,8 @@ def run(args):
     if args.command == "plan":
         for stage in route(args.task, args.outputs):
             print(f"{stage:16} {ROLES[stage]}")
+        if {"render", "animation"}.intersection(args.outputs):
+            print("Blender için blender/INDEX.md dosyasını açın.")
         return 0
     root = args.directory.resolve(strict=True)
     if args.command == "init":
